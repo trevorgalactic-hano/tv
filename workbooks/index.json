@@ -1,0 +1,1 @@
+{"byChannel":{"4":"tti-ep1.json"},"note":"GALA♾️ TV follow-along workbooks — the manifest. byChannel maps a GALA♾️ TV channel number to a workbook content file in this same folder. To add an episode's workbook: drop its JSON in this folder (named <series-slug>-ep<N>.json) and add one line here. The TV player never changes.","version":1}
