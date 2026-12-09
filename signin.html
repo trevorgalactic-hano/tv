@@ -249,12 +249,14 @@ body{background:#000;background-image:radial-gradient(ellipse 90% 55% at 50% -10
     <h2>🔐 ONE MORE STEP, HERO</h2>
     <p style="text-align:center">Two-step verification is on for your account — one quick code check keeps your galaxy safe.</p>
     <p style="text-align:center"><a class="tbtn gold" href="https://trevorgalactic.com/training">Finish your two-step code check at Training HQ →</a></p>
+    <p style="text-align:center"><a class="tbtn blue" href="https://tv.trevorgalactic.com/">📺 Back to GALA♾️ TV</a></p>
+    <p style="text-align:center">Your sign-in started here on the TV. When your code check is done, come back to <strong>tv.trevorgalactic.com</strong> — the TV is open to everyone, signed in or not, and your account features will be waiting.</p>
   </div>
 
   <div class="fest-panel" id="siAlready" hidden>
     <h2>🦸 YOU'RE ALREADY SIGNED IN</h2>
     <p style="text-align:center">You're signed in as <strong id="siAlreadyEmail"></strong> — your galaxy is already open, hero.</p>
-    <p style="text-align:center"><a class="tbtn gold" href="https://trevorgalactic.com/member">👤 MY PROFILE</a> <button class="tbtn blue" id="siAlreadyOut" type="button">🚪 LOG OUT</button></p>
+    <p style="text-align:center"><a class="tbtn gold" href="https://tv.trevorgalactic.com/">📺 BACK TO THE TV</a> <a class="tbtn blue" href="https://trevorgalactic.com/member">👤 MY PROFILE</a> <button class="tbtn blue" id="siAlreadyOut" type="button">🚪 LOG OUT</button></p>
   </div>
 </main>
 
@@ -330,7 +332,7 @@ body{background:#000;background-image:radial-gradient(ellipse 90% 55% at 50% -10
      else{ err('⚠️ '+(m||'Sign-in failed.')); }
      return;
     }
-    function goMember(){ var n=(window.__galaNext?window.__galaNext():null); location.href=n||'/'; }
+    function goMember(){ var n=(window.__galaNext?window.__galaNext():null); location.href=n||'https://tv.trevorgalactic.com/'; }
     try{
      sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function(a){
       var d=a&&a.data;
