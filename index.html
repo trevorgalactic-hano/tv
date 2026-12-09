@@ -350,6 +350,85 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
     </div>
   </div>
 </nav>
+<!-- ═══ FOLLOW-ALONG WORKBOOK — Galactic Animations Studios (Dec 9, 2026) ═══
+     Every animated episode carries a workbook the viewer fills in below the screen,
+     or prints and fills in by hand. Content loads from /workbooks/<series>-ep<N>.json
+     (registered in /workbooks/index.json) — new episodes plug in with no player edits.
+     Answers save to localStorage on this device only; nothing is collected or sent. -->
+<style id="tgt-workbook-style">
+#tgtWorkbook{max-width:1080px;margin:1.8rem auto 0;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));border:1px solid rgba(57,213,232,.16);border-radius:18px;padding:1.5rem 1.5rem 1.3rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#tgtWorkbook .wb-head{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+#tgtWorkbook .wb-ico{font-size:1.7rem;line-height:1}
+#tgtWorkbook .wb-titles{display:flex;flex-direction:column;flex:1;min-width:11rem}
+#tgtWorkbook .wb-kicker{font-family:'Orbitron',sans-serif;letter-spacing:.22em;color:#e9dfc8;font-size:1rem}
+#tgtWorkbook .wb-ep{color:#39d5e8;letter-spacing:.05em;margin-top:.25rem;font-size:.98rem}
+#tgtWorkbook .wb-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+#wbToggle,#wbPrint{font-family:'Orbitron',sans-serif;font-size:.8rem;letter-spacing:.12em;color:#39d5e8;background:transparent;border:1px solid rgba(57,213,232,.35);border-radius:999px;padding:.5rem 1rem;cursor:pointer}
+#wbPrint{color:#C9A227;border-color:rgba(201,162,39,.45)}
+#wbToggle:hover,#wbPrint:hover{border-color:#C9A227;color:#C9A227}
+#tgtWorkbook .wb-none{color:#cfd8dc;line-height:1.65;margin:.9rem 0 0}
+#tgtWorkbook .wb-intro{line-height:1.7;color:#f3ead8;margin:1rem 0 0}
+#tgtWorkbook .wb-sec{border-top:1px solid rgba(57,213,232,.13);padding:1.15rem 0 .35rem;margin-top:1.15rem}
+#tgtWorkbook .wb-sec h3{font-family:'Orbitron',sans-serif;letter-spacing:.18em;font-size:.92rem;color:#e9dfc8;margin:.1rem 0 .55rem}
+#tgtWorkbook .wb-cue{color:#aee9f5;line-height:1.6;margin:.1rem 0 .8rem;font-size:.95rem}
+#tgtWorkbook .wb-q{margin:0 0 1rem}
+#tgtWorkbook .wb-prompt{display:block;line-height:1.6;margin:0 0 .45rem;color:#fff}
+#tgtWorkbook .wb-line,#tgtWorkbook .wb-lines{width:100%;box-sizing:border-box;background:rgba(0,0,0,.35);border:1px solid rgba(57,213,232,.25);border-radius:10px;color:#fff;padding:.55rem .7rem;font:inherit}
+#tgtWorkbook .wb-line:focus,#tgtWorkbook .wb-lines:focus{outline:none;border-color:#C9A227}
+#tgtWorkbook .wb-choices{display:flex;flex-direction:column;gap:.4rem}
+#tgtWorkbook .wb-choice{display:flex;gap:.55rem;align-items:flex-start;line-height:1.5;cursor:pointer;color:#e8f6f9}
+#tgtWorkbook .wb-choice input{margin-top:.25rem;accent-color:#C9A227;width:1.05rem;height:1.05rem;flex:0 0 auto}
+#tgtWorkbook .wb-point{line-height:1.75;color:#f3ead8;background:rgba(201,162,39,.07);border:1px solid rgba(201,162,39,.22);border-radius:12px;padding:.8rem .95rem}
+#tgtWorkbook .wb-word{margin:0 0 1.05rem}
+#tgtWorkbook .wb-w{color:#C9A227;letter-spacing:.04em}
+#tgtWorkbook .wb-sounds{color:#aee9f5;font-size:.9rem}
+#tgtWorkbook .wb-meaning{line-height:1.6;margin:.2rem 0 .45rem;color:#e8f6f9}
+#tgtWorkbook .wb-drawbox{border:2px dashed rgba(201,162,39,.4);border-radius:12px;min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;color:#b8a888;line-height:1.6;margin:0 0 .8rem}
+#tgtWorkbook .wb-closing{line-height:1.7;color:#f3ead8;margin:1.2rem 0 0}
+#tgtWorkbook .wb-privacy{color:#b8a888;font-size:.9rem;line-height:1.6;margin:.9rem 0 0}
+#tgtWorkbook .wb-saved{color:#39d5e8;font-size:.88rem;min-height:1.2em;margin:.35rem 0 0;letter-spacing:.03em}
+@media print{
+  @page{margin:13mm}
+  body>*{display:none!important}
+  body>main.fest-wrap{display:block!important;background:#fff!important;padding:0!important;margin:0!important;max-width:none!important}
+  main.fest-wrap>*{display:none!important}
+  main.fest-wrap>#tgtWorkbook{display:block!important}
+  #tgtWorkbook{background:#fff!important;color:#000!important;border:none!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;margin:0!important;max-width:none!important}
+  #wbBody{display:block!important}
+  #wbNone,#wbToggle,#wbPrint,#tgtWorkbook .wb-saved,#tgtWorkbook .wb-drawnote{display:none!important}
+  #tgtWorkbook .wb-kicker,#tgtWorkbook .wb-sec h3{color:#000!important}
+  #tgtWorkbook .wb-ep,#tgtWorkbook .wb-cue,#tgtWorkbook .wb-meaning,#tgtWorkbook .wb-sounds{color:#222!important}
+  #tgtWorkbook .wb-intro,#tgtWorkbook .wb-point,#tgtWorkbook .wb-closing,#tgtWorkbook .wb-prompt,#tgtWorkbook .wb-choice{color:#000!important}
+  #tgtWorkbook .wb-point{background:#fff!important;border:1.5px solid #000!important}
+  #tgtWorkbook .wb-privacy{color:#333!important}
+  #tgtWorkbook .wb-line{background:#fff!important;color:#000!important;border:none!important;border-bottom:1.5px solid #333!important;border-radius:0!important;padding:.3rem .1rem!important}
+  #tgtWorkbook .wb-lines{background:#fff!important;color:#000!important;border:1.5px solid #555!important;border-radius:0!important;min-height:76px}
+  #tgtWorkbook .wb-sec{border-top:1.5px solid #000!important;page-break-inside:avoid}
+  #tgtWorkbook .wb-drawbox{border:2px solid #000!important;background:#fff!important;height:290px;min-height:290px;color:#000!important}
+  #tgtWorkbook .wb-choice input{accent-color:#000}
+}
+</style>
+<section id="tgtWorkbook" aria-label="Follow-along workbook">
+  <div class="wb-head">
+    <span class="wb-ico" aria-hidden="true">📝</span>
+    <div class="wb-titles">
+      <span class="wb-kicker">FOLLOW-ALONG WORKBOOK</span>
+      <span class="wb-ep" id="wbEpTitle">Your companion for the animated series</span>
+    </div>
+    <span class="wb-btns">
+      <button id="wbToggle" type="button">📖 Open Workbook</button>
+      <button id="wbPrint" type="button">🖨️ Print</button>
+    </span>
+  </div>
+  <p class="wb-none" id="wbNone" hidden>📚 Follow-along workbooks ride with the animated series — every animated episode premieres with one, filled in right here below the screen or printed for pencil. This channel doesn't carry a workbook yet. Tune to an animated episode and its workbook will be waiting.</p>
+  <div id="wbBody" hidden>
+    <p class="wb-intro" id="wbIntro"></p>
+    <form id="wbForm" autocomplete="off"></form>
+    <p class="wb-closing" id="wbClosing"></p>
+    <p class="wb-privacy">🔒 Your answers save on <strong>this device only</strong> — nothing is collected, sent, or tracked. Ever. Print the workbook to keep your finished pages on paper.</p>
+    <p class="wb-saved" id="wbSaved" role="status"></p>
+  </div>
+</section>
 
 <div class="fest-panel" id="shelf-featured">
     <h2>🌟 FEATURED PREMIERE — THE INFINITIES</h2>
@@ -1533,5 +1612,227 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
   })();
 })();
 </script>
+<script id="tgt-workbook-script">
+/* ═══ FOLLOW-ALONG WORKBOOK panel (Galactic Animations Studios, Dec 9, 2026) ═══
+   Content: /workbooks/index.json maps channel -> /workbooks/<series>-ep<N>.json.
+   Answers: localStorage "galaTvWorkbookV1:<id>" — on-device only, nothing sent. */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var panel = $("tgtWorkbook");
+  if (!panel) return;
+  var epTitle = $("wbEpTitle"), toggleBtn = $("wbToggle"), printBtn = $("wbPrint");
+  var noneEl = $("wbNone"), bodyEl = $("wbBody"), form = $("wbForm");
+  var introEl = $("wbIntro"), closingEl = $("wbClosing"), savedEl = $("wbSaved");
+  if (!epTitle || !toggleBtn || !printBtn || !noneEl || !bodyEl || !form) return;
+
+  var STORE_PREFIX = "galaTvWorkbookV1:";
+  var manifest = null, cache = {}, currentKey = null, currentWb = null;
+  var answers = {}, saveTimer = null;
+
+  function mk(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function storeKey() { return STORE_PREFIX + currentWb.id; }
+  function loadAnswers() {
+    answers = {};
+    try {
+      var raw = localStorage.getItem(storeKey());
+      if (raw) { var p = JSON.parse(raw); if (p && typeof p === "object") answers = p; }
+    } catch (e) { answers = {}; }
+  }
+  function flashSaved() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    var ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12;
+    savedEl.textContent = "✓ Saved on this device · " + h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+  }
+  function persist() {
+    if (!currentWb) return;
+    try { localStorage.setItem(storeKey(), JSON.stringify(answers)); flashSaved(); } catch (e) {}
+  }
+  function queueSave() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(persist, 250);
+  }
+  function onEdit(ev) {
+    var t = ev.target;
+    if (!t || !currentWb) return;
+    var fid = t.getAttribute("data-wb-field");
+    if (!fid) return;
+    if (t.type === "radio") { if (t.checked) { answers[fid] = t.value; queueSave(); } return; }
+    answers[fid] = t.value;
+    queueSave();
+  }
+  form.addEventListener("input", onEdit);
+  form.addEventListener("change", onEdit);
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); });
+
+  function questionBlock(q) {
+    var wrap = mk("div", "wb-q");
+    var lab = mk("label", "wb-prompt", q.prompt);
+    wrap.appendChild(lab);
+    if (q.type === "choice") {
+      var group = mk("div", "wb-choices");
+      group.setAttribute("role", "radiogroup");
+      (q.choices || []).forEach(function (c) {
+        var row = mk("label", "wb-choice");
+        var r = mk("input");
+        r.type = "radio";
+        r.name = STORE_PREFIX + currentWb.id + ":" + q.id;
+        r.value = c;
+        r.setAttribute("data-wb-field", q.id);
+        if (answers[q.id] === c) r.checked = true;
+        row.appendChild(r);
+        row.appendChild(mk("span", null, c));
+        group.appendChild(row);
+      });
+      wrap.appendChild(group);
+    } else if (q.type === "lines") {
+      var ta = mk("textarea", "wb-lines");
+      ta.rows = 3;
+      ta.setAttribute("data-wb-field", q.id);
+      ta.value = answers[q.id] || "";
+      wrap.appendChild(ta);
+    } else {
+      var inp = mk("input", "wb-line");
+      inp.type = "text";
+      inp.setAttribute("data-wb-field", q.id);
+      inp.value = answers[q.id] || "";
+      wrap.appendChild(inp);
+    }
+    return wrap;
+  }
+  function sectionBlock(heading, cueText) {
+    var sec = mk("div", "wb-sec");
+    sec.appendChild(mk("h3", null, heading));
+    if (cueText) sec.appendChild(mk("p", "wb-cue", cueText));
+    return sec;
+  }
+  function render(wb) {
+    currentWb = wb;
+    loadAnswers();
+    epTitle.textContent = wb.series + " — Episode " + wb.episode + " · “" + wb.episodeTitle + "”";
+    introEl.textContent = wb.intro || "";
+    form.innerHTML = "";
+    (wb.sections || []).forEach(function (s) {
+      var sec = sectionBlock("✋ SECTION " + s.n + " CHECK-IN — " + s.title, s.cue);
+      (s.questions || []).forEach(function (q) { sec.appendChild(questionBlock(q)); });
+      form.appendChild(sec);
+    });
+    if (wb.learned) {
+      var ls = sectionBlock("💡 WHAT I LEARNED", null);
+      ls.appendChild(mk("p", "wb-point", wb.learned.point || ""));
+      if (wb.learned.question) ls.appendChild(questionBlock(wb.learned.question));
+      form.appendChild(ls);
+    }
+    if (wb.words && wb.words.length) {
+      var ws = sectionBlock("📖 WORDS TO KNOW", null);
+      wb.words.forEach(function (w, i) {
+        var ww = mk("div", "wb-word");
+        var head = mk("p", null);
+        head.appendChild(mk("strong", "wb-w", w.word));
+        head.appendChild(mk("span", "wb-sounds", "  (" + (w.sounds || "") + ")"));
+        ww.appendChild(head);
+        ww.appendChild(mk("p", "wb-meaning", w.meaning || ""));
+        ww.appendChild(questionBlock({ id: "word" + i, type: "line", prompt: w.prompt || "" }));
+        ws.appendChild(ww);
+      });
+      form.appendChild(ws);
+    }
+    if (wb.draw) {
+      var ds = sectionBlock("🎨 DRAW IT", null);
+      ds.appendChild(mk("p", "wb-cue", wb.draw.prompt || ""));
+      var box = mk("div", "wb-drawbox");
+      box.appendChild(mk("span", "wb-drawnote", "✏️ On paper, this whole box is yours — draw your picture here! On a screen, tell about your drawing in the lines below."));
+      ds.appendChild(box);
+      ds.appendChild(questionBlock({ id: "draw", type: "lines", prompt: "Tell about your drawing:" }));
+      form.appendChild(ds);
+    }
+    if (wb.yourTurn) {
+      var ys = sectionBlock("🌱 YOUR TURN", null);
+      ys.appendChild(mk("p", "wb-cue", wb.yourTurn.prompt || ""));
+      (wb.yourTurn.fields || []).forEach(function (f) { ys.appendChild(questionBlock(f)); });
+      form.appendChild(ys);
+    }
+    closingEl.textContent = wb.closing || "";
+    noneEl.hidden = true;
+    toggleBtn.style.display = "";
+    printBtn.style.display = "";
+    savedEl.textContent = Object.keys(answers).length ? "✓ Your saved answers are on this device." : "";
+  }
+  function renderNone() {
+    currentWb = null;
+    epTitle.textContent = "Your companion for the animated series";
+    noneEl.hidden = false;
+    bodyEl.hidden = true;
+    toggleBtn.style.display = "none";
+    printBtn.style.display = "none";
+    toggleBtn.textContent = "📖 Open Workbook";
+  }
+  function loadForChannel(ch) {
+    var file = (manifest && manifest.byChannel) ? manifest.byChannel[String(ch)] : null;
+    var key = file || ("none:" + ch);
+    if (key === currentKey) return;
+    currentKey = key;
+    if (!file) { renderNone(); return; }
+    if (cache[file]) { render(cache[file]); return; }
+    fetch("/workbooks/" + file).then(function (r) {
+      if (!r.ok) throw new Error("workbook fetch failed");
+      return r.json();
+    }).then(function (wb) {
+      cache[file] = wb;
+      if (currentKey === file) render(wb);
+    }).catch(function () { if (currentKey === file) renderNone(); });
+  }
+  function currentChannel() {
+    var d = $("chDisp");
+    if (d) {
+      var m = /(\d+)/.exec(d.textContent || "");
+      if (m) return parseInt(m[1], 10);
+    }
+    try {
+      var p = JSON.parse(localStorage.getItem("tgtLastChannelV1") || "null");
+      if (p && p.ch) return p.ch | 0;
+    } catch (e) {}
+    return 1;
+  }
+  function refresh() { if (manifest) loadForChannel(currentChannel()); }
+
+  toggleBtn.addEventListener("click", function () {
+    bodyEl.hidden = !bodyEl.hidden;
+    toggleBtn.textContent = bodyEl.hidden ? "📖 Open Workbook" : "📕 Close Workbook";
+  });
+  printBtn.addEventListener("click", function () {
+    if (!currentWb) return;
+    if (bodyEl.hidden) {
+      bodyEl.hidden = false;
+      toggleBtn.textContent = "📕 Close Workbook";
+    }
+    setTimeout(function () { window.print(); }, 80);
+  });
+
+  fetch("/workbooks/index.json").then(function (r) {
+    if (!r.ok) throw new Error("manifest fetch failed");
+    return r.json();
+  }).then(function (m) {
+    manifest = m || { byChannel: {} };
+    refresh();
+  }).catch(function () {
+    manifest = { byChannel: {} };
+    refresh();
+  });
+
+  var disp = $("chDisp");
+  if (typeof MutationObserver !== "undefined" && disp) {
+    new MutationObserver(function () { refresh(); }).observe(disp, { childList: true, characterData: true, subtree: true });
+  }
+  setInterval(refresh, 2000);
+  refresh();
+})();
+</script>
+
 </body>
 </html>
