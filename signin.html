@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Member Sign In — GALA♾️ TV</title>
+<meta name="description" content="Sign in to GALA♾️ TV with your TrevorGalactic.com member account — the same account works everywhere in the galaxy." />
+<!-- TG-AGE-GATE 1.1.0 --><script src="/age-gate.js"></script>
+<!-- GALA♾️ Age Screen rung 1.0 · Dec 3, 2026 · TNT Legal & Trust fixes, approved by Trevor, Dec 3 2026 · E-04 part 1: sign-up guard. Every sb.auth.signUp on the site (/signup, /launch, /training, /work)
+     runs only after this tab answered the age question on /signup with 13 or older. Under 13: no account, final. -->
+<script id="gala-signup-guard-script">
+/* GALA♾️ Age Screen rung 1.0 · Dec 3, 2026 · TNT Legal & Trust fixes, approved by Trevor, Dec 3 2026
+   E-04 sign-up guard. Reads the session-only age band set by the /signup age question
+   (sessionStorage galaAgeBandV1 = "u13" | "13to17" | "18plus"; no birth date is kept anywhere).
+   Wraps supabase.createClient() so auth.signUp() refuses — without any network request —
+   unless the band is 13to17 or 18plus. Under-13 accounts are not offered, ever (Trevor, Dec 3 2026). */
+(function(){
+  'use strict';
+  var KEY='galaAgeBandV1';
+  function band(){ try{ return sessionStorage.getItem(KEY); }catch(e){ return null; } }
+  function mayCreate(){ var b=band(); return b==='13to17'||b==='18plus'; }
+  function refuse(){
+    var onSignup=(location.pathname.replace(/\/+$/,'')==='/signup');
+    return Promise.resolve({data:{user:null,session:null},error:{message: onSignup ?
+      'Please answer the question above first.' :
+      'New accounts start on the Sign Up page at /signup.'}});
+  }
+  function wrapClient(c){
+    try{
+      if(c&&c.auth&&typeof c.auth.signUp==='function'&&!c.auth.__galaAgeGuard){
+        var real=c.auth.signUp.bind(c.auth);
+        c.auth.signUp=function(){ return mayCreate()?real.apply(null,arguments):refuse(); };
+        c.auth.__galaAgeGuard=true;
+      }
+    }catch(e){}
+    return c;
+  }
+  function wrapLib(lib){
+    try{
+      if(lib&&typeof lib.createClient==='function'&&!lib.__galaAgeGuard){
+        var cc=lib.createClient;
+        lib.createClient=function(){ return wrapClient(cc.apply(this,arguments)); };
+        lib.__galaAgeGuard=true;
+      }
+    }catch(e){}
+    return lib;
+  }
+  var held=wrapLib(window.supabase);
+  try{
+    Object.defineProperty(window,'supabase',{configurable:false,enumerable:true,
+      get:function(){ return held; }, set:function(v){ held=wrapLib(v); }});
+  }catch(e){}
+  window.GALA_AGE_BAND=function(){ return band(); };
+})();
+</script>
+<link rel="stylesheet" href="/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  .fest-wrap{max-width:820px;margin:0 auto;padding:1rem}
+  .fest-hero{text-align:center;padding:1.6rem .4rem .6rem}
+  .fest-hero img.mark{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(57,213,232,.35))}
+  .fest-hero .brandline{letter-spacing:.25em;text-transform:uppercase;color:#39d5e8;font-size:.78rem;font-weight:700;margin:.5rem 0 0}
+  .fest-hero h1{font-family:'Orbitron',sans-serif;color:#C9A227;font-size:2.2rem;margin:.35rem 0 .2rem}
+  .fest-hero .tagline{font-size:1.3rem;color:#f3ead8;font-style:italic;margin:.2rem 0}
+  .fest-hero .motto{font-family:'Orbitron',sans-serif;letter-spacing:.1em;color:#C9A227;font-weight:700;font-size:.95rem;margin:.45rem 0 .2rem}
+  .fest-hero p.lede{color:#f3ead8;font-size:1.05rem;line-height:1.65;max-width:640px;margin:.8rem auto}
+  .prep-chip{display:inline-block;background:#39d5e8;color:#06222b;border-radius:999px;padding:.3rem .9rem;font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em}
+  .fest-panel{background:#161616;border:1px solid rgba(201,162,39,.28);border-radius:16px;padding:1.1rem 1.2rem;margin:1rem 0}
+  .fest-panel h2{color:#f3ead8;font-family:'Orbitron',sans-serif;font-size:1.15rem;margin:.1rem 0 .5rem;text-align:center}
+  .fest-panel p{color:#f3ead8;line-height:1.65;margin:.4rem 0}
+  .lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;margin:.6rem 0}
+  .act{background:#1e1e1e;border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.9rem}
+  .act h3{color:#C9A227;font-family:'Orbitron',sans-serif;font-size:1rem;margin:.1rem 0 .35rem}
+  .act p{color:#f3ead8;line-height:1.55;margin:0;font-size:.95rem}
+  .act .art{display:block;font-size:.74rem;color:#39d5e8;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:.3rem}
+  .road{margin:.6rem 0}
+  .stage{display:flex;align-items:center;gap:.8rem;background:#1e1e1e;border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.75rem .9rem;margin:.5rem 0}
+  .stage .num{font-family:'Orbitron',sans-serif;color:#39d5e8;font-weight:700;font-size:.85rem;letter-spacing:.06em;white-space:nowrap}
+  .stage .what{color:#f3ead8;line-height:1.45}
+  .stage .what b{color:#C9A227}
+  .stage .status{margin-left:auto;font-family:'Orbitron',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:.28rem .7rem;white-space:nowrap}
+  .st-done{background:#C9A227;color:#000}
+  .st-live{background:#39d5e8;color:#06222b}
+  .st-lock{background:#2a2a2a;color:#b8a888;border:1px solid #444}
+  .st-fest{background:#C9A227;color:#000;box-shadow:0 0 14px rgba(201,162,39,.55)}
+  .signup-form{max-width:420px;margin:.8rem auto 0}
+  .signup-form input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #C9A227;background:#241722;color:#fff;margin-bottom:10px;font-size:14px}
+  .signup-form button{width:100%;padding:11px;border:none;border-radius:10px;background:#C9A227;color:#000000;font-weight:700;font-size:15px;cursor:pointer}
+  .fine{font-size:.8rem;color:#b8a888;text-align:center}
+  .theater{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.9rem;margin:.7rem 0}
+  .showing{background:#1e1e1e;border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.9rem}
+  .showing h3{color:#C9A227;font-family:'Orbitron',sans-serif;font-size:1rem;margin:.1rem 0 .35rem}
+  .showing .art{display:block;font-size:.74rem;color:#39d5e8;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:.3rem}
+  .showing video{width:100%;border-radius:10px;display:block;background:#000;margin:.4rem 0}
+  .showing p{color:#f3ead8;line-height:1.55;margin:.3rem 0 0;font-size:.95rem}
+  .showing.finale{border:1px solid #C9A227;box-shadow:0 0 14px rgba(201,162,39,.35);text-align:center}
+  .showing.finale img{width:100%;border-radius:10px;display:block;margin:.4rem 0}
+  .soon-chip{display:inline-block;background:#C9A227;color:#000;border-radius:999px;padding:.3rem .9rem;font-family:'Orbitron',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;margin:.35rem 0}
+</style>
+<style id="member-style">
+  .tbtn{display:inline-block;border-radius:999px;padding:.6rem 1.2rem;font-family:'Orbitron',sans-serif;font-size:.85rem;font-weight:700;text-decoration:none;margin:.25rem;cursor:pointer;transition:transform .15s ease,box-shadow .25s ease}
+  .tbtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .tbtn:active{transform:scale(.97)}
+  .tbtn.gold{background:#C9A227;color:#191016;border:1px solid #C9A227}
+  .tbtn.blue{background:#123a44;color:#aee9f5;border:1px solid #39d5e8}
+  .crest{display:block;width:100%;max-width:330px;height:auto;margin:1rem auto .4rem;border:1px solid #C9A227;border-radius:16px;box-shadow:0 0 28px rgba(201,162,39,.35)}
+  .profile-card{border:2px solid #C9A227;border-radius:14px;background:linear-gradient(160deg,#1e1e1e,#101013);box-shadow:0 0 22px rgba(201,162,39,.35);text-align:center;padding:1.2rem 1rem;margin:.8rem 0}
+  .profile-avatar{width:120px;height:120px;margin:0 auto .6rem;border-radius:50%;overflow:hidden;border:3px solid rgba(201,162,39,.7);background:#0c0c0c;display:flex;align-items:center;justify-content:center}
+  .profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .profile-name{font-family:'Orbitron',sans-serif;color:#C9A227;font-weight:900;letter-spacing:.05em;font-size:1.5rem;line-height:1.3;word-break:break-word}
+  .profile-rank{display:inline-block;font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:.32rem .9rem;margin:.5rem 0 .2rem;background:#C9A227;color:#191016}
+  .profile-sync{color:#aee9f5;font-size:.9rem;min-height:1.2em;margin:.3rem 0 0}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;margin:.8rem 0}
+  .stat{background:#1e1e1e;border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.7rem .6rem;text-align:center}
+  .stat .k{display:block;font-family:'Orbitron',sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b8a888}
+  .stat .v{display:block;color:#f3ead8;font-weight:700;font-size:1.02rem;line-height:1.4;margin-top:.25rem;word-break:break-word}
+  .stat .v.gold{color:#C9A227}
+  .profile-note{color:#f3ead8;line-height:1.65;text-align:center;max-width:640px;margin:.6rem auto}
+  #memberCardCanvas{width:100%;max-width:720px;height:auto;display:block;margin:.7rem auto;border-radius:12px;border:1px solid rgba(201,162,39,.4)}
+  .share-msg{text-align:center;color:#aee9f5;min-height:1.2em;margin:.4rem 0 0}
+  .upgrade-list{color:#f3ead8;line-height:1.65;margin:.5rem 0;padding-left:1.2rem}
+  .upgrade-list li{margin:.45rem 0}
+  .upgrade-list a{color:#39d5e8}
+  .fp-bar-wrap{position:relative;background:#101013;border:1px solid rgba(201,162,39,.45);border-radius:999px;height:30px;margin:.9rem 0 .4rem;overflow:hidden}
+  .fp-bar{height:100%;width:0%;background:linear-gradient(90deg,#8a6d1c,#C9A227,#f0d47a);border-radius:999px;transition:width .8s ease}
+  .fp-bar-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.08em;color:#f3ead8;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+  .fp-note{color:#aee9f5;text-align:center;font-size:.92rem;margin:.5rem 0 0}
+</style>
+<style id="gala-auth-style">
+.auth-form{max-width:430px;margin:.6rem auto 0;text-align:left}
+.auth-form label{display:block;color:#b8a888;font-size:.88rem;margin:.6rem 0}
+.auth-form input[type=email],.auth-form input[type=password],.auth-form input[type=text]{width:100%;box-sizing:border-box;margin-top:.25rem;background:#0c0c0c;border:1px solid #C9A227;border-radius:10px;color:#f3ead8;padding:.65rem .7rem;font-size:1rem}
+.auth-form .showpw{display:flex;align-items:center;gap:.5rem;color:#e8e0cc;font-size:.93rem;cursor:pointer;margin:.4rem 0}
+.auth-form .showpw input{width:18px;height:18px;accent-color:#C9A227;flex:none}
+.auth-err{color:#ff9d9d;min-height:1.2em;font-size:.95rem;text-align:center;margin:.4rem 0}
+.auth-ok{color:#aee9f5;min-height:1.2em;font-size:.95rem;text-align:center;margin:.4rem 0}
+.auth-submit{width:100%;padding:.75rem;border:none;border-radius:999px;background:#C9A227;color:#191016;font-weight:700;font-size:1rem;cursor:pointer;font-family:'Orbitron',sans-serif;letter-spacing:.03em}
+.auth-submit:disabled{opacity:.6;cursor:wait}
+.auth-switch{text-align:center;color:#f3ead8;margin:.8rem 0 .2rem}
+.auth-switch a{color:#39d5e8;font-weight:600}
+.gold-banner{border:2px solid #C9A227;background:linear-gradient(160deg,#2a2107,#141419);border-radius:14px;padding:.95rem 1.1rem;text-align:center;color:#f3ead8;font-size:1.02rem;margin:1rem 0;box-shadow:0 0 18px rgba(201,162,39,.35)}
+.gold-panel{border:2px solid #C9A227!important;box-shadow:0 0 22px rgba(201,162,39,.35)}
+</style>
+<style id="gala-tv-theme">
+/* ═══ GALA♾️ TV THEME — Trevor's design law, Dec 9, 2026: sci-fi futuristic + MINIMALIST.
+   Deep black space · dark glass panels · cyan #39D5E8 + gold #C9A227 light ·
+   letterspaced labels · generous empty space · fewer, softer borders. Styling layer only. ═══ */
+body{background:#000;background-image:radial-gradient(ellipse 90% 55% at 50% -10%,rgba(57,213,232,.08),transparent 60%),radial-gradient(ellipse 70% 50% at 88% -12%,rgba(201,162,39,.055),transparent 60%);background-attachment:fixed}
+.fest-wrap{max-width:820px;padding:1.4rem 1.1rem 2.5rem}
+.fest-hero{padding:2.6rem .4rem 1rem}
+.fest-hero h1{letter-spacing:.14em}
+.fest-panel{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));border:1px solid rgba(57,213,232,.16);border-radius:18px;padding:1.7rem 1.5rem;margin:1.8rem 0;box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fest-panel h2{letter-spacing:.2em;color:#e9dfc8}
+.auth-form label{letter-spacing:.06em}
+.auth-submit{letter-spacing:.18em;font-family:'Orbitron',sans-serif}
+.tv-footer{text-align:center;padding:2rem 1rem 3rem;color:#b8a888;font-size:.9rem;line-height:1.7}
+.tv-footer a{color:#39d5e8;text-decoration:none;font-family:'Orbitron',sans-serif;font-size:.82rem;letter-spacing:.14em;margin:0 .7rem}
+.tv-footer a:hover{color:#C9A227}
+</style>
+</head>
+<body>
+<main class="fest-wrap">
+<div class="fest-hero">
+    <img class="mark" src="/gala-logo-clear.png" alt="GALA — the triple-infinity logo">
+    <p class="brandline">GALA♾️ Galactic Media Company presents</p>
+    <h1>🔐 MEMBER SIGN IN</h1>
+    <p class="tagline">GALA♾️ · GALACTIC CORPORATION ♾️</p>
+    <p class="motto">GALA♾️™ — the light that never stops shining</p>
+    <p class="lede">Welcome back, hero. Sign in with your member email and password — the same account works at Training HQ, on the Work page, and everywhere in the galaxy.</p>
+  </div>
+
+<div class="gold-banner" id="siConfirmed" hidden>✅ Email confirmed — welcome to GALA♾️! Sign in below.</div>
+  <!-- TG-LOGIN-WALL 2.0.0 · Dec 5, 2026 · Trevor's order: the age barrier moves INTO the login.
+       Step 1 on this page is now the age check (birth month + year; only the band is kept, in the
+       same tgAgeGateV1 record TG-AGE-GATE 1.1.0 wrote). Step 2 is the email sign-in below.
+       Under 13: a parent enters or creates the family code (the same PBKDF2 check as the old
+       front gate) and this device gets the parent-approved pass; member accounts stay 13+. -->
+  <div class="fest-panel" id="siAgePanel" hidden>
+    <h2>🎂 STEP 1 — THE AGE CHECK</h2>
+    <div id="siAgeAsk">
+      <p style="text-align:center">Before you enter, tell us your birth month and year. We work out your age band on this device and forget the month and year right away — only the band is kept, never your birthdate.</p>
+      <div class="auth-form">
+        <label>Birth month
+          <select id="siAgeMonth"><option value="">Month</option></select>
+        </label>
+        <label>Birth year
+          <select id="siAgeYear"><option value="">Year</option></select>
+        </label>
+        <p class="auth-err" id="siAgeErr"></p>
+        <button class="auth-submit" id="siAgeGo" type="button">CONTINUE →</button>
+      </div>
+      <p style="text-align:center;font-size:.85rem;opacity:.8">This check stays on this device. Nothing is collected, tracked or sent.</p>
+    </div>
+    <div id="siAgeCode" hidden>
+      <p style="text-align:center" id="siAgeCodeWhy">A parent enters the family code so you can continue.</p>
+      <div class="auth-form">
+        <label>Family code (4 to 6 digits)
+          <input id="siCodeIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
+        </label>
+        <p class="auth-err" id="siCodeMsg"></p>
+        <button class="auth-submit" id="siCodeGo" type="button">CONTINUE →</button>
+        <p style="text-align:center;margin:.4rem 0 0"><button id="siCodeBack" type="button" style="background:none;border:none;color:#39d5e8;cursor:pointer;text-decoration:underline">Back</button></p>
+      </div>
+      <p style="text-align:center;font-size:.85rem;opacity:.8">The family code is kept only on this device as a scrambled code. It is never sent anywhere.</p>
+    </div>
+    <div id="siAgeCreate" hidden>
+      <p style="text-align:center">This visitor is under 13. A parent creates a family code of 4 to 6 digits so they can continue.</p>
+      <div class="auth-form">
+        <label>New family code
+          <input id="siNewCode1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password">
+        </label>
+        <label>Type it again
+          <input id="siNewCode2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password">
+        </label>
+        <p class="auth-err" id="siCreateMsg"></p>
+        <button class="auth-submit" id="siCreateGo" type="button">SAVE CODE AND CONTINUE →</button>
+        <p style="text-align:center;margin:.4rem 0 0"><button id="siCreateBack" type="button" style="background:none;border:none;color:#39d5e8;cursor:pointer;text-decoration:underline">Back</button></p>
+      </div>
+      <p style="text-align:center;font-size:.85rem;opacity:.8">The family code is kept only on this device as a scrambled code. It is never sent anywhere. If this device's browser data is cleared, a parent sets it again.</p>
+    </div>
+    <div id="siAgeKid" hidden>
+      <p style="text-align:center">✅ <strong>A parent approved this device</strong> for a visitor under 13. You can browse TrevorGalactic.com — the grown-ups areas (the Casino, the Sports Book and their cabinets) stay closed, and member accounts are for ages 13 and up.</p>
+      <p style="text-align:center"><button class="auth-submit" id="siKidEnter" type="button">🚀 ENTER TREVORGALACTIC.COM</button></p>
+      <p style="text-align:center;font-size:.85rem;opacity:.8">A member (13+) can also sign in below.</p>
+    </div>
+  </div>
+
+  <div class="fest-panel" id="siFormPanel" hidden>
+    <h2>🔐 SIGN IN</h2>
+    <form class="auth-form" id="signinForm" novalidate>
+      <label>Email
+        <input id="siEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input id="siPassword" type="password" autocomplete="current-password" placeholder="Your member password">
+      </label>
+      <label class="showpw"><input type="checkbox" id="siShowPw"> 👁️ Show password</label>
+      <p class="auth-err" id="siErr"></p>
+      <p class="auth-ok" id="siOk"></p>
+      <button class="auth-submit" id="siSubmit" type="submit">🔓 SIGN IN</button>
+    </form>
+    <p style="text-align:center;margin:.6rem 0 0"><button id="siForgot" type="button" style="background:none;border:none;color:#39d5e8;cursor:pointer;font-size:.92rem;text-decoration:underline;padding:0">Forgot your password?</button></p>
+    <p class="auth-switch">New to GALA♾️? <a href="https://trevorgalactic.com/signup">Create your free account →</a></p>
+  </div>
+
+  <div class="fest-panel gold-panel" id="siMfa" hidden>
+    <h2>🔐 ONE MORE STEP, HERO</h2>
+    <p style="text-align:center">Two-step verification is on for your account — one quick code check keeps your galaxy safe.</p>
+    <p style="text-align:center"><a class="tbtn gold" href="https://trevorgalactic.com/training">Finish your two-step code check at Training HQ →</a></p>
+  </div>
+
+  <div class="fest-panel" id="siAlready" hidden>
+    <h2>🦸 YOU'RE ALREADY SIGNED IN</h2>
+    <p style="text-align:center">You're signed in as <strong id="siAlreadyEmail"></strong> — your galaxy is already open, hero.</p>
+    <p style="text-align:center"><a class="tbtn gold" href="https://trevorgalactic.com/member">👤 MY PROFILE</a> <button class="tbtn blue" id="siAlreadyOut" type="button">🚪 LOG OUT</button></p>
+  </div>
+</main>
+
+<footer class="tv-footer">
+  <p><a href="https://trevorgalactic.com">🏠 TREVORGALACTIC.COM</a> · <a href="https://trevorgalactic.com/radio">🎧 GST RADIO</a> · <a href="https://trevorgalactic.com/privacy">PRIVACY</a></p>
+  <p>© 2026 Trevor Galactic · GALA♾️ Galactic Media Company</p>
+</footer>
+
+<script id="gala-signin-script">
+/* ---------- /signin — MEMBER SIGN IN (GALA♾️) ----------
+   Trevor's direction (Mon Nov 23, 2026): a separate sign-in page, with a
+   show-password option. The sign-up confirmation email (when a project
+   still sends one) lands here — gold "email confirmed" banner. Success
+   leads to the member profile at /member; accounts with the TOTP
+   two-step check finish that check at Training HQ (mirrors /work).
+   Password resets land on /training, where the recovery panel lives. */
+(function(){
+ var URL_='https://ybfqhbbpntfsvzkixrmd.supabase.co', KEY_='sb_publishable_eql-gimqJiKlIG7jFeb5ew_uw_QuQa1';
+ function $(id){return document.getElementById(id);}
+ function err(t){var e=$('siErr'); if(e)e.textContent=t||'';}
+ function ok(t){var e=$('siOk'); if(e)e.textContent=t||'';}
+ function showPanel(id){
+  ['siFormPanel','siMfa','siAlready'].forEach(function(p){ var el=$(p); if(el) el.hidden=(p!==id); });
+ }
+ function start(){
+  if(!window.supabase||!window.supabase.createClient){ err('Connection trouble — the sign-in service could not load. Please refresh.'); return; }
+  var sb=null;
+  try{ sb=window.supabase.createClient(URL_,KEY_); }catch(e){ err('Connection trouble — please try again.'); return; }
+  window.__galaSb=sb;
+  var fromConfirm=false;
+  try{ fromConfirm=/type=signup/.test((location.hash||'')+' '+(location.search||'')); }catch(e){}
+  if(fromConfirm){ var b=$('siConfirmed'); if(b) b.hidden=false; }
+  if(!fromConfirm){
+   sb.auth.getSession().then(function(r){
+    var sess=(r&&r.data)?r.data.session:null;
+    if(sess&&sess.user){
+     var em=$('siAlreadyEmail'); if(em) em.textContent=sess.user.email||'';
+     showPanel('siAlready');
+    }
+   }).catch(function(){});
+  }
+  var out=$('siAlreadyOut');
+  if(out) out.addEventListener('click',function(){ sb.auth.signOut().then(function(){ location.reload(); }).catch(function(){ location.reload(); }); });
+  var show=$('siShowPw');
+  if(show) show.addEventListener('change',function(){
+   var p=$('siPassword'); if(p) p.type=show.checked?'text':'password';
+  });
+  var bf=$('siForgot');
+  if(bf) bf.addEventListener('click',function(){
+   var email=(($('siEmail')||{}).value||'').trim();
+   if(!email){ err('Type your account email above first, then tap Forgot your password.'); return; }
+   err(''); ok('Sending your password reset email…');
+   sb.auth.resetPasswordForEmail(email,{redirectTo:'https://trevorgalactic.com/training'}).then(function(res){
+    if(res&&res.error){ ok(''); err('⚠️ '+(res.error.message||'Could not send the reset email.')); return; }
+    ok('📧 Reset email sent! Check your inbox for the secure link to set a new password at Training HQ.');
+   }).catch(function(){ ok(''); err('⚠️ Could not send the reset email — try again.'); });
+  });
+  var form=$('signinForm');
+  if(form) form.addEventListener('submit',function(ev){
+   ev.preventDefault();
+   var email=(($('siEmail')||{}).value||'').trim();
+   var pw=(($('siPassword')||{}).value||'');
+   if(!email||!pw){ err('Enter your email and password, hero.'); return; }
+   err(''); ok('Signing you in…');
+   var btn=$('siSubmit'); if(btn) btn.disabled=true;
+   sb.auth.signInWithPassword({email:email,password:pw}).then(function(res){
+    if(btn) btn.disabled=false;
+    if(res&&res.error){
+     ok('');
+     var m=res.error.message||'';
+     if(/invalid login credentials/i.test(m)){ err("Email or password didn't match. Check caps lock, or use Forgot your password."); }
+     else if(/email not confirmed/i.test(m)){ err('Your email is not confirmed yet — tap the link in the email we sent you, then sign in.'); }
+     else{ err('⚠️ '+(m||'Sign-in failed.')); }
+     return;
+    }
+    function goMember(){ var n=(window.__galaNext?window.__galaNext():null); location.href=n||'/'; }
+    try{
+     sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function(a){
+      var d=a&&a.data;
+      if(d&&d.currentLevel==='aal1'&&d.nextLevel==='aal2'){ ok(''); showPanel('siMfa'); }
+      else{ goMember(); }
+     }).catch(function(){ goMember(); });
+    }catch(e){ goMember(); }
+   }).catch(function(){ if(btn) btn.disabled=false; ok(''); err('⚠️ Sign-in failed — try again.'); });
+  });
+ }
+ if(window.supabase&&window.supabase.createClient){ start(); }
+ else{
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  s.onload=start;
+  s.onerror=function(){ err('Connection trouble — the sign-in service could not load. Please refresh.'); };
+  document.head.appendChild(s);
+ }
+})();
+</script>
+
+<script id="gala-signin-age-script">
+/* ---------- /signin — STEP 1: THE AGE CHECK (TG-LOGIN-WALL 2.0.0) ----------
+   Trevor's order (Dec 5, 2026): the age barrier moves into the login. This block runs the
+   age step BEFORE the email form: birth month + year (forgotten at once), band kept in the
+   same tgAgeGateV1 record TG-AGE-GATE 1.1.0 wrote ({v, band, code, lock} — code and lock are
+   preserved untouched). Bands: 18plus / 13to17 pass to the sign-in form; a legacy "13plus"
+   band is asked again so a modern band is on record; under 13 goes to the parent family
+   code (the old gate's PBKDF2 check, ported unchanged, CAP / Galactic Go codes honored
+   read-only) and, once approved, this device holds the parent-approved pass
+   (tgLoginWallV1 {v:1, mode:"kid"}) — the gate at /age-gate.js reads band + pass together.
+   Member accounts stay 13+ (the E-04 sign-up guard above is untouched).
+   ?next= (same-site paths only) is where a finished entry returns to; the sign-in script's
+   goMember() reads it through window.__galaNext. */
+(function(){
+ 'use strict';
+ var GATE_KEY='tgAgeGateV1', KID_KEY='tgLoginWallV1', SESSION_BAND='galaAgeBandV1';
+ var ITER=600000, LOCK_TRIES=5, LOCK_MS=5*60*1000;
+ var BANDS={'18plus':1,'13to17':1,'under13-approved':1,'13plus':1};
+ function $(id){ return document.getElementById(id); }
+ function show(id,on){ var e=$(id); if(e) e.hidden=!on; }
+
+ /* ---------- ?next= ---------- */
+ function validNext(){
+  var m=/[?&]next=([^&]+)/.exec(location.search||'');
+  if(!m) return null;
+  var n=null; try{ n=decodeURIComponent(m[1]); }catch(e){ return null; }
+  if(!n||n.charAt(0)!='/'||n.charAt(1)==='/') return null;
+  var p=n.split('?')[0].replace(/\/+$/,'');
+  if(p==='/signin'||p==='/signup') return null;
+  return n;
+ }
+ window.__galaNext=validNext;
+
+ /* ---------- tgAgeGateV1 record (1.1.0 shape, preserved) ---------- */
+ var mem=null;
+ function load(){
+  var raw=null; try{ raw=localStorage.getItem(GATE_KEY); }catch(e){ raw=mem; }
+  var o={}; try{ o=raw?JSON.parse(raw):{}; }catch(e){ o={}; }
+  if(!o||typeof o!=='object') o={};
+  return { v:1,
+    band: BANDS[o.band]?o.band:null,
+    code: typeof o.code==='string'?o.code:'',
+    lock: (o.lock&&typeof o.lock.fails==='number')?o.lock:{fails:0,until:0} };
+ }
+ function save(st){
+  var out=JSON.stringify({v:1,band:st.band,code:st.code||'',lock:st.lock||{fails:0,until:0}});
+  try{ localStorage.setItem(GATE_KEY,out); }catch(e){ mem=out; }
+ }
+ var S=load();
+ function bandFor(month,year){ /* month 1-12 — TG-AGE-GATE 1.1.0's own math, unchanged */
+  var now=new Date(), cy=now.getFullYear(), cm=now.getMonth()+1;
+  var months=(cy-year)*12+(cm-month);
+  if(months>=18*12+1) return '18plus';
+  if(months>=13*12+1) return '13to17';
+  return 'under13';
+ }
+
+ /* ---------- family code (PBKDF2 — ported from TG-AGE-GATE 1.1.0, unchanged) ---------- */
+ function toB64(buf){ var b=new Uint8Array(buf),s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
+ function fromB64(str){ var s=atob(str),b=new Uint8Array(s.length); for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
+ function subtle(){ return window.crypto&&window.crypto.subtle&&window.TextEncoder; }
+ function derive(code,salt,iter){
+  var enc=new TextEncoder().encode('cap-family-code:'+String(code));
+  return crypto.subtle.importKey('raw',enc,'PBKDF2',false,['deriveBits']).then(function(key){
+   return crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:iter,hash:'SHA-256'},key,256);
+  });
+ }
+ function makeHash(code){
+  var salt=crypto.getRandomValues(new Uint8Array(16));
+  return derive(code,salt,ITER).then(function(bits){ return 'p2$'+ITER+'$'+toB64(salt)+'$'+toB64(bits); });
+ }
+ function checkP2(code,h){
+  var p=h.split('$');
+  return derive(code,fromB64(p[2]),parseInt(p[1],10)||ITER).then(function(bits){ return toB64(bits)===p[3]; });
+ }
+ function capLegacy(code){
+  var h=5381,s='cap:'+String(code);
+  for(var i=0;i<s.length;i++){ h=((h*33)^s.charCodeAt(i))>>>0; }
+  return 'h'+h.toString(36);
+ }
+ function validCode(c){ return /^[0-9]{4,6}$/.test(String(c||'')); }
+ function readJSON(k){ try{ var r=localStorage.getItem(k); return r?JSON.parse(r):null; }catch(e){ return null; } }
+ function externalCodes(){
+  var out=[];
+  var cap=readJSON('capParentApprovalV1');
+  if(cap&&typeof cap.codeHash==='string'&&cap.codeHash) out.push({src:'cap',h:cap.codeHash});
+  var gg=readJSON('galacticGoKidsV1');
+  if(gg&&gg.pin&&gg.pin.salt&&gg.pin.hash) out.push({src:'gg',h:gg.pin});
+  return out;
+ }
+ function hasAnyCode(){ return !!S.code||externalCodes().length>0; }
+ function checkExternal(code,x){
+  if(x.src==='cap'){
+   if(x.h.indexOf('p2$')===0) return checkP2(code,x.h);
+   return Promise.resolve(capLegacy(code)===x.h);
+  }
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(x.h.salt+':'+String(code))).then(function(b){
+   var a=new Uint8Array(b),s='';
+   for(var i=0;i<a.length;i++) s+=('0'+a[i].toString(16)).slice(-2);
+   return s===String(x.h.hash).toLowerCase();
+  });
+ }
+ function rawVerify(code){
+  if(!validCode(code)||!subtle()) return Promise.resolve(false);
+  if(S.code) return checkP2(code,S.code);
+  var ext=externalCodes(), i=0;
+  function next(){ if(i>=ext.length) return false; return checkExternal(code,ext[i++]).then(function(o){ return o?true:next(); },next); }
+  return Promise.resolve(false).then(next);
+ }
+ function lockLeft(){ var u=(S.lock&&S.lock.until)||0; return u>Date.now()?u-Date.now():0; }
+ function mins(ms){ return Math.max(1,Math.ceil(ms/60000)); }
+ function verify(code){
+  var left=lockLeft();
+  if(left) return Promise.resolve({ok:false,msg:'Too many wrong tries. Try again in '+mins(left)+' min.'});
+  return rawVerify(code).then(function(ok){
+   if(ok){ S.lock={fails:0,until:0}; save(S); return {ok:true}; }
+   S.lock.fails=(S.lock.fails||0)+1;
+   if(S.lock.fails>=LOCK_TRIES){
+    S.lock={fails:0,until:Date.now()+LOCK_MS}; save(S);
+    return {ok:false,msg:'Too many wrong tries. The family code is locked for 5 minutes.'};
+   }
+   save(S);
+   var n=LOCK_TRIES-S.lock.fails;
+   return {ok:false,msg:"That code doesn't match. A parent enters the family code. "+n+(n===1?' try':' tries')+' left.'};
+  },function(){ return {ok:false,msg:"This browser can't check the family code. Please try another browser."}; });
+ }
+
+ /* ---------- panel states ---------- */
+ function showForm(){
+  var already=$('siAlready'), mfa=$('siMfa');
+  if(already&&!already.hidden) return;
+  if(mfa&&!mfa.hidden) return;
+  show('siFormPanel',true);
+ }
+ function state(name){
+  show('siAgePanel', name!=='done');
+  show('siAgeAsk', name==='ask');
+  show('siAgeCode', name==='code');
+  show('siAgeCreate', name==='create');
+  show('siAgeKid', name==='kid');
+ }
+ function done(){ state('done'); showForm(); maybeGoNext(); }
+ function kid(){ state('kid'); showForm(); }
+ function setSessionBand(b){ try{ sessionStorage.setItem(SESSION_BAND,b); }catch(e){} }
+ function approveKid(){
+  S.band='under13-approved'; save(S);
+  kid();
+ }
+ function maybeGoNext(){
+  var n=validNext(); if(!n) return;
+  var tries=0;
+  (function poll(){
+   var sb=window.__galaSb;
+   if(sb&&sb.auth&&sb.auth.getSession){
+    sb.auth.getSession().then(function(r){
+     if(r&&r.data&&r.data.session){ try{ location.replace(n); }catch(e){} }
+    }).catch(function(){});
+    return;
+   }
+   if(++tries<20) setTimeout(poll,250);
+  })();
+ }
+
+ /* ---------- wire the age step ---------- */
+ var mSel=$('siAgeMonth'), ySel=$('siAgeYear');
+ if(mSel&&ySel){
+  ['January','February','March','April','May','June','July','August','September','October','November','December'].forEach(function(nm,i){
+   var o=document.createElement('option'); o.value=String(i+1); o.textContent=nm; mSel.appendChild(o);
+  });
+  var cy=new Date().getFullYear();
+  for(var yr=cy; yr>=cy-110; yr--){ var o2=document.createElement('option'); o2.value=String(yr); o2.textContent=String(yr); ySel.appendChild(o2); }
+ }
+ var goBtn=$('siAgeGo');
+ if(goBtn) goBtn.addEventListener('click',function(){
+  var err=$('siAgeErr');
+  var mm=parseInt(mSel&&mSel.value,10), yy=parseInt(ySel&&ySel.value,10);
+  if(!mm||!yy){ if(err) err.textContent='Please choose a birth month and a birth year.'; return; }
+  if(err) err.textContent='';
+  var b=bandFor(mm,yy);
+  if(mSel) mSel.value=''; if(ySel) ySel.value=''; /* forget the answer */
+  if(b==='under13'){
+   if(hasAnyCode()) state('code'); else state('create');
+   return;
+  }
+  S.band=b; save(S); setSessionBand(b);
+  done();
+ });
+ var codeGo=$('siCodeGo');
+ if(codeGo) codeGo.addEventListener('click',function(){
+  var inp=$('siCodeIn'), msg=$('siCodeMsg');
+  var left=lockLeft();
+  if(left){ if(msg) msg.textContent='Too many wrong tries. Try again in '+mins(left)+' min.'; return; }
+  codeGo.disabled=true;
+  verify(inp?inp.value:'').then(function(r){
+   codeGo.disabled=false;
+   if(inp) inp.value='';
+   if(!r.ok){ if(msg) msg.textContent=r.msg; return; }
+   approveKid();
+  });
+ });
+ var codeBack=$('siCodeBack');
+ if(codeBack) codeBack.addEventListener('click',function(){ state('ask'); });
+ var createGo=$('siCreateGo');
+ if(createGo) createGo.addEventListener('click',function(){
+  var a=$('siNewCode1'), b2=$('siNewCode2'), msg=$('siCreateMsg');
+  if(!subtle()){ if(msg) msg.textContent="This browser can't secure a family code. Please try another browser."; return; }
+  if(!validCode(a&&a.value)){ if(msg) msg.textContent='Please use 4 to 6 digits.'; return; }
+  if(a.value!==b2.value){ if(msg) msg.textContent="The two codes don't match. Please type the same code twice."; return; }
+  var code=a.value; a.value=''; b2.value='';
+  createGo.disabled=true;
+  makeHash(code).then(function(h){
+   createGo.disabled=false;
+   S.code=h; save(S);
+   approveKid();
+  },function(){ createGo.disabled=false; if(msg) msg.textContent="This browser can't secure a family code. Please try another browser."; });
+ });
+ var createBack=$('siCreateBack');
+ if(createBack) createBack.addEventListener('click',function(){ state('ask'); });
+ var kidEnter=$('siKidEnter');
+ if(kidEnter) kidEnter.addEventListener('click',function(){
+  try{ localStorage.setItem(KID_KEY,JSON.stringify({v:1,mode:'kid',at:Date.now()})); }catch(e){}
+  location.replace(validNext()||'/');
+ });
+
+ /* ---------- initial state ---------- */
+ var b0=S.band;
+ if(b0==='13to17'||b0==='18plus'){ done(); }
+ else if(b0==='under13-approved'){ kid(); }
+ else { state('ask'); }
+})();
+</script>
+</body>
+</html>

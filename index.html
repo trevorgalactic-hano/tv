@@ -1,1 +1,1537 @@
-<!doctype html><title>GALA♾️ TV</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GALA♾️ TV — Watch Trevor Galactic's Films &amp; Shows, Free</title>
+<meta name="description" content="GALA♾️ TV — watch Trevor Galactic's films and shows, free: the animated films, GALA News Network blurbs, golden-age public-domain classics, and the album performance films. GALA♾️ Galactic Media Company." />
+<!-- TG-AGE-GATE 1.1.0 --><script src="/age-gate.js"></script>
+<!-- GALA♾️ Age Screen rung 1.0 · Dec 3, 2026 · TNT Legal & Trust fixes, approved by Trevor, Dec 3 2026 · E-04 part 1: sign-up guard. Every sb.auth.signUp on the site (/signup, /launch, /training, /work)
+     runs only after this tab answered the age question on /signup with 13 or older. Under 13: no account, final. -->
+<script id="gala-signup-guard-script">
+/* GALA♾️ Age Screen rung 1.0 · Dec 3, 2026 · TNT Legal & Trust fixes, approved by Trevor, Dec 3 2026
+   E-04 sign-up guard. Reads the session-only age band set by the /signup age question
+   (sessionStorage galaAgeBandV1 = "u13" | "13to17" | "18plus"; no birth date is kept anywhere).
+   Wraps supabase.createClient() so auth.signUp() refuses — without any network request —
+   unless the band is 13to17 or 18plus. Under-13 accounts are not offered, ever (Trevor, Dec 3 2026). */
+(function(){
+  'use strict';
+  var KEY='galaAgeBandV1';
+  function band(){ try{ return sessionStorage.getItem(KEY); }catch(e){ return null; } }
+  function mayCreate(){ var b=band(); return b==='13to17'||b==='18plus'; }
+  function refuse(){
+    var onSignup=(location.pathname.replace(/\/+$/,'')==='/signup');
+    return Promise.resolve({data:{user:null,session:null},error:{message: onSignup ?
+      'Please answer the question above first.' :
+      'New accounts start on the Sign Up page at /signup.'}});
+  }
+  function wrapClient(c){
+    try{
+      if(c&&c.auth&&typeof c.auth.signUp==='function'&&!c.auth.__galaAgeGuard){
+        var real=c.auth.signUp.bind(c.auth);
+        c.auth.signUp=function(){ return mayCreate()?real.apply(null,arguments):refuse(); };
+        c.auth.__galaAgeGuard=true;
+      }
+    }catch(e){}
+    return c;
+  }
+  function wrapLib(lib){
+    try{
+      if(lib&&typeof lib.createClient==='function'&&!lib.__galaAgeGuard){
+        var cc=lib.createClient;
+        lib.createClient=function(){ return wrapClient(cc.apply(this,arguments)); };
+        lib.__galaAgeGuard=true;
+      }
+    }catch(e){}
+    return lib;
+  }
+  var held=wrapLib(window.supabase);
+  try{
+    Object.defineProperty(window,'supabase',{configurable:false,enumerable:true,
+      get:function(){ return held; }, set:function(v){ held=wrapLib(v); }});
+  }catch(e){}
+  window.GALA_AGE_BAND=function(){ return band(); };
+})();
+</script>
+<link rel="stylesheet" href="/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  .fest-wrap{max-width:820px;margin:0 auto;padding:1rem}
+  .fest-hero{text-align:center;padding:1.6rem .4rem .6rem}
+  .fest-hero img.mark{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(57,213,232,.35))}
+  .fest-hero .brandline{letter-spacing:.25em;text-transform:uppercase;color:#39d5e8;font-size:.78rem;font-weight:700;margin:.5rem 0 0}
+  .fest-hero h1{font-family:'Orbitron',sans-serif;color:#C9A227;font-size:2.2rem;margin:.35rem 0 .2rem}
+  .fest-hero .tagline{font-size:1.3rem;color:#f3ead8;font-style:italic;margin:.2rem 0}
+  .fest-hero .motto{font-family:'Orbitron',sans-serif;letter-spacing:.1em;color:#C9A227;font-weight:700;font-size:.95rem;margin:.45rem 0 .2rem}
+  .fest-hero p.lede{color:#f3ead8;font-size:1.05rem;line-height:1.65;max-width:640px;margin:.8rem auto}
+  .prep-chip{display:inline-block;background:#39d5e8;color:#06222b;border-radius:999px;padding:.3rem .9rem;font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em}
+  .fest-panel{background:#161616;border:1px solid rgba(201,162,39,.28);border-radius:16px;padding:1.1rem 1.2rem;margin:1rem 0}
+  .fest-panel h2{color:#f3ead8;font-family:'Orbitron',sans-serif;font-size:1.15rem;margin:.1rem 0 .5rem;text-align:center}
+  .fest-panel p{color:#f3ead8;line-height:1.65;margin:.4rem 0}
+  .lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;margin:.6rem 0}
+  .act{background:#1e1e1e;border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.9rem}
+  .act h3{color:#C9A227;font-family:'Orbitron',sans-serif;font-size:1rem;margin:.1rem 0 .35rem}
+  .act p{color:#f3ead8;line-height:1.55;margin:0;font-size:.95rem}
+  .act .art{display:block;font-size:.74rem;color:#39d5e8;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:.3rem}
+  .road{margin:.6rem 0}
+  .stage{display:flex;align-items:center;gap:.8rem;background:#1e1e1e;border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.75rem .9rem;margin:.5rem 0}
+  .stage .num{font-family:'Orbitron',sans-serif;color:#39d5e8;font-weight:700;font-size:.85rem;letter-spacing:.06em;white-space:nowrap}
+  .stage .what{color:#f3ead8;line-height:1.45}
+  .stage .what b{color:#C9A227}
+  .stage .status{margin-left:auto;font-family:'Orbitron',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:.28rem .7rem;white-space:nowrap}
+  .st-done{background:#C9A227;color:#000}
+  .st-live{background:#39d5e8;color:#06222b}
+  .st-lock{background:#2a2a2a;color:#b8a888;border:1px solid #444}
+  .st-fest{background:#C9A227;color:#000;box-shadow:0 0 14px rgba(201,162,39,.55)}
+  .signup-form{max-width:420px;margin:.8rem auto 0}
+  .signup-form input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #C9A227;background:#241722;color:#fff;margin-bottom:10px;font-size:14px}
+  .signup-form button{width:100%;padding:11px;border:none;border-radius:10px;background:#C9A227;color:#000000;font-weight:700;font-size:15px;cursor:pointer}
+  .fine{font-size:.8rem;color:#b8a888;text-align:center}
+  .theater{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.9rem;margin:.7rem 0}
+  .showing{background:#1e1e1e;border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.9rem}
+  .showing h3{color:#C9A227;font-family:'Orbitron',sans-serif;font-size:1rem;margin:.1rem 0 .35rem}
+  .showing .art{display:block;font-size:.74rem;color:#39d5e8;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:.3rem}
+  .showing video{width:100%;border-radius:10px;display:block;background:#000;margin:.4rem 0}
+  .showing p{color:#f3ead8;line-height:1.55;margin:.3rem 0 0;font-size:.95rem}
+  .showing.finale{border:1px solid #C9A227;box-shadow:0 0 14px rgba(201,162,39,.35);text-align:center}
+  .showing.finale img{width:100%;border-radius:10px;display:block;margin:.4rem 0}
+  .soon-chip{display:inline-block;background:#C9A227;color:#000;border-radius:999px;padding:.3rem .9rem;font-family:'Orbitron',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;margin:.35rem 0}
+</style>
+<style id="tgt-player-style">
+:root{--ink:#fff;--dim:#a3a3a3}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+body{padding-bottom:9.5rem}
+a{color:#fff;text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:1rem 1rem 2.5rem}
+header.top{text-align:center;padding:1.2rem 0 .4rem}
+h1{font-size:clamp(1.6rem,4.5vw,2.4rem);letter-spacing:.06em;margin:.2rem 0;color:#fff;font-weight:700}
+.sub{color:#fff;font-size:1rem;letter-spacing:.04em;margin:.15rem 0 0}
+.lede{color:var(--dim);max-width:46rem;margin:.4rem auto 0;line-height:1.55;font-size:1rem}
+.rule{max-width:46rem;margin:.9rem auto 0;color:var(--ink);font-size:.95rem;line-height:1.5}
+.card{padding:0;margin-top:2.4rem}
+.card h2{margin:.1rem 0 .6rem;font-size:1.05rem;letter-spacing:.08em;color:#fff;font-weight:600}
+/* ---------- the television ---------- */
+/* the screen freezes at the top of the viewport while the guide scrolls beneath it */
+#tvSet{position:sticky;top:0;z-index:40;background:#000}
+.screenwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.screenwrap video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+#osd{position:absolute;top:.8rem;left:.8rem;background:rgba(0,0,0,.85);padding:.45rem .8rem;font-size:clamp(.95rem,2.6vw,1.25rem);letter-spacing:.05em;color:#fff;opacity:0;transition:opacity .5s;pointer-events:none;z-index:4}
+#slate{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;background:#000;z-index:3}
+#slate .big{font-size:clamp(1.5rem,5vw,2.6rem);letter-spacing:.08em;color:#fff}
+#slate p{color:var(--dim);max-width:32rem;line-height:1.55}
+#screenMsg{position:absolute;inset:auto 0 0 0;display:none;background:rgba(0,0,0,.9);color:var(--ink);padding:.6rem .9rem;font-size:.95rem;line-height:1.5;z-index:4}
+#tapPlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);z-index:5;cursor:pointer;border:none;color:#fff;font:inherit;font-size:clamp(1.1rem,3.5vw,1.6rem);letter-spacing:.05em}
+/* ---------- guide ---------- */
+.chan{display:flex;gap:.8rem;align-items:center;padding:.7rem .2rem}
+.chan .num{flex:0 0 3.2rem;text-align:center;font-size:1.3rem;color:#fff}
+.chan .meta{flex:1;min-width:0}
+.chan .name{color:#fff;font-size:1.02rem}
+.chan .desc{color:var(--dim);font-size:.9rem;line-height:1.45}
+button.watch,button.station,button.preset,button.cbtn{font:inherit;font-size:.92rem;background:transparent;color:#fff;border:none;padding:.45rem .95rem;cursor:pointer}
+button.watch.on,button.station.on{background:#fff;color:#000;font-weight:bold}
+a.door{font:inherit;font-size:.92rem;color:#fff;padding:.45rem 0;text-decoration:underline;white-space:nowrap}
+/* ---------- radio ---------- */
+#radioNow{color:var(--dim);margin-top:.6rem;font-size:.95rem}
+#radioNow b{color:#fff;font-weight:normal}
+/* ---------- comments ---------- */
+#commentsList{display:flex;flex-direction:column;gap:.45rem;max-height:320px;overflow-y:auto;padding:.4rem 0}
+.cmt{padding:.4rem .2rem}
+.cmt .who{color:#fff;font-size:.88rem}
+.cmt .when{color:var(--dim);font-size:.8rem;margin-left:.5rem}
+.cmt .what{line-height:1.5;margin-top:.15rem;word-wrap:break-word}
+.cmtform{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.cmtform input[type=text]{font:inherit;background:#111;color:#fff;border:none;padding:.5rem .7rem}
+#cmtName{flex:0 1 11rem}
+#cmtBody{flex:1 1 16rem}
+#commentsNote{color:var(--dim);font-size:.9rem;line-height:1.5;margin-top:.5rem}
+p.learn{line-height:1.6;margin:.4rem 0}
+ul.learn{line-height:1.65;margin:.3rem 0 .3rem 1.1rem;padding:0}
+footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:2.4rem;line-height:1.6}
+/* ---------- the remote (bottom controller) ---------- */
+#remote{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#000;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom))}
+#remote .inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.55rem .9rem;align-items:center;justify-content:center}
+#remote .grp{display:flex;align-items:center;gap:.45rem}
+#remote .lbl{font-size:.78rem;letter-spacing:.08em;color:var(--dim)}
+#chDisp{min-width:4.6rem;text-align:center;color:#fff;padding:.3rem .2rem;font-size:.95rem}
+#remote button{font:inherit;background:transparent;color:#fff;border:none;padding:.45rem .7rem;cursor:pointer;font-size:.92rem}
+#remote button.on{background:#fff;color:#000;font-weight:bold}
+#remote input[type=range]{width:6.2rem;accent-color:#fff}
+/* ---------- tap-flip hint · fullscreen · gear rise ---------- */
+#flipHint{position:absolute;left:50%;transform:translateX(-50%);font-size:2rem;line-height:1;color:#fff;opacity:0;transition:opacity .45s;pointer-events:none;z-index:4}
+#rotBtn{position:absolute;left:.55rem;bottom:.55rem;z-index:60;display:none;background:transparent;border:none;color:#fff;font:inherit;font-size:.92rem;letter-spacing:.03em;padding:.45rem .6rem;cursor:pointer}
+@media (pointer:coarse), (hover:none){ #rotBtn.show{display:block} }
+#gearBtn{position:absolute;right:.55rem;bottom:.55rem;width:54px;height:54px;border:none;background:transparent;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:60;padding:9px}
+#gearBtn svg{width:100%;height:100%;display:block;transition:transform .5s ease}
+#tvSet:fullscreen{display:flex;flex-direction:column;background:#000;width:100%;height:100%;position:static}
+#tvSet:-webkit-full-screen{display:flex;flex-direction:column;background:#000;width:100%;height:100%;position:static}
+#tvSet:fullscreen>section{flex:1 1 auto;display:flex;min-height:0}
+#tvSet:-webkit-full-screen>section{flex:1 1 auto;display:flex;min-height:0}
+#tvSet:fullscreen .screenwrap{flex:1 1 auto;width:100%;aspect-ratio:auto;min-height:0}
+#tvSet:-webkit-full-screen .screenwrap{flex:1 1 auto;width:100%;aspect-ratio:auto;min-height:0}
+#tvSet:fullscreen video{object-fit:contain}
+#tvSet:-webkit-full-screen video{object-fit:contain}
+/* in fullscreen the deck overlays the screen's bottom edge — the rotate/exit control moves to the top-right, clear of it */
+#tvSet:fullscreen #rotBtn{bottom:auto;top:.55rem;left:auto;right:.55rem}
+#tvSet:-webkit-full-screen #rotBtn{bottom:auto;top:.55rem;left:auto;right:.55rem}
+/* landscape on a phone: the deck sleeps below the screen — tap the gear and it rises */
+@media (orientation:landscape) and (max-height:500px){
+  body{padding-bottom:4.5rem}
+  #gearBtn{display:flex}
+  #remote{transform:translateY(115%);transition:transform .45s ease}
+  body.deck-up #remote{transform:translateY(0)}
+  body.deck-up #gearBtn svg{transform:rotate(135deg)}
+}
+/* landscape MODE on a touch device: the set owns the whole frame, picture contained, never cropped */
+@media (orientation:landscape) and (max-height:500px), (orientation:landscape) and (pointer:coarse){
+  #tvSet{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:45}
+  #tvSet>section{height:100%}
+  #tvSet .screenwrap{height:100%;aspect-ratio:auto}
+  #tvSet .screenwrap video{object-fit:contain}
+  #gearBtn{display:flex}
+  #remote{transform:translateY(115%);transition:transform .45s ease}
+  body.deck-up #remote{transform:translateY(0)}
+  body.deck-up #gearBtn svg{transform:rotate(135deg)}
+}
+</style>
+<style id="tgt-entrance-style">
+#tgtEntrance{font-family:Georgia,'Times New Roman',serif;color:#fff;max-width:1100px;margin:1rem auto 0;padding:0 .4rem}
+#tgtEntrance *{box-sizing:border-box}
+#tgtEntrance a{color:#fff;text-decoration:underline}
+#tgtEntrance .tgt-media{text-align:center;padding:.6rem .6rem 0}
+#tgtEntrance .tgt-media-head{font-size:clamp(1.1rem,3vw,1.5rem);font-weight:bold;letter-spacing:.35em;color:#fff;font-family:Georgia,'Times New Roman',serif}
+#tgtEntrance .tgt-media-sub{margin:.25rem auto 0;font-size:.95rem;line-height:1.5}
+#tgtEntrance .tgt-marquee{text-align:center;padding:1rem .6rem .4rem}
+#tgtEntrance .tgt-lights{color:#fff;letter-spacing:.5em;font-size:.8rem}
+#tgtEntrance .tgt-title{font-size:clamp(1.5rem,4.5vw,2.4rem);letter-spacing:.06em;margin:.3rem 0;color:#fff;font-family:Georgia,'Times New Roman',serif}
+#tgtEntrance .tgt-title .tgt-goldword{color:#fff}
+#tgtEntrance .tgt-tagline{max-width:44rem;margin:.3rem auto 0;line-height:1.55}
+#tgtEntrance .tgt-rule{max-width:46rem;margin:.8rem auto 0;font-size:.95rem;line-height:1.5}
+#tgtEntrance .tgt-legal{max-width:46rem;margin:.6rem auto 0;font-size:.92rem;line-height:1.5}
+#tgtEntrance .tgt-card{margin-top:1.6rem}
+#tgtEntrance .tgt-card h2{margin:.1rem 0 .6rem;font-size:1.15rem;letter-spacing:.04em;color:#fff;font-family:Georgia,'Times New Roman',serif}
+#tgtEntrance .tgt-screenwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+#tgtEntrance .tgt-screenwrap video{position:absolute;inset:0;width:100%;height:100%;background:#000;border:0}
+#tgtEntrance .tgt-screenwrap:fullscreen{width:100%;height:100%;aspect-ratio:auto;background:#000}
+#tgtEntrance .tgt-screenwrap:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;background:#000}
+#tgtEntrance .tgt-landrow{margin-top:.6rem;font-size:.95rem}
+#tgtEntrance button.tgt-land{font:inherit;font-size:.95rem;background:none;color:#fff;border:0;padding:0;cursor:pointer;text-decoration:underline}
+#tgtEntrance button.tgt-land[hidden]{display:none}
+#tgtNowBar{display:none;margin-top:.6rem;font-size:.98rem}
+#tgtNowBar b{font-weight:bold}
+#tgtEntrance .tgt-grid{display:block;margin-top:.4rem}
+#tgtEntrance .tgt-movie{padding:.8rem 0}
+#tgtEntrance .tgt-movie .tgt-poster{display:inline;font-size:1.15rem;margin-right:.4rem}
+#tgtEntrance .tgt-movie .tgt-t{display:inline;color:#fff;font-size:1.05rem;font-weight:bold}
+#tgtEntrance .tgt-movie .tgt-y{display:inline;color:#fff;font-size:.95rem}
+#tgtEntrance .tgt-movie .tgt-d{font-size:.95rem;line-height:1.55;margin:.3rem 0}
+#tgtEntrance .tgt-movie .tgt-row{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+#tgtEntrance button.tgt-play{font:inherit;font-size:.95rem;background:none;color:#fff;border:0;padding:0;cursor:pointer;text-decoration:underline}
+#tgtEntrance button.tgt-play.on{font-weight:bold;text-decoration:none}
+#tgtEntrance .tgt-movie .tgt-src{font-size:.85rem}
+#tgtEntrance .tgt-bigdoor{display:block;text-align:center;margin-top:1.8rem;color:#fff;text-decoration:underline;font-weight:bold;font-size:clamp(1.05rem,3vw,1.35rem);letter-spacing:.04em}
+#tgtEntrance p.tgt-learn{line-height:1.6;margin:.4rem 0;color:#fff}
+#tgtEntrance .tgt-credit{font-size:.88rem;line-height:1.6;margin:.6rem 0 0}
+</style>
+<style id="gala-tv-theme">
+/* ═══ GALA♾️ TV THEME — Trevor's design law, Dec 9, 2026: sci-fi futuristic + MINIMALIST.
+   Deep black space · dark glass shelves · cyan #39D5E8 + gold #C9A227 light ·
+   letterspaced labels · generous empty space · fewer, softer borders.
+   Styling layer only: it restyles the carried house blocks, it changes no content. ═══ */
+body{background:#000;background-image:radial-gradient(ellipse 90% 55% at 50% -10%,rgba(57,213,232,.08),transparent 60%),radial-gradient(ellipse 70% 50% at 88% -12%,rgba(201,162,39,.055),transparent 60%);background-attachment:fixed}
+.fest-wrap{max-width:1080px;padding:1.4rem 1.1rem 2.5rem}
+.fest-hero{padding:2.6rem .4rem 1rem}
+.fest-hero h1{letter-spacing:.16em;font-weight:700}
+.fest-hero .brandline{letter-spacing:.34em}
+.fest-panel{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));border:1px solid rgba(57,213,232,.16);border-radius:18px;padding:1.7rem 1.5rem;margin:1.8rem 0;box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fest-panel h2{letter-spacing:.22em;color:#e9dfc8;font-size:1.08rem;margin-bottom:.9rem}
+.fest-panel p{line-height:1.75}
+.theater{gap:1.25rem;margin:1.1rem 0}
+.showing{background:rgba(255,255,255,.025);border:1px solid rgba(201,162,39,.14);border-radius:14px;padding:1rem}
+.showing h3{letter-spacing:.05em}
+.showing .art{color:#39d5e8;letter-spacing:.15em}
+.showing video{border-radius:10px}
+.showing.finale{border-color:rgba(201,162,39,.55);box-shadow:0 0 18px rgba(201,162,39,.18)}
+#tgtEntrance{font-family:'Barlow',system-ui,sans-serif;max-width:1080px}
+#tgtEntrance .tgt-title,#tgtEntrance .tgt-card h2{font-family:'Orbitron',sans-serif;letter-spacing:.16em}
+#tgtEntrance .tgt-media-head{font-family:'Orbitron',sans-serif;color:#39d5e8}
+#tgtEntrance .tgt-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));border:1px solid rgba(57,213,232,.16);border-radius:18px;padding:1.4rem 1.3rem}
+.tv-footer{text-align:center;padding:2rem 1rem 7.5rem;color:#b8a888;font-size:.9rem;line-height:1.7}
+.tv-footer a{color:#39d5e8;text-decoration:none;font-family:'Orbitron',sans-serif;font-size:.82rem;letter-spacing:.14em;margin:0 .7rem}
+.tv-footer a:hover{color:#C9A227}
+
+/* — the television (TGT player, carried whole from /television) — */
+body{padding-bottom:0}
+#tvSet{max-width:1080px;margin:0 auto}
+.screenwrap{border:1px solid rgba(57,213,232,.16);border-radius:18px;box-shadow:0 0 24px rgba(57,213,232,.07)}
+#remote{background:rgba(3,6,12,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid rgba(57,213,232,.16)}
+#remote button{font-family:'Orbitron',sans-serif;letter-spacing:.1em;font-size:.82rem}
+#remote .lbl{font-family:'Orbitron',sans-serif;letter-spacing:.14em}
+#chDisp{font-family:'Orbitron',sans-serif;letter-spacing:.12em;color:#C9A227}
+#osd{background:rgba(3,6,12,.88);border:1px solid rgba(57,213,232,.25);border-radius:10px;font-family:'Orbitron',sans-serif;letter-spacing:.1em}
+#slate .gold{color:#C9A227}
+#screenMsg{border-top:1px solid rgba(57,213,232,.2)}
+#tapPlay{font-family:'Orbitron',sans-serif;letter-spacing:.14em}
+.tgt-clothing-rule{max-width:46rem;margin:.9rem auto 0;text-align:center;color:#f3ead8;font-size:.95rem;line-height:1.55}
+.tgt-watchbar{display:flex;align-items:center;gap:.7rem;margin:.45rem 0 .2rem;flex-wrap:wrap}
+.tgt-thumb{width:46px;height:46px;object-fit:cover;border-radius:8px;border:1px solid rgba(201,162,39,.3);background:#000}
+button.watch.tgt-watch{font-family:'Orbitron',sans-serif;font-size:.8rem;letter-spacing:.12em;color:#39d5e8;background:transparent;border:1px solid rgba(57,213,232,.35);border-radius:999px;padding:.45rem .9rem;cursor:pointer}
+button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;font-weight:700}
+.tgt-chnum{font-family:'Orbitron',sans-serif;font-size:.74rem;letter-spacing:.18em;color:#C9A227}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));border:1px solid rgba(57,213,232,.16);border-radius:18px;padding:1.4rem 1.3rem;margin:1.8rem 0}
+.card h2{letter-spacing:.22em;color:#e9dfc8;font-size:1.08rem}
+</style>
+</head>
+<body>
+<main class="fest-wrap">
+<style id="shs-style">
+.shs-strip{max-width:860px;margin:1rem auto;background:#101418;border:1px solid #39d5e8;border-radius:999px;padding:.5rem 1.1rem;color:#aee9f5;text-align:center;font-size:.92rem}
+.shs-strip b{color:#C9A227;font-family:Orbitron,system-ui,sans-serif}
+.shs-flash{animation:shsflash .8s ease}
+@keyframes shsflash{0%{box-shadow:0 0 0 rgba(201,162,39,0)}30%{box-shadow:0 0 44px rgba(201,162,39,.85)}100%{box-shadow:0 0 0 rgba(201,162,39,0)}}
+</style>
+<div class="shs-strip" data-sw-flash>🛡️ STANDING WATCH — stay an hour on TrevorGalactic.com, mint <b>100 GALA♾️ Coins</b> · earning <b><span data-sw-rate>100 coins an hour</span></b> while you stay · This hour: <b><span data-sw-earned>0</span> / <span data-sw-cap>100</span> SHS</b> · Watch time: <b><span data-sw-timer>00:00</span></b></div>
+
+  <div class="fest-hero">
+    <img class="mark" src="/gala-logo-clear.png" alt="GALA — the triple-infinity logo">
+    <p class="brandline">GALA♾️ Galactic Media Company presents</p>
+    <h1>📺 GALA♾️ TV</h1>
+    <p class="tagline">Watch Trevor Galactic's films and shows — free.</p>
+    <p class="motto">GALA♾️™ — the light that never stops shining</p>
+    <p class="lede">One screen, every shelf: the animated films, the news blurbs, the golden-age classics, and the album performance films. Pick a title, press play — that is the whole program. 🍿</p>
+  </div>
+
+<p class="tgt-clothing-rule">👕 <strong>The Clothing Rule:</strong> this is a family theater. Everyone in every video here wears clothing, the whole time — every channel, every program, no exceptions.</p>
+
+  <div id="tvSet">
+  <section aria-label="Television screen">
+    <div class="screenwrap" id="screenWrap">
+      <video id="tvVideo" playsinline poster="" preload="auto"></video>
+      <div id="osd"><span class="ch" id="osdCh">CH 1</span> · <span id="osdName">TGT</span></div>
+      <div id="slate">
+        <div class="big">GALA♾️ TV · <span class="gold">CHANNEL 1</span></div>
+        <p>Channel 1 is the house channel — ADVT, the Awake Dream Vision Team broadcast desk from TrevorGalactic.com, on air around the clock with news, weather, and space.</p>
+        <p><a class="door" href="https://trevorgalactic.com/advt">📡 Open the ADVT Broadcast →</a></p>
+      </div>
+      <button id="tapPlay" type="button">▶ TAP TO PLAY</button>
+      <div id="screenMsg"></div>
+      <div id="flipHint" aria-hidden="true"></div>
+      <button id="gearBtn" type="button" aria-label="Raise or lower the remote deck"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff"><rect x="43" y="4" width="14" height="20" rx="3"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(45 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(90 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(135 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(180 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(225 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(270 50 50)"/><rect x="43" y="4" width="14" height="20" rx="3" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="27"/><circle cx="50" cy="50" r="11" fill="#000"/></g></svg></button>
+      <button id="rotBtn" type="button" aria-label="Watch in landscape">↻ Landscape</button>
+    </div>
+  </section>
+  </div>
+
+<nav id="remote" class="sfdeck" aria-label="Television remote control">
+  <div class="inner">
+    <div class="grp">
+      <button id="chDown" type="button" aria-label="Channel down">CH ▼</button>
+      <div id="chDisp">CH 1</div>
+      <button id="chUp" type="button" aria-label="Channel up">CH ▲</button>
+      <button id="guideBtn" type="button">📖 Guide</button>
+    </div>
+    <div class="grp">
+      <span class="lbl">📺 TV</span>
+      <input type="range" id="tvVol" min="0" max="100" value="100" aria-label="TV volume">
+      <button id="tvMute" type="button" aria-label="Mute TV">🔊</button>
+    </div>
+    <div class="grp">
+      <span class="lbl">📻 RADIO</span>
+      <input type="range" id="radioVol" min="0" max="100" value="0" aria-label="Radio volume">
+      <button id="radioMute" type="button" aria-label="Mute radio">🔇</button>
+    </div>
+    <div class="grp">
+      <button class="preset" id="presetTv" type="button">📺 TV Only</button>
+      <button class="preset" id="presetRadio" type="button">📻 Radio Only</button>
+      <button class="preset" id="presetMix" type="button">🎚️ Mix</button>
+      <button id="fsBtn" type="button">⛶ Fullscreen</button>
+    </div>
+  </div>
+</nav>
+
+<div class="fest-panel" id="shelf-featured">
+    <h2>🌟 FEATURED PREMIERE — THE INFINITIES</h2>
+    <p style="text-align:center">The brand-new series: <strong>the Eternals return as Infinity's</strong>. Episode 1 is being built into a full 20-minute animated film, part by part — and every part premieres right here.</p>
+    <div class="theater">
+      <div class="showing"><span class="art">🎬 The Infinities · Episode 1 · Part 1 — with Narration</span><h3>“The Light That Never Stops” — Part 1</h3><div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="1">▶ Watch on the TV</button><span class="tgt-chnum">CH 2</span></div><p>Every light in Chrono Cove blinks in threes, the Chrono-Dial draws three infinity loops, and the Eternals step through the Gate of Three Loops. ♾️</p></div>
+    </div>
+  </div>
+
+<div class="fest-panel" id="shelf-tti">
+    <h2>🎞️ TIME TRAVELER &amp; INVISIGIRL — THE ANIMATED FILMS</h2>
+    <div class="theater">
+      <div class="showing"><span class="art">🎬 The Feature Presentation</span><h3>The Complete Series Trailer</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/gn-cover-tti.webp" alt=""><button type="button" class="watch tgt-watch" data-ch="2">▶ Watch on the TV</button><span class="tgt-chnum">CH 3</span></div><p>One minute, the whole saga: all 21 episodes of Time Traveler &amp; Invisigirl — the end of Earth, and everything after.</p></div>
+      <div class="showing"><span class="art">🎞️ Animated Episode</span><h3>Episode 0 — “The End of Earth”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep0-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="3">▶ Watch on the TV</button><span class="tgt-chnum">CH 4</span></div><p>The animated special: Earth has ended, and the last human and the last robot step back through time to restart the planet.</p></div>
+      <div class="showing"><span class="art">🎞️ Animated Episode</span><h3>Episode 1 — “The Minute That Went Missing”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep1-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="4">▶ Watch on the TV</button><span class="tgt-chnum">CH 5</span></div><p>The Episode 1 animation — a vanished minute, a dinosaur, a chase, and the first shadow of Ticktock.</p></div>
+      <div class="showing"><span class="art">🎞️ Animated Episode</span><h3>Episode 2 — “Pirates of the Wrong Century”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep2-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="5">▶ Watch on the TV</button><span class="tgt-chnum">CH 6</span></div><p>The Episode 2 animation — pirates, the open sea, and a crew very far from their own century.</p></div>
+    </div>
+    <p style="text-align:center">The full-length Time Traveler &amp; Invisigirl films are in production — the saga continues in this theater.</p>
+  </div>
+
+<div class="fest-panel" id="shelf-gnn">
+    <h2>📺 GALA NEWS NETWORK — THE COMIC BLURBS</h2>
+    <p style="text-align:center">Ten-second animated blurbs from GALA News Headquarters — one for every episode, broadcast hourly.</p>
+    <div class="theater">
+      <div class="showing"><span class="art">📺 GNN Blurb · The Premiere</span><h3>Ep 0 — “The End of Earth”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep0-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="6">▶ Watch on the TV</button><span class="tgt-chnum">CH 7</span></div><p>The broadcast that started it all: at the end of Earth, the last two people — one human, one robot — go back to restart the planet.</p></div>
+      <div class="showing"><span class="art">📺 GNN Blurb · Ep 1</span><h3>Ep 1 — “The Minute That Went Missing”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep1-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="7">▶ Watch on the TV</button><span class="tgt-chnum">CH 8</span></div><p>A minute vanishes clean out of the timeline — and the Time Traveler is the only one who notices.</p></div>
+      <div class="showing"><span class="art">📺 GNN Blurb · Ep 2</span><h3>Ep 2 — “Pirates of the Wrong Century”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep2-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="8">▶ Watch on the TV</button><span class="tgt-chnum">CH 9</span></div><p>Pirates of the wrong century board the wrong ship at entirely the wrong time.</p></div>
+      <div class="showing"><span class="art">📺 GNN Blurb · Ep 3</span><h3>Ep 3 — “The Invisible Field Trip”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep3-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="9">▶ Watch on the TV</button><span class="tgt-chnum">CH 10</span></div><p>Invisigirl takes the field trip nobody can see — least of all the chaperones.</p></div>
+      <div class="showing"><span class="art">📺 GNN Blurb · Ep 4</span><h3>Ep 4 — “Race to the First Moon Landing”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep4-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="10">▶ Watch on the TV</button><span class="tgt-chnum">CH 11</span></div><p>A race to the first Moon landing — run through time itself.</p></div>
+      <div class="showing"><span class="art">📺 GNN Blurb · Ep 5</span><h3>Ep 5 — “The Knight Who Knew Too Much”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep5-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="11">▶ Watch on the TV</button><span class="tgt-chnum">CH 12</span></div><p>A knight out of his century stands guard over a secret of the timeline.</p></div>
+      <div class="showing"><span class="art">📺 GNN Blurb · Ep 6</span><h3>Ep 6 — “Ticktock’s Revenge Clock”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep6-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="12">▶ Watch on the TV</button><span class="tgt-chnum">CH 13</span></div><p>Ticktock strikes back, with a clock wound tight and set for revenge.</p></div>
+    </div>
+  </div>
+
+<section id="tgtEntrance" aria-label="Now Showing — golden-age classics">
+<div class="tgt-card" id="shelf-now-showing">
+    <h2>🎞️ NOW SHOWING</h2>
+    <p class="tgt-src" style="text-align:center">The golden-age classics play on the television at the top of this page — pick one, and the set tunes straight to it.</p>
+    <div class="tgt-grid" id="tgtMovieGrid">
+      <div class="tgt-movie">
+        <div class="tgt-poster">🚢</div>
+        <div class="tgt-t">Gulliver's Travels</div>
+        <div class="tgt-y">1939 · Public Domain</div>
+        <div class="tgt-d">Fleischer Studios' animated musical adventure — a shipwrecked sailor washes up in Lilliput, where tiny people teach him big lessons about peace.</div>
+        <div class="tgt-row"><button class="tgt-play watch tgt-watch" type="button" data-ch="13">▶ Play on the TV · CH 14</button><a class="tgt-src" href="https://archive.org/details/gullivers-travels-1939-by-dave-fleischer" target="_blank" rel="noopener">View on archive.org</a></div>
+      </div>
+      <div class="tgt-movie">
+        <div class="tgt-poster">🦸</div>
+        <div class="tgt-t">Superman: Electric Earthquake</div>
+        <div class="tgt-y">1942 · Public Domain</div>
+        <div class="tgt-d">A Fleischer Superman cartoon short — a mad scientist shakes Metropolis with earthquake machines, and the Man of Steel answers. Faster than a speeding bullet!</div>
+        <div class="tgt-row"><button class="tgt-play watch tgt-watch" type="button" data-ch="14">▶ Play on the TV · CH 15</button><a class="tgt-src" href="https://archive.org/details/superman_electric_earthquake" target="_blank" rel="noopener">View on archive.org</a></div>
+      </div>
+      <div class="tgt-movie">
+        <div class="tgt-poster">🚂</div>
+        <div class="tgt-t">The General</div>
+        <div class="tgt-y">1926 · Public Domain</div>
+        <div class="tgt-d">Buster Keaton's silent masterpiece — a train engineer chases his stolen locomotive across the Civil War South in the greatest chase film ever made.</div>
+        <div class="tgt-row"><button class="tgt-play watch tgt-watch" type="button" data-ch="15">▶ Play on the TV · CH 16</button><a class="tgt-src" href="https://archive.org/details/the-general-1926_202505" target="_blank" rel="noopener">View on archive.org</a></div>
+      </div>
+      <div class="tgt-movie">
+        <div class="tgt-poster">🕐</div>
+        <div class="tgt-t">Safety Last!</div>
+        <div class="tgt-y">1923 · Public Domain</div>
+        <div class="tgt-d">Harold Lloyd climbs a skyscraper for love and a paycheck — home of the most famous clock-hanging shot in all of cinema. Hold your breath and laugh.</div>
+        <div class="tgt-row"><button class="tgt-play watch tgt-watch" type="button" data-ch="16">▶ Play on the TV · CH 17</button><a class="tgt-src" href="https://archive.org/details/safety-last-1923_202610" target="_blank" rel="noopener">View on archive.org</a></div>
+      </div>
+      <div class="tgt-movie">
+        <div class="tgt-poster">🎩</div>
+        <div class="tgt-t">The Immigrant</div>
+        <div class="tgt-y">1917 · Public Domain</div>
+        <div class="tgt-d">Charlie Chaplin's Little Tramp sails to America with empty pockets and a full heart — comedy and kindness in one short voyage.</div>
+        <div class="tgt-row"><button class="tgt-play watch tgt-watch" type="button" data-ch="17">▶ Play on the TV · CH 18</button><a class="tgt-src" href="https://archive.org/details/CC_1917_06_17_TheImmigrant" target="_blank" rel="noopener">View on archive.org</a></div>
+      </div>
+      <div class="tgt-movie">
+        <div class="tgt-poster">🌙</div>
+        <div class="tgt-t">A Trip to the Moon</div>
+        <div class="tgt-y">1902 · Public Domain</div>
+        <div class="tgt-d">Georges Méliès' Le Voyage dans la Lune — the first science-fiction film, hand-built from pure imagination, twenty-three years before anyone flew for real.</div>
+        <div class="tgt-row"><button class="tgt-play watch tgt-watch" type="button" data-ch="18">▶ Play on the TV · CH 19</button><a class="tgt-src" href="https://archive.org/details/a-trip-to-the-moon-1902-tmdbid-775" target="_blank" rel="noopener">View on archive.org</a></div>
+      </div>
+    </div>
+  </div>
+
+<div class="tgt-card">
+    <h2>📚 WHY THESE MOVIES ARE FREE</h2>
+    <p class="tgt-learn">Every film on this marquee is in the <strong>public domain</strong> — its copyright has run its course, so the movie now belongs to the whole public, forever. That's why the Internet Archive can keep them and why this theater can show them free. These are the pictures that taught the world how to dream on a screen: Méliès flew to the Moon in 1902, Chaplin crossed an ocean with nothing but a cane and a heart, Keaton chased a locomotive, Lloyd hung from a clock — and Fleischer's Superman still flies. Enjoy them the way their makers hoped: together, in the dark, for free.</p>
+    <p class="tgt-credit">Films preserved by the Internet Archive (archive.org) · GALA♾️ Galactic Media Company</p>
+  </div>
+</section>
+
+
+<div class="fest-panel" id="shelf-festival-1">
+    <h2>🎪 FESTIVAL 1 — THE THEATER</h2>
+    <p style="text-align:center;font-family:'Orbitron',sans-serif;color:#C9A227;font-weight:700;letter-spacing:.06em;font-size:1.05rem">THE WORLD'S LAST PERFORMANCE VIDEO — OF ANY ALBUM EVER MADE</p>
+    <p style="text-align:center">The theater doors are open. Below is the <strong>Festival 1 premiere lineup</strong>: six of the seven album worlds, screened as full-length performance films — each one carries you inside the world of the album for the full length of its signature song, performed by Trevor Galactic himself. Press play, step inside, and stay for the whole song. 🎬</p>
+    <div class="theater">
+      <div class="showing"><span class="art">🎬 Now Showing · World 1 of 7</span><h3>Safe Travels (2021)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-safe-travels.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="19">▶ Watch on the TV</button><span class="tgt-chnum">CH 20</span></div><p>Signature song: <strong>“Safe Travels”</strong> — the journey begins the way it always begins: a red car driving off across America at sunrise. 🚗</p></div>
+      <div class="showing"><span class="art">🎬 Now Showing · World 2 of 7</span><h3>Unicorn Powers (2022)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-unicorn-powers.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="20">▶ Watch on the TV</button><span class="tgt-chnum">CH 21</span></div><p>Signature song: <strong>“Unicorn Powers”</strong> — a starlit magical meadow, glowing flowers, and a unicorn waiting in the twilight. 🦄</p></div>
+      <div class="showing"><span class="art">🎬 Now Showing · World 3 of 7</span><h3>Till the Sun Comes Up (2022)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-till-the-sun-comes-up.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="21">▶ Watch on the TV</button><span class="tgt-chnum">CH 22</span></div><p>Signature song: <strong>“All In”</strong> — golden dawn breaking over the festival field, all the way till the sun comes up. 🌅</p></div>
+      <div class="showing"><span class="art">🎬 Now Showing · World 4 of 7</span><h3>Earth (2023)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-earth.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="22">▶ Watch on the TV</button><span class="tgt-chnum">CH 23</span></div><p>Signature song: <strong>“American Made”</strong> — the living planet in full bloom: green hills, a winding river, wildflowers everywhere. 🌍</p></div>
+      <div class="showing"><span class="art">🎬 Now Showing · World 5 of 7</span><h3>Devilish Angel (2023)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-devilish-angel.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="23">▶ Watch on the TV</button><span class="tgt-chnum">CH 24</span></div><p>Signature song: <strong>“Potion”</strong> — a warm bonfire under the stars, gathered with the friends you love. 🔥</p></div>
+      <div class="showing"><span class="art">🎬 Now Showing · World 6 of 7</span><h3>Time Traveler (2024)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-time-traveler.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="24">▶ Watch on the TV</button><span class="tgt-chnum">CH 25</span></div><p>Signature song: <strong>“Wonders”</strong> — a flight through the time vortex, past golden clocks and turning gears. 🕰️</p></div>
+      <div class="showing finale"><span class="art">👑 Now Showing · World 7 of 7 — THE FINALE</span><h3>Space Cadet (2026)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-space-cadet.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="25">▶ Watch on the TV</button><span class="tgt-chnum">CH 26</span></div><p>Signature song: <strong>“My Song”</strong> — the headliner finale: a lone cadet in white and gold among the stars above Earth's curve, a rocket rising on streams of music. 🚀</p></div>
+    </div>
+    <p style="text-align:center">All seven worlds are <strong>OPEN</strong> — Space Cadet has taken the stage, and Festival 1 is complete. GALA♾️™ — the light that never stops shining.</p>
+  </div>
+
+<div class="fest-panel" id="shelf-festival-2">
+    <h2>🎪 FESTIVAL 2 — THE SECOND PERFORMANCES</h2>
+    <p style="text-align:center;font-family:'Orbitron',sans-serif;color:#C9A227;font-weight:700;letter-spacing:.06em;font-size:1.05rem">EVERY WORLD, A SECOND SONG — THE ENCORE SEASON</p>
+    <p style="text-align:center">Festival 2 is here: a <strong>second performance film from every album world</strong> — a new AI-animated world for a second signature song, screened at full length. All seven worlds are showing now — the Space Cadet finale has taken the stage. Press play and step back inside. 🎬</p>
+    <div class="theater">
+      <div class="showing"><span class="art">🎬 Festival 2 · World 1 of 7</span><h3>Safe Travels (2021)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-safe-travels.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="26">▶ Watch on the TV</button><span class="tgt-chnum">CH 27</span></div><p>Second performance: <strong>“Blackhole”</strong> — the red car returns at night, driving beneath a swirling golden black hole as the stars bend into streams of light. 🕳️</p></div>
+      <div class="showing"><span class="art">🎬 Festival 2 · World 2 of 7</span><h3>Unicorn Powers (2022)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-unicorn-powers.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="27">▶ Watch on the TV</button><span class="tgt-chnum">CH 28</span></div><p>Second performance: <strong>“Starshine”</strong> — the unicorn beneath a sky of giant shining stars, starlight raining gently over the meadow. ✨</p></div>
+      <div class="showing"><span class="art">🎬 Festival 2 · World 3 of 7</span><h3>Till the Sun Comes Up (2022)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-till-the-sun-comes-up.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="28">▶ Watch on the TV</button><span class="tgt-chnum">CH 29</span></div><p>Second performance: <strong>“Picturesque”</strong> — a picture-perfect countryside at sunrise, a winding road, and hot-air balloons rising into golden light. 🎈</p></div>
+      <div class="showing"><span class="art">🎬 Festival 2 · World 4 of 7</span><h3>Earth (2023)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-earth.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="29">▶ Watch on the TV</button><span class="tgt-chnum">CH 30</span></div><p>Second performance: <strong>“Flowers”</strong> — endless wildflower fields blooming in waves of color beside a winding river, butterflies on the morning air. 🌸</p></div>
+      <div class="showing"><span class="art">🎬 Festival 2 · World 5 of 7</span><h3>Devilish Angel (2023)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-devilish-angel.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="30">▶ Watch on the TV</button><span class="tgt-chnum">CH 31</span></div><p>Second performance: <strong>“Angel”</strong> — the bonfire under a vast starry sky, and a soft golden angel-light glowing above the flames. 👼</p></div>
+      <div class="showing"><span class="art">🎬 Festival 2 · World 6 of 7</span><h3>Time Traveler (2024)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-time-traveler.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="31">▶ Watch on the TV</button><span class="tgt-chnum">CH 32</span></div><p>Second performance: <strong>“Lone Star”</strong> — a single brilliant star over the desert night, a vintage car parked beneath it, and the whole cosmic sky above. ⭐</p></div>
+      <div class="showing finale"><span class="art">👑 Now Showing · World 7 of 7 — THE FINALE</span><h3>Space Cadet (2026)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-space-cadet.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="32">▶ Watch on the TV</button><span class="tgt-chnum">CH 33</span></div><p>Second performance: <strong>“Trapeze to Heaven”</strong> — the Festival 2 finale: a lone cadet in white and gold swinging on a glowing trapeze among the stars above Earth's curve, heaven's light opening above. 🚀</p></div>
+    </div>
+    <p style="text-align:center">All seven worlds of Festival 2 are <strong>OPEN</strong> — Space Cadet has taken the stage, and Festival 2 is complete. GALA♾️™ — the light that never stops shining.</p>
+  </div>
+
+<div class="fest-panel" id="shelf-festival-3">
+    <h2>🎪 FESTIVAL 3 — THE THIRD PERFORMANCES</h2>
+    <p style="text-align:center;font-family:'Orbitron',sans-serif;color:#C9A227;font-weight:700;letter-spacing:.06em;font-size:1.05rem">EVERY WORLD, A THIRD SONG — THE TRILOGY SEASON</p>
+    <p style="text-align:center">Festival 3 is here: a <strong>third performance film from every album world</strong> — a new AI-animated world for a third signature song, screened at full length. All seven worlds are showing now. Press play and step back inside. 🎬</p>
+    <div class="theater">
+      <div class="showing"><span class="art">🎬 Festival 3 · World 1 of 7</span><h3>Safe Travels (2021)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-safe-travels.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="33">▶ Watch on the TV</button><span class="tgt-chnum">CH 34</span></div><p>Third performance: <strong>“Don't Settle”</strong> — the red convertible at a crossroads at dawn, choosing the open road as golden light breaks over the plains. 🚗</p></div>
+      <div class="showing"><span class="art">🎬 Festival 3 · World 2 of 7</span><h3>Unicorn Powers (2022)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-unicorn-powers.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="34">▶ Watch on the TV</button><span class="tgt-chnum">CH 35</span></div><p>Third performance: <strong>“Sacred Love”</strong> — the white unicorn with two young foals in a glowing meadow at twilight, fireflies rising all around. 🦄</p></div>
+      <div class="showing"><span class="art">🎬 Festival 3 · World 3 of 7</span><h3>Till the Sun Comes Up (2022)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-till-the-sun-comes-up.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="35">▶ Watch on the TV</button><span class="tgt-chnum">CH 36</span></div><p>Third performance: <strong>“Dulce”</strong> — a sweet small-town evening: string lights, a farmers' market at golden hour, and friends sharing treats. 🍬</p></div>
+      <div class="showing"><span class="art">🎬 Festival 3 · World 4 of 7</span><h3>Earth (2023)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-earth.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="36">▶ Watch on the TV</button><span class="tgt-chnum">CH 37</span></div><p>Third performance: <strong>“Recycle”</strong> — a bright green valley cleanup celebration: heroes planting trees and turning gathered materials into a shining community garden sculpture. ♻️</p></div>
+      <div class="showing"><span class="art">🎬 Festival 3 · World 5 of 7</span><h3>Devilish Angel (2023)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-devilish-angel.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="37">▶ Watch on the TV</button><span class="tgt-chnum">CH 38</span></div><p>Third performance: <strong>“Cherry Pie”</strong> — a country kitchen and orchard: cherries picked fresh, and a pie cooling on the windowsill at sunset. 🍒</p></div>
+      <div class="showing"><span class="art">🎬 Festival 3 · World 6 of 7</span><h3>Time Traveler (2024)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-time-traveler.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="38">▶ Watch on the TV</button><span class="tgt-chnum">CH 39</span></div><p>Third performance: <strong>“Flat Tire”</strong> — a traveler changing a flat tire on a desert highway at dusk, then driving on under the first stars. 🔧</p></div>
+      <div class="showing finale"><span class="art">👑 Now Showing · World 7 of 7 — THE FINALE</span><h3>Space Cadet (2026)</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/cover-space-cadet.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="39">▶ Watch on the TV</button><span class="tgt-chnum">CH 40</span></div><p>Third performance: <strong>“Darling”</strong> — the Festival 3 finale: the cadet and a companion in matching suits, helmets off, holding hands on a moon ridge, watching a golden Earthrise over a field of stars. 🚀</p></div>
+    </div>
+    <p style="text-align:center">All seven worlds of Festival 3 are <strong>OPEN</strong> — Space Cadet has taken the stage, and Festival 3 is complete. GALA♾️™ — the light that never stops shining.</p>
+  </div>
+  <section class="card" aria-label="Radio tuner">
+    <h2>📻 RADIO TUNER — PLAYS UNDER THE TV</h2>
+    <div id="stationList"></div>
+    <p id="radioNow">Radio is off. Pick a station, then ride the 📻 fader on the remote — the radio keeps playing while you change TV channels.</p>
+    <audio id="radioAudio" preload="none"></audio>
+  </section>
+
+  <section class="card" aria-label="Live comments">
+    <h2>💬 LIVE COMMENTS — ON THE BROADCAST</h2>
+    <div id="commentsList"><p style="color:var(--dim)">Loading the conversation…</p></div>
+    <form class="cmtform" id="cmtForm">
+      <input type="text" id="cmtName" maxlength="40" placeholder="Your name" aria-label="Your name">
+      <input type="text" id="cmtBody" maxlength="300" placeholder="Say something kind about what's playing…" aria-label="Your comment">
+      <button class="cbtn" type="submit">Post</button>
+    </form>
+    <p id="commentsNote">Keep it kind — family theater. Comments post with your TrevorGalactic.com hero account (the same account as Fairy 🧚 and Genie 🧞‍♂️ Instant Messenger). Not signed in? Comments are read-only until you sign in — <a href="https://trevorgalactic.com/fairy-im">open the Messenger to sign in</a>, then come back and join in.</p>
+  </section>
+</main>
+
+<footer class="tv-footer">
+  <p><a href="https://trevorgalactic.com">🏠 TREVORGALACTIC.COM</a> · <a href="https://trevorgalactic.com/radio">🎧 GST RADIO</a> · <a href="https://trevorgalactic.com/privacy">PRIVACY</a></p>
+  <p>© 2026 Trevor Galactic · GALA♾️ Galactic Media Company</p>
+</footer>
+
+<!-- GALA STANDING SHIELD (galaShieldV1) — Trevor's order Nov 23, 2026: the Standing Watch collapses into one shield button that guards the minting wallet. Panel layout v2 (Trevor, Nov 27, 2026): watch time first, then the wallet balance in gold, and the hourly mint kept minting below. -->
+<style>
+#galaShieldBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:9990;width:56px;height:56px;border-radius:50%;border:2px solid #C9A227;background:#101016;color:#f5eeda;font-size:27px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+#galaShieldBtn .gs-badge{position:absolute;top:-7px;right:-10px;background:#39d5e8;color:#04222a;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;border:1px solid #04222a}
+#galaShieldBtn .gs-dot{position:absolute;bottom:2px;right:4px;width:9px;height:9px;border-radius:50%;background:#57e389;border:1px solid #04222a}
+#galaShieldPanel{position:fixed;left:50%;transform:translateX(-50%);bottom:158px;z-index:9991;width:min(430px,94vw);background:#161616;border:1px solid #C9A227;border-radius:14px;color:#f5eeda;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.7);display:none;font-size:14px;line-height:1.5}
+#galaShieldPanel.open{display:block}
+#galaShieldPanel h3{margin:0 0 6px;color:#C9A227;font-size:17px}
+#galaShieldPanel .gs-row{display:flex;justify-content:space-between;border-bottom:1px solid #2c2c34;padding:5px 0}
+#galaShieldPanel .gs-row b{color:#39d5e8}
+#galaShieldPanel a.gs-link{display:inline-block;margin:8px 6px 0 0;padding:7px 12px;border:1px solid #C9A227;border-radius:9px;color:#f5eeda;text-decoration:none}
+#galaShieldPanel .gs-note{color:#a2987f;font-size:12px;margin-top:8px}
+#galaShieldPanel .gs-balrow{border-top:1px solid #C9A227;border-bottom:1px solid #C9A227;padding:8px 0;margin:4px 0}
+#galaShieldPanel .gs-balrow span{font-weight:700}
+#galaShieldPanel .gs-balrow b{color:#C9A227;font-size:19px}
+</style>
+<button type="button" id="galaShieldBtn" aria-label="Open the Standing Shield — your mint, wallet, and time on TrevorGalactic.com">🛡️<span class="gs-badge" id="gsBadge">0</span><span class="gs-dot" title="Standing Watch is on"></span></button>
+<div id="galaShieldPanel" role="dialog" aria-label="Standing Shield panel">
+  <h3>🛡️ THE STANDING SHIELD</h3>
+  <p style="margin:0 0 6px">The shield stands watch over your minting wallet — your coins are minting under its guard while you are here.</p>
+  <div class="gs-row"><span>🕐 Time here this session</span><b id="gsSess">00:00</b></div>
+  <div class="gs-row"><span>📅 Time here today</span><b id="gsToday">00:00</b></div>
+  <div class="gs-row"><span>🌎 Time on TrevorGalactic.com (this device)</span><b id="gsTotal">0m</b></div>
+  <div class="gs-row gs-balrow"><span>👛 Wallet balance</span><b><span id="gsBal">0</span> GALA♾️ Coins</b></div>
+  <div class="gs-row"><span>💵 In bills · ♾️ INF</span><b><span id="gsBills">0</span> bills · <span id="gsInf">0</span> INF</b></div>
+  <div class="gs-row"><span>⏱️ Standing mint this hour</span><b><span id="gsSwEarned">0</span> / <span id="gsSwCap">100</span> coins</b></div>
+  <div class="gs-row"><span>💰 Mint Loop this hour</span><b><span id="gsLoop">0</span> / 100 · bill at 100</b></div>
+  <a class="gs-link" href="https://trevorgalactic.com/finance">⛏️ Open My Mint</a>
+  <a class="gs-link" href="https://trevorgalactic.com/wallet">👛 Open My Wallet</a>
+  <a class="gs-link" href="https://trevorgalactic.com/wallet">🔐 Seal It With My Passphrase</a>
+  <p class="gs-note">Straight talk: your coins live on this device only — the Standing Shield watches them while you are here, and your own passphrase on the Wallet page is the real seal. No impossible promises are made here; your wallet stays with you.</p>
+</div>
+<script>
+(function(){
+  var LEDGER='galaSHSV1', TIMEKEY='galaShieldTimeV1';
+  function jget(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  function fmt(sec){ sec=Math.floor(sec||0); var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60; if(h>0) return h+'h '+(m<10?'0':'')+m+'m'; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+  function fmtTotal(sec){ sec=Math.floor(sec||0); var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60); return h>0? (h+'h '+m+'m') : (m+'m'); }
+  var tstore=jget(TIMEKEY)||{total:0};
+  var sessStart=Date.now();
+  var btn=document.getElementById('galaShieldBtn'), panel=document.getElementById('galaShieldPanel');
+  btn.addEventListener('click',function(){ panel.classList.toggle('open'); });
+  function render(){
+    var st=jget(LEDGER)||{};
+    var bal=Math.floor(st.balance||0);
+    document.getElementById('gsBadge').textContent=bal;
+    document.getElementById('gsBal').textContent=bal;
+    document.getElementById('gsBills').textContent=Math.floor(bal/100);
+    document.getElementById('gsInf').textContent=Math.floor(bal/1000);
+    var pres=st.presence||{};
+    document.getElementById('gsSwEarned').textContent=Math.floor(pres.earned||0);
+    var boost=!!(st.mine&&st.mine.active);
+    document.getElementById('gsSwCap').textContent=boost?150:100;
+    var loopN=0;
+    if(typeof st.mintedThisWindow==='number' && st.mintWindowStart && (Date.now()-st.mintWindowStart)<3600000) loopN=Math.floor(st.mintedThisWindow);
+    document.getElementById('gsLoop').textContent=loopN;
+    var sess=(Date.now()-sessStart)/1000;
+    document.getElementById('gsSess').textContent=fmt(sess);
+    document.getElementById('gsToday').textContent=fmt(pres.seconds||0);
+    document.getElementById('gsTotal').textContent=fmtTotal((tstore.total||0)+sess);
+  }
+  setInterval(function(){
+    tstore.total=(tstore.total||0)+5;
+    try{ localStorage.setItem(TIMEKEY,JSON.stringify(tstore)); }catch(e){}
+    render();
+  },5000);
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  var KEY = 'galaSHSV1';
+  /* SHS VAULT GATE (passphrase wallet): VAULT_MODE is 'off' (no vault on
+     this device), 'locked' (a sealed vault exists but this browser session
+     has not unlocked it), or 'unlocked' (the session holds the decrypted
+     ledger + derived key in sessionStorage only). */
+  var VAULT_KEY = 'galaSHSVaultV1', SESSION_KEY = 'galaSHSSessionV1', SESSION_RAWKEY_KEY = 'galaSHSRawKeyV1';
+  var VAULT_MODE = 'off';
+  try {
+    if (localStorage.getItem(VAULT_KEY)) {
+      VAULT_MODE = (sessionStorage.getItem(SESSION_KEY) && sessionStorage.getItem(SESSION_RAWKEY_KEY)) ? 'unlocked' : 'locked';
+    }
+  } catch(e) { VAULT_MODE = 'off'; }
+  function today(){ return new Date().toLocaleDateString('en-CA'); }
+  function blank(){ return {
+    balance: 0, totalMined: 0, totalEarned: 0, totalSpent: 0, harvested: 0, harvestCount: 0,
+    owned: {}, claims: {},
+    presence: { date: today(), windowStart: 0, earned: 0, seconds: 0 },
+    stats: { blocks: 0, bestRate: 0 },
+    mine: { name: '', style: 'gold', active: false, claimedAt: '', unharvested: 0, lastTick: 0 }
+  }; }
+  function load(){
+    var st;
+    if (VAULT_MODE === 'locked') { var lockedSt = blank(); lockedSt.locked = true; return lockedSt; }
+    try { st = JSON.parse((VAULT_MODE === 'unlocked' ? sessionStorage.getItem(SESSION_KEY) : localStorage.getItem(KEY)) || 'null'); } catch(e){ st = null; }
+    if (!st || typeof st !== 'object') st = blank();
+    var b = blank();
+    for (var k in b) { if (st[k] === undefined) st[k] = b[k]; }
+    if (!st.presence || typeof st.presence !== 'object') st.presence = b.presence;
+    if (!st.mine || typeof st.mine !== 'object') st.mine = b.mine;
+    if (st.mine.unharvested === undefined) st.mine.unharvested = 0;
+    if (st.mine.lastTick === undefined) st.mine.lastTick = 0;
+    if (!st.owned || typeof st.owned !== 'object') st.owned = {};
+    if (!st.claims || typeof st.claims !== 'object') st.claims = {};
+    if (!st.stats || typeof st.stats !== 'object') st.stats = b.stats;
+    if (!st.presence.windowStart || (Date.now() - st.presence.windowStart) >= 3600000) { st.presence = { date: today(), windowStart: Date.now(), earned: 0, seconds: 0 }; }
+    return st;
+  }
+  function save(st){
+    if (VAULT_MODE === 'locked') return;
+    var s;
+    try { s = JSON.stringify(st); } catch(e){ return; }
+    if (VAULT_MODE === 'unlocked') {
+      try { sessionStorage.setItem(SESSION_KEY, s); } catch(e){}
+      if (window.__SHS_RESEAL) { try { window.__SHS_RESEAL(s); } catch(e){} }
+      return;
+    }
+    try { localStorage.setItem(KEY, s); } catch(e){}
+  }
+  function credit(st, amount, kind){
+    st.balance += amount;
+    if (kind === 'mine') st.totalMined += amount; else st.totalEarned += amount;
+  }
+  function harvest(st){
+    var own = false;
+    if (!st) { st = load(); own = true; }
+    var pile = 0;
+    if (st.mine && typeof st.mine === 'object') pile = Math.floor(st.mine.unharvested || 0);
+    if (pile > 0) {
+      st.mine.unharvested = 0;
+      st.balance += pile;
+      st.totalEarned += pile;
+      st.harvested = (st.harvested || 0) + pile;
+      st.harvestCount = (st.harvestCount || 0) + 1;
+      if (own) save(st);
+    }
+    return pile;
+  }
+  function fmtClock(sec){
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function renderBalances(st){
+    var els = document.querySelectorAll('[data-shs-balance]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = st.locked ? '🔒 Wallet locked' : st.balance;
+  }
+  window.SHS = { KEY: KEY, today: today, load: load, save: save, credit: credit, harvest: harvest, fmtClock: fmtClock, renderBalances: renderBalances, vaultMode: function(){ return VAULT_MODE; }, locked: function(){ return VAULT_MODE === 'locked'; } };
+})();
+
+</script>
+
+<script>
+(function(){
+  if (!window.SHS) return;
+  var PERHOUR_NORMAL = 100, PERHOUR_BOOST = 125, CAP_NORMAL = 100, CAP_BOOST = 150;
+  function tick(){
+    var st = SHS.load();
+    if (st && st.locked) {
+      var lt = document.querySelectorAll('[data-sw-timer]'); for (var li = 0; li < lt.length; li++) lt[li].textContent = '🔒';
+      var le = document.querySelectorAll('[data-sw-earned]'); for (var lj = 0; lj < le.length; lj++) le[lj].textContent = '🔒';
+      var lc = document.querySelectorAll('[data-sw-cap]'); for (var lk = 0; lk < lc.length; lk++) lc[lk].textContent = '🔒';
+      var lr = document.querySelectorAll('[data-sw-rate]'); for (var lm = 0; lm < lr.length; lm++) lr[lm].textContent = 'wallet locked — unlock to resume earning';
+      SHS.renderBalances(st);
+      return;
+    }
+    var boost = !!(st.mine && st.mine.active);
+    var perHour = boost ? PERHOUR_BOOST : PERHOUR_NORMAL;
+    var cap = boost ? CAP_BOOST : CAP_NORMAL;
+    st.presence.seconds += 1;
+    var target = Math.floor(st.presence.seconds * perHour / 3600);
+    if (target > cap) target = cap;
+    var credited = false;
+    if (target > st.presence.earned) {
+      var delta = target - st.presence.earned;
+      if (boost) { st.mine.unharvested = (st.mine.unharvested || 0) + delta; }
+      else { SHS.credit(st, delta, 'earn'); }
+      st.presence.earned = target;
+      credited = true;
+    }
+    if (boost) st.mine.lastTick = Date.now();
+    SHS.save(st);
+    var t = document.querySelectorAll('[data-sw-timer]');
+    for (var i = 0; i < t.length; i++) t[i].textContent = SHS.fmtClock(st.presence.seconds);
+    var e = document.querySelectorAll('[data-sw-earned]');
+    for (var j = 0; j < e.length; j++) e[j].textContent = st.presence.earned;
+    var c = document.querySelectorAll('[data-sw-cap]');
+    for (var k = 0; k < c.length; k++) c[k].textContent = cap;
+    var r = document.querySelectorAll('[data-sw-rate]');
+    for (var m = 0; m < r.length; m++) r[m].textContent = boost ? '125 coins an hour' : '100 coins an hour';
+    var p = document.querySelectorAll('[data-mine-pile]');
+    for (var q = 0; q < p.length; q++) p[q].textContent = boost ? Math.floor(st.mine.unharvested || 0) : 0;
+    var h = document.querySelectorAll('[data-mine-harvested]');
+    for (var u = 0; u < h.length; u++) h[u].textContent = st.harvested || 0;
+    SHS.renderBalances(st);
+    if (credited) {
+      var f = document.querySelectorAll('[data-sw-flash]');
+      for (var n = 0; n < f.length; n++) { f[n].classList.remove('shs-flash'); void f[n].offsetWidth; f[n].classList.add('shs-flash'); }
+    }
+  }
+  setInterval(tick, 1000);
+  tick();
+})();
+
+</script>
+
+<script>
+/* SHSVAULT_MODULE v1 — passphrase protection for the SHS wallet (opt-in).
+   The member's passphrase never leaves the device and is never stored.
+   It derives an AES-GCM key on-device via PBKDF2 (random salt, iteration
+   count stored in the vault record). Only ciphertext + salt + IV are kept
+   in localStorage (galaSHSVaultV1). While the wallet is unlocked, the
+   decrypted ledger and the derived key live only in sessionStorage, and
+   every SHS save re-seals the vault. A forgotten passphrase cannot be
+   recovered — no server copy of the ledger exists anywhere. */
+(function(){
+  var VAULT_KEY = 'galaSHSVaultV1';
+  var SESSION_KEY = 'galaSHSSessionV1';
+  var SESSION_RAWKEY_KEY = 'galaSHSRawKeyV1';
+  var LEDGER_KEY = 'galaSHSV1';
+  var ITERATIONS = 310000;
+
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+  function ssSet(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} }
+  function ssDel(k){ try { sessionStorage.removeItem(k); } catch(e){} }
+
+  function b64enc(bytes){
+    var s = '', i, CH = 0x8000;
+    for (i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+  function b64dec(b64){
+    var s = atob(b64), out = new Uint8Array(s.length), i;
+    for (i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  function getVault(){
+    var raw = lsGet(VAULT_KEY);
+    if (!raw) return null;
+    try { var v = JSON.parse(raw); return (v && v.ct && v.salt && v.iv) ? v : null; } catch(e){ return null; }
+  }
+  function mode(){
+    if (!getVault()) return 'off';
+    return (ssGet(SESSION_KEY) && ssGet(SESSION_RAWKEY_KEY)) ? 'unlocked' : 'locked';
+  }
+  function subtleOk(){ return !!(window.crypto && crypto.subtle && crypto.subtle.importKey); }
+  function deriveKey(passphrase, saltBytes, iter){
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey']).then(function(base){
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: iter, hash: 'SHA-256' },
+        base, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+    });
+  }
+  function encryptStr(key, plaintext){
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(plaintext)).then(function(ct){
+      return { iv: b64enc(iv), ct: b64enc(new Uint8Array(ct)) };
+    });
+  }
+  function decryptStr(key, rec){
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64dec(rec.iv) }, key, b64dec(rec.ct)).then(function(buf){
+      return new TextDecoder().decode(buf);
+    });
+  }
+  function writeVault(saltB64, iter, sealed){
+    lsSet(VAULT_KEY, JSON.stringify({ v: 1, kdf: 'PBKDF2', hash: 'SHA-256', iter: iter, salt: saltB64, iv: sealed.iv, ct: sealed.ct, updatedAt: new Date().toISOString() }));
+  }
+  function exportRaw(key){
+    return crypto.subtle.exportKey('raw', key).then(function(buf){ return b64enc(new Uint8Array(buf)); });
+  }
+  function importRaw(b64){
+    return crypto.subtle.importKey('raw', b64dec(b64), { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  }
+
+  /* ---- re-seal on save: the SHS core calls window.__SHS_RESEAL while unlocked ---- */
+  var sealTimer = null, sealPending = null, sealing = false;
+  function flushSeal(){
+    if (sealing || !sealPending) return Promise.resolve();
+    var rec = getVault(), raw = ssGet(SESSION_RAWKEY_KEY);
+    if (!rec || !raw) { sealPending = null; return Promise.resolve(); }
+    var text = sealPending; sealPending = null; sealing = true;
+    return importRaw(raw).then(function(key){ return encryptStr(key, text); }).then(function(sealed){
+      var cur = getVault();
+      if (cur) writeVault(cur.salt, cur.iter || ITERATIONS, sealed);
+      sealing = false;
+      if (sealPending) return flushSeal();
+    }).catch(function(){ sealing = false; });
+  }
+  window.__SHS_RESEAL = function(text){
+    sealPending = text;
+    if (sealTimer) clearTimeout(sealTimer);
+    sealTimer = setTimeout(flushSeal, 1500);
+  };
+  if (window.addEventListener) {
+    window.addEventListener('pagehide', function(){ if (sealPending) flushSeal(); });
+  }
+  if (document.addEventListener) {
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'hidden' && sealPending) flushSeal();
+    });
+  }
+
+  /* ---- actions (UI handlers reload the page after these resolve) ---- */
+  function currentPlaintext(){
+    var p = lsGet(LEDGER_KEY);
+    if (p) return p;
+    if (window.SHS) { try { return JSON.stringify(SHS.load()); } catch(e){} }
+    return '{"balance":0,"totalMined":0,"totalEarned":0,"totalSpent":0,"owned":{},"claims":{},"presence":{"date":"","earned":0,"seconds":0},"stats":{"blocks":0,"bestRate":0},"mine":{"name":"","style":"gold","active":false,"claimedAt":""}}';
+  }
+  function setup(pass1, pass2){
+    if (!subtleOk()) return Promise.reject(new Error('Passphrase protection needs a secure (HTTPS) connection, and WebCrypto is not available here.'));
+    if (!pass1 || pass1.length < 8) return Promise.reject(new Error('Choose a passphrase of at least 8 characters — longer is stronger.'));
+    if (pass1 !== pass2) return Promise.reject(new Error('The two passphrases do not match. Nothing was changed.'));
+    if (getVault()) return Promise.reject(new Error('Passphrase protection is already on for this wallet.'));
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var plain = currentPlaintext();
+    return deriveKey(pass1, salt, ITERATIONS).then(function(key){
+      return encryptStr(key, plain).then(function(sealed){
+        return exportRaw(key).then(function(rawB64){
+          writeVault(b64enc(salt), ITERATIONS, sealed);
+          lsDel(LEDGER_KEY);
+          ssSet(SESSION_KEY, plain);
+          ssSet(SESSION_RAWKEY_KEY, rawB64);
+        });
+      });
+    });
+  }
+  function unlock(pass){
+    var rec = getVault();
+    if (!rec) return Promise.reject(new Error('Passphrase protection is not on for this wallet.'));
+    if (!subtleOk()) return Promise.reject(new Error('Passphrase protection needs a secure (HTTPS) connection, and WebCrypto is not available here.'));
+    return deriveKey(pass, b64dec(rec.salt), rec.iter || ITERATIONS).then(function(key){
+      return decryptStr(key, rec).then(function(plain){
+        return exportRaw(key).then(function(rawB64){
+          ssSet(SESSION_KEY, plain);
+          ssSet(SESSION_RAWKEY_KEY, rawB64);
+        });
+      });
+    }).catch(function(){
+      throw new Error('That passphrase did not open this wallet. Nothing was changed.');
+    });
+  }
+  function lockNow(){
+    ssDel(SESSION_KEY);
+    ssDel(SESSION_RAWKEY_KEY);
+    return Promise.resolve();
+  }
+  function turnOff(){
+    if (mode() !== 'unlocked') return Promise.reject(new Error('Unlock the wallet first, then turn protection off.'));
+    var plain = ssGet(SESSION_KEY);
+    if (plain == null) return Promise.reject(new Error('Unlock the wallet first, then turn protection off.'));
+    lsSet(LEDGER_KEY, plain);
+    lsDel(VAULT_KEY);
+    ssDel(SESSION_KEY);
+    ssDel(SESSION_RAWKEY_KEY);
+    return Promise.resolve();
+  }
+  function changePass(new1, new2){
+    if (mode() !== 'unlocked') return Promise.reject(new Error('Unlock the wallet first, then change its passphrase.'));
+    if (!new1 || new1.length < 8) return Promise.reject(new Error('Choose a passphrase of at least 8 characters — longer is stronger.'));
+    if (new1 !== new2) return Promise.reject(new Error('The two passphrases do not match. Nothing was changed.'));
+    var plain = ssGet(SESSION_KEY);
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    return deriveKey(new1, salt, ITERATIONS).then(function(key){
+      return encryptStr(key, plain).then(function(sealed){
+        return exportRaw(key).then(function(rawB64){
+          writeVault(b64enc(salt), ITERATIONS, sealed);
+          ssSet(SESSION_RAWKEY_KEY, rawB64);
+        });
+      });
+    });
+  }
+  window.SHSVAULT = { mode: mode, setup: setup, unlock: unlock, lockNow: lockNow, turnOff: turnOff, changePass: changePass, flushSeal: flushSeal, getVault: getVault };
+
+  /* Storage hygiene: while a vault exists the plaintext ledger key must not.
+     If protection is off, any stale session unlock state is cleared. */
+  if (getVault()) { lsDel(LEDGER_KEY); } else { ssDel(SESSION_KEY); ssDel(SESSION_RAWKEY_KEY); }
+
+  /* ---- panel UI (renders only where a page provides #vaultPanel) ---- */
+  function el(id){ return document.getElementById(id); }
+  function setMsg(t){ var m = el('vaultMsg'); if (m) m.textContent = t || ''; }
+  function busy(b){
+    var ids = ['vaultSetupGo', 'vaultUnlockBtn', 'vaultLockBtn', 'vaultChangeGo', 'vaultOffBtn'];
+    for (var i = 0; i < ids.length; i++) { var n = el(ids[i]); if (n) n.disabled = b; }
+  }
+  function reload(){ try { location.reload(); } catch(e){} }
+
+  function renderOff(body){
+    body.innerHTML =
+      '<p><b>Optional — and entirely yours.</b> Seal this wallet with a passphrase only you know. You set it here, on your own device: it is <b>never stored</b> and <b>never leaves your device</b>. It derives an encryption key on-device (WebCrypto: PBKDF2 + AES-GCM), and from then on your ledger is kept on this device <b>only as ciphertext</b>.</p>' +
+      '<p>While protection is on and the wallet is locked, the site shows <b>🔒 Wallet locked</b> instead of your balances, and <b>earning and spending pause</b> — unlock to resume earning. Unlocking lasts until you close this tab or tap <b>Lock now</b>.</p>' +
+      '<p class="shs-note"><b>The honest edge:</b> if you forget your passphrase, your on-device coins <b>cannot be recovered</b> — the wallet stays with you, and no server copy exists anywhere. Protection is optional: never turn it on and your wallet works exactly as it does today.</p>' +
+      '<div class="vault-row"><button type="button" class="shs-btn" id="vaultSetupBtn">🔐 Turn on passphrase protection</button></div>' +
+      '<div id="vaultSetupForm" style="display:none">' +
+      '<label>New passphrase<input type="password" id="vaultPass1" class="vault-input" autocomplete="new-password"></label>' +
+      '<label>Type it again<input type="password" id="vaultPass2" class="vault-input" autocomplete="new-password"></label>' +
+      '<div class="vault-row"><button type="button" class="shs-btn" id="vaultSetupGo">Seal my wallet</button></div>' +
+      '</div>' +
+      '<p class="vault-msg" id="vaultMsg"></p>';
+    el('vaultSetupBtn').addEventListener('click', function(){
+      el('vaultSetupForm').style.display = 'block';
+      el('vaultSetupBtn').style.display = 'none';
+    });
+    el('vaultSetupGo').addEventListener('click', function(){
+      busy(true); setMsg('Sealing your wallet…');
+      SHSVAULT.setup(el('vaultPass1').value, el('vaultPass2').value).then(function(){
+        setMsg('🔐 Wallet sealed. Reloading…'); reload();
+      }).catch(function(err){ busy(false); setMsg(err && err.message ? err.message : 'Something went wrong. Nothing was changed.'); });
+    });
+  }
+  function renderLocked(body){
+    body.innerHTML =
+      '<p style="font-size:1.15rem"><b>🔒 WALLET LOCKED</b></p>' +
+      '<p>Your ledger is sealed on this device. Enter your passphrase to unlock it for this tab — earning and spending resume the moment it opens, and stay paused while it is locked.</p>' +
+      '<label>Your passphrase<input type="password" id="vaultUnlockPass" class="vault-input" autocomplete="current-password"></label>' +
+      '<div class="vault-row"><button type="button" class="shs-btn" id="vaultUnlockBtn">Unlock wallet</button></div>' +
+      '<p class="vault-msg" id="vaultMsg"></p>' +
+      '<p class="shs-note">Forgot your passphrase? Then this wallet\'s coins cannot be recovered — no server copy exists. That is the honest price of a wallet that truly stays with you.</p>';
+    function go(){
+      busy(true); setMsg('Unlocking…');
+      SHSVAULT.unlock(el('vaultUnlockPass').value).then(function(){
+        setMsg('🔓 Wallet unlocked. Reloading…'); reload();
+      }).catch(function(err){ busy(false); setMsg(err && err.message ? err.message : 'That passphrase did not open this wallet. Nothing was changed.'); });
+    }
+    el('vaultUnlockBtn').addEventListener('click', go);
+    el('vaultUnlockPass').addEventListener('keydown', function(e){ if (e.key === 'Enter') go(); });
+  }
+  function renderUnlocked(body){
+    body.innerHTML =
+      '<p><b>🔓 PROTECTION ON — WALLET UNLOCKED</b></p>' +
+      '<p>Your ledger re-seals itself as you earn and spend. It stays unlocked until you close this tab or tap <b>Lock now</b>.</p>' +
+      '<div class="vault-row">' +
+      '<button type="button" class="shs-btn" id="vaultLockBtn">🔒 Lock now</button>' +
+      '<button type="button" class="shs-btn ghost" id="vaultChangeBtn">Change passphrase</button>' +
+      '<button type="button" class="shs-btn ghost" id="vaultOffBtn">Turn off protection</button>' +
+      '</div>' +
+      '<div id="vaultChangeForm" style="display:none">' +
+      '<label>New passphrase<input type="password" id="vaultNew1" class="vault-input" autocomplete="new-password"></label>' +
+      '<label>Type it again<input type="password" id="vaultNew2" class="vault-input" autocomplete="new-password"></label>' +
+      '<div class="vault-row"><button type="button" class="shs-btn" id="vaultChangeGo">Save new passphrase</button></div>' +
+      '</div>' +
+      '<p class="vault-msg" id="vaultMsg"></p>' +
+      '<p class="shs-note"><b>Remember the honest edge:</b> if you forget your passphrase, your on-device coins cannot be recovered — no server copy exists.</p>';
+    el('vaultLockBtn').addEventListener('click', function(){
+      SHSVAULT.lockNow().then(function(){ reload(); });
+    });
+    el('vaultChangeBtn').addEventListener('click', function(){
+      el('vaultChangeForm').style.display = 'block';
+    });
+    el('vaultChangeGo').addEventListener('click', function(){
+      busy(true); setMsg('Changing passphrase…');
+      SHSVAULT.changePass(el('vaultNew1').value, el('vaultNew2').value).then(function(){
+        busy(false); setMsg('✅ Passphrase changed. This tab stays unlocked; the new passphrase opens the wallet from now on.');
+        el('vaultChangeForm').style.display = 'none';
+      }).catch(function(err){ busy(false); setMsg(err && err.message ? err.message : 'Something went wrong. Nothing was changed.'); });
+    });
+    var armed = false;
+    el('vaultOffBtn').addEventListener('click', function(){
+      if (!armed) { armed = true; el('vaultOffBtn').textContent = 'Tap again to confirm turning off'; setMsg('Turning off removes the seal and restores the plaintext ledger on this device.'); return; }
+      busy(true); setMsg('Turning protection off…');
+      SHSVAULT.turnOff().then(function(){ reload(); }).catch(function(err){ busy(false); setMsg(err && err.message ? err.message : 'Something went wrong. Nothing was changed.'); });
+    });
+  }
+  function renderPanel(){
+    var panel = el('vaultPanel');
+    if (!panel) return;
+    var body = el('vaultBody');
+    if (!body) return;
+    var m = mode();
+    if (m === 'locked') renderLocked(body);
+    else if (m === 'unlocked') renderUnlocked(body);
+    else renderOff(body);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderPanel);
+  else renderPanel();
+})();
+</script>
+
+<script id="galaStateSyncV1">
+(function(){
+ var SB_URL='https://ybfqhbbpntfsvzkixrmd.supabase.co', SB_KEY='sb_publishable_eql-gimqJiKlIG7jFeb5ew_uw_QuQa1';
+ var SYNC_KEYS=['galaSHSV1','galaJourneyV1','galaJourneyTesterV1','galaSparkDJV1','galaSparkCustomV1','galaSportsBookV1'];
+ var NEVER_KEYS=['galaSHSVaultV1','galaHeroFaceV1'];
+ var META_KEY='galaStateSyncMetaV1', VISIT_FLAG='galaStateSyncVisitV1', PAGES_FLAG='galaStateSyncPagesV1';
+ var WATCH_MS=4000, DEBOUNCE_MS=2500, HEARTBEAT_MS=60000;
+
+ function isSyncKey(k){ return SYNC_KEYS.indexOf(k)>=0 && NEVER_KEYS.indexOf(k)<0; }
+ function hashStr(s){ if(s==null) return ''; var h=5381; for(var i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))|0; } return 'h'+h; }
+ function nowISO(){ return new Date().toISOString(); }
+
+ /* Merge decision, per key — the heart of "reopen at next login":
+    pull  = the server copy is newer (or the only copy): take it.
+    push  = this device's copy is newer (or the only copy): send it.
+    none  = same age, or nothing anywhere. */
+ function decideMerge(hasLocal, localT, hasServer, serverT){
+  if(hasServer && (!hasLocal || serverT>localT)) return 'pull';
+  if(hasLocal && (!hasServer || localT>serverT)) return 'push';
+  return 'none';
+ }
+
+ function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+ function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+ function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+ function ssSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+ function ssDel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+ function parseVal(raw){ if(raw==null) return null; try{ return JSON.parse(raw); }catch(e){ return raw; } }
+
+ function loadMeta(){ var m=parseVal(lsGet(META_KEY)); if(!m||typeof m!=='object') m={}; if(!m.keys||typeof m.keys!=='object') m.keys={}; return m; }
+ function saveMeta(m){ lsSet(META_KEY, JSON.stringify(m)); }
+
+ /* Small totals snapshot for the visit row — numbers only, never content. */
+ function buildSnapshot(){
+  var snap={coins:0, shards:0, journeys:0, journeyComplete:false, pages:0};
+  var led=parseVal(lsGet('galaSHSV1'));
+  if(led&&typeof led==='object'&&typeof led.balance==='number') snap.coins=led.balance;
+  var j=parseVal(lsGet('galaJourneyV1'));
+  if(j&&typeof j==='object'){ if(Array.isArray(j.found)) snap.shards=j.found.length; if(typeof j.journeys==='number') snap.journeys=j.journeys; snap.journeyComplete=!!j.completed; }
+  var p=parseInt(ssGet(PAGES_FLAG)||'0',10); if(!isNaN(p)) snap.pages=p;
+  return snap;
+ }
+
+ var sb=null, user=null, active=false, booted=false;
+ var dirty={}, pushTimer=null, watchTimer=null, heartTimer=null;
+ var visitId=null, readyResolve=null;
+ var lastSyncMap={}; /* per-key ms time of the last successful push/pull — read by the Spark profile-save indicator */
+ var whenReady=new Promise(function(res){ readyResolve=res; });
+
+ function markDirty(k){ dirty[k]=true; schedulePush(); }
+ function schedulePush(){ if(pushTimer) return; pushTimer=setTimeout(function(){ pushTimer=null; flushNow(); }, DEBOUNCE_MS); }
+
+ function flushNow(){
+  if(!active||!sb||!user) return Promise.resolve(false);
+  var keys=Object.keys(dirty); if(!keys.length) return Promise.resolve(false);
+  var meta=loadMeta(), rows=[], sent={};
+  for(var i=0;i<keys.length;i++){
+   var k=keys[i];
+   if(!isSyncKey(k)) { delete dirty[k]; continue; } /* hard guard: allowlist only, ever */
+   var raw=lsGet(k); if(raw==null){ delete dirty[k]; continue; }
+   rows.push({user_id:user.id, state_key:k, state_value:parseVal(raw)});
+   sent[k]=hashStr(raw);
+  }
+  if(!rows.length) return Promise.resolve(false);
+  return sb.from('member_state').upsert(rows,{onConflict:'user_id,state_key'}).select('state_key,updated_at').then(function(r){
+   if(r&&!r.error&&Array.isArray(r.data)){
+    for(var j=0;j<r.data.length;j++){
+     var row=r.data[j], kk=row.state_key;
+     if(sent[kk] && hashStr(lsGet(kk)||'')===sent[kk]) delete dirty[kk];
+     lastSyncMap[kk]=Date.now();
+     if(meta.keys[kk]) meta.keys[kk].t=Date.parse(row.updated_at)||Date.now();
+     else meta.keys[kk]={t:Date.parse(row.updated_at)||Date.now(), h:sent[kk]||''};
+    }
+    saveMeta(meta);
+   }
+   return true;
+  }).catch(function(){ return false; });
+ }
+
+ /* Watch scan: the site's own code writes localStorage directly, so poll the
+    allowlisted keys and notice changes by hash. Local deletions are NOT
+    propagated — clearing one device never wipes the account copy. */
+ function tick(){
+  if(!active) return;
+  var meta=loadMeta(), changed=false;
+  for(var i=0;i<SYNC_KEYS.length;i++){
+   var k=SYNC_KEYS[i], raw=lsGet(k); if(raw==null) continue;
+   var h=hashStr(raw), m=meta.keys[k];
+   if(!m||m.h!==h){ meta.keys[k]={t:Date.now(), h:h}; markDirty(k); changed=true; }
+  }
+  if(changed) saveMeta(meta);
+ }
+
+ function openVisit(){
+  var existing=ssGet(VISIT_FLAG);
+  var pages=parseInt(ssGet(PAGES_FLAG)||'0',10); if(isNaN(pages)) pages=0;
+  ssSet(PAGES_FLAG, String(pages+1));
+  if(existing){ visitId=existing; touchVisit(); return; }
+  sb.from('member_visits').insert({user_id:user.id}).select('id').single().then(function(r){
+   if(r&&!r.error&&r.data&&r.data.id){ visitId=r.data.id; ssSet(VISIT_FLAG, visitId); touchVisit(); }
+  }).catch(function(){});
+ }
+ function touchVisit(){
+  if(!visitId||!sb) return;
+  try{ sb.from('member_visits').update({last_seen_at:nowISO(), snapshot:buildSnapshot()}).eq('id',visitId).then(function(){}).catch(function(){}); }catch(e){}
+ }
+ function closeVisit(){
+  if(!visitId||!sb) return;
+  try{ sb.from('member_visits').update({ended_at:nowISO(), last_seen_at:nowISO(), snapshot:buildSnapshot()}).eq('id',visitId).then(function(){}).catch(function(){}); }catch(e){}
+  visitId=null; ssDel(VISIT_FLAG);
+ }
+
+ function mergeFromServer(){
+  return sb.from('member_state').select('state_key,state_value,updated_at').eq('user_id',user.id).then(function(r){
+   var serverMap={};
+   if(r&&!r.error&&Array.isArray(r.data)){ for(var i=0;i<r.data.length;i++){ if(isSyncKey(r.data[i].state_key)) serverMap[r.data[i].state_key]=r.data[i]; } }
+   var meta=loadMeta();
+   for(var j=0;j<SYNC_KEYS.length;j++){
+    var k=SYNC_KEYS[j], raw=lsGet(k), hasLocal=raw!=null;
+    var m=meta.keys[k]||{t:0,h:null}, localT=m.t||0;
+    var row=serverMap[k]||null, hasServer=!!row, serverT=hasServer?(Date.parse(row.updated_at)||0):0;
+    var d=decideMerge(hasLocal, localT, hasServer, serverT);
+    if(d==='pull'){
+     var ser=JSON.stringify(row.state_value);
+     lsSet(k, ser);
+     meta.keys[k]={t:serverT, h:hashStr(ser)};
+     delete dirty[k];
+     lastSyncMap[k]=serverT||Date.now();
+    }else if(d==='push'){
+     if(!localT) meta.keys[k]={t:Date.now(), h:hashStr(raw)};
+     else meta.keys[k].h=hashStr(raw);
+     dirty[k]=true;
+    }else if(hasLocal){
+     meta.keys[k]={t:localT, h:hashStr(raw)};
+     if(hasServer) lastSyncMap[k]=Math.max(localT,serverT);
+    }else{
+     delete meta.keys[k];
+    }
+   }
+   saveMeta(meta);
+  }).catch(function(){});
+ }
+
+ function activate(u){
+  if(active&&user&&user.id===u.id) return;
+  user=u; active=true;
+  mergeFromServer().then(function(){
+   flushNow();
+   openVisit();
+   if(watchTimer) clearInterval(watchTimer);
+   if(heartTimer) clearInterval(heartTimer);
+   watchTimer=setInterval(tick, WATCH_MS);
+   heartTimer=setInterval(touchVisit, HEARTBEAT_MS);
+   if(readyResolve){ readyResolve(true); readyResolve=null; }
+  });
+ }
+ function deactivate(){
+  if(!active) return;
+  flushNow();
+  closeVisit();
+  active=false; user=null; dirty={};
+  if(watchTimer) clearInterval(watchTimer);
+  if(heartTimer) clearInterval(heartTimer);
+  if(pushTimer){ clearTimeout(pushTimer); pushTimer=null; }
+ }
+
+ function start(){
+  if(!window.supabase||!window.supabase.createClient) return;
+  try{ sb=window.supabase.createClient(SB_URL,SB_KEY); }catch(e){ return; }
+  if(!sb||!sb.auth) return;
+  sb.auth.getSession().then(function(r){
+   var s=r&&r.data?r.data.session:null;
+   if(s&&s.user) activate(s.user);
+   else if(readyResolve){ readyResolve(false); readyResolve=null; }
+  }).catch(function(){ if(readyResolve){ readyResolve(false); readyResolve=null; } });
+  try{ sb.auth.onAuthStateChange(function(ev,sess){
+   if(sess&&sess.user) activate(sess.user);
+   else if(ev==='SIGNED_OUT') deactivate();
+  }); }catch(e){}
+ }
+
+ function boot(){
+  if(booted) return; booted=true;
+  if(window.supabase&&window.supabase.createClient){ start(); return; }
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  s.onload=start; document.head.appendChild(s);
+ }
+
+ if(typeof document!=='undefined'){
+  document.addEventListener('visibilitychange', function(){
+   if(document.visibilityState==='hidden'){ flushNow(); touchVisit(); }
+  });
+  window.addEventListener('beforeunload', function(){ flushNow(); closeVisit(); });
+ }
+
+ /* Small public surface: used by the node tests, handy in the console. */
+ window.GALA_STATE_SYNC_V1={
+  SYNC_KEYS:SYNC_KEYS, NEVER_KEYS:NEVER_KEYS, META_KEY:META_KEY,
+  isSyncKey:isSyncKey, decideMerge:decideMerge, buildSnapshot:buildSnapshot, hashStr:hashStr,
+  tick:tick, flushNow:flushNow, whenReady:whenReady,
+  lastSync:function(){ var o={}; for(var k in lastSyncMap) o[k]=lastSyncMap[k]; return o; },
+  inspect:function(){ return {active:active, userId:user?user.id:null, visitId:visitId, dirtyKeys:Object.keys(dirty)}; }
+ };
+
+ boot();
+})();
+</script>
+<script src="/gala-wallet-sync.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  "use strict";
+  /* ============ lineup (every in-player stream curl-verified Dec 4, 2026) ============ */
+  var CHANNELS = [
+    { "n": 1, "name": "GALA♾️ TV — Channel One", "desc": "The house channel: ADVT, TrevorGalactic.com's own 24/7 broadcast desk.", "type": "door" },
+    { "n": 2, "name": "“The Light That Never Stops” — Part 1", "desc": "Every light in Chrono Cove blinks in threes, the Chrono-Dial draws three infinity loops, and the Eternals step through the Gate of Three Loops. ♾️", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-infinities-ep1-part1.mp4" },
+    { "n": 3, "name": "The Complete Series Trailer", "desc": "One minute, the whole saga: all 21 episodes of Time Traveler & Invisigirl — the end of Earth, and everything after.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-tti-trailer.mp4", "poster": "/gn-cover-tti.webp" },
+    { "n": 4, "name": "Episode 0 — “The End of Earth”", "desc": "The animated special: Earth has ended, and the last human and the last robot step back through time to restart the planet.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-tti-ep0.mp4", "poster": "/comic-pages/ep0-01.jpg" },
+    { "n": 5, "name": "Episode 1 — “The Minute That Went Missing”", "desc": "The Episode 1 animation — a vanished minute, a dinosaur, a chase, and the first shadow of Ticktock.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-tti-ep1.mp4", "poster": "/comic-pages/ep1-01.jpg" },
+    { "n": 6, "name": "Episode 2 — “Pirates of the Wrong Century”", "desc": "The Episode 2 animation — pirates, the open sea, and a crew very far from their own century.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-tti-ep2.mp4", "poster": "/comic-pages/ep2-01.jpg" },
+    { "n": 7, "name": "Ep 0 — “The End of Earth”", "desc": "The broadcast that started it all: at the end of Earth, the last two people — one human, one robot — go back to restart the planet.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep0.mp4", "poster": "/comic-pages/ep0-01.jpg" },
+    { "n": 8, "name": "Ep 1 — “The Minute That Went Missing”", "desc": "A minute vanishes clean out of the timeline — and the Time Traveler is the only one who notices.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep1.mp4", "poster": "/comic-pages/ep1-01.jpg" },
+    { "n": 9, "name": "Ep 2 — “Pirates of the Wrong Century”", "desc": "Pirates of the wrong century board the wrong ship at entirely the wrong time.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep2.mp4", "poster": "/comic-pages/ep2-01.jpg" },
+    { "n": 10, "name": "Ep 3 — “The Invisible Field Trip”", "desc": "Invisigirl takes the field trip nobody can see — least of all the chaperones.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep3.mp4", "poster": "/comic-pages/ep3-01.jpg" },
+    { "n": 11, "name": "Ep 4 — “Race to the First Moon Landing”", "desc": "A race to the first Moon landing — run through time itself.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep4.mp4", "poster": "/comic-pages/ep4-01.jpg" },
+    { "n": 12, "name": "Ep 5 — “The Knight Who Knew Too Much”", "desc": "A knight out of his century stands guard over a secret of the timeline.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep5.mp4", "poster": "/comic-pages/ep5-01.jpg" },
+    { "n": 13, "name": "Ep 6 — “Ticktock’s Revenge Clock”", "desc": "Ticktock strikes back, with a clock wound tight and set for revenge.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep6.mp4", "poster": "/comic-pages/ep6-01.jpg" },
+    { "n": 14, "name": "Gulliver's Travels (1939)", "desc": "Fleischer Studios' animated musical adventure — a shipwrecked sailor washes up in Lilliput, where tiny people teach him big lessons about peace.", "type": "mp4", "url": "https://archive.org/download/gullivers-travels-1939-by-dave-fleischer/Gullivers.Travels.1939.1080p.BluRay.x264.YIFY.mp4" },
+    { "n": 15, "name": "Superman: Electric Earthquake (1942)", "desc": "A Fleischer Superman cartoon short — a mad scientist shakes Metropolis with earthquake machines, and the Man of Steel answers. Faster than a speeding bullet!", "type": "mp4", "url": "https://archive.org/download/superman_electric_earthquake/superman_electric_earthquake_512kb.mp4" },
+    { "n": 16, "name": "The General (1926)", "desc": "Buster Keaton's silent masterpiece — a train engineer chases his stolen locomotive across the Civil War South in the greatest chase film ever made.", "type": "mp4", "url": "https://archive.org/download/the-general-1926_202505/The%20General%20(1926).mp4" },
+    { "n": 17, "name": "Safety Last! (1923)", "desc": "Harold Lloyd climbs a skyscraper for love and a paycheck — home of the most famous clock-hanging shot in all of cinema. Hold your breath and laugh.", "type": "mp4", "url": "https://archive.org/download/safety-last-1923_202610/Safety%20Last!%20(1923).mp4" },
+    { "n": 18, "name": "The Immigrant (1917)", "desc": "Charlie Chaplin's Little Tramp sails to America with empty pockets and a full heart — comedy and kindness in one short voyage.", "type": "mp4", "url": "https://archive.org/download/CC_1917_06_17_TheImmigrant/CC_1917_06_17_TheImmigrant_512kb.mp4" },
+    { "n": 19, "name": "A Trip to the Moon (1902)", "desc": "Georges Méliès' Le Voyage dans la Lune — the first science-fiction film, hand-built from pure imagination, twenty-three years before anyone flew for real.", "type": "mp4", "url": "https://archive.org/download/a-trip-to-the-moon-1902-tmdbid-775/a-trip-to-the-moon-(1902)-%5Btmdbid-775%5D-1080p-vp9.mp4" },
+    { "n": 20, "name": "Safe Travels (2021)", "desc": "Signature song: “Safe Travels” — the journey begins the way it always begins: a red car driving off across America at sunrise. 🚗", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-safe-travels.mp4", "poster": "/cover-safe-travels.jpg" },
+    { "n": 21, "name": "Unicorn Powers (2022)", "desc": "Signature song: “Unicorn Powers” — a starlit magical meadow, glowing flowers, and a unicorn waiting in the twilight. 🦄", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-unicorn-powers.mp4", "poster": "/cover-unicorn-powers.jpg" },
+    { "n": 22, "name": "Till the Sun Comes Up (2022)", "desc": "Signature song: “All In” — golden dawn breaking over the festival field, all the way till the sun comes up. 🌅", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-till-the-sun-comes-up.mp4", "poster": "/cover-till-the-sun-comes-up.jpg" },
+    { "n": 23, "name": "Earth (2023)", "desc": "Signature song: “American Made” — the living planet in full bloom: green hills, a winding river, wildflowers everywhere. 🌍", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-earth.mp4", "poster": "/cover-earth.jpg" },
+    { "n": 24, "name": "Devilish Angel (2023)", "desc": "Signature song: “Potion” — a warm bonfire under the stars, gathered with the friends you love. 🔥", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-devilish-angel.mp4", "poster": "/cover-devilish-angel.jpg" },
+    { "n": 25, "name": "Time Traveler (2024)", "desc": "Signature song: “Wonders” — a flight through the time vortex, past golden clocks and turning gears. 🕰️", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-time-traveler.mp4", "poster": "/cover-time-traveler.jpg" },
+    { "n": 26, "name": "Space Cadet (2026)", "desc": "Signature song: “My Song” — the headliner finale: a lone cadet in white and gold among the stars above Earth's curve, a rocket rising on streams of music. 🚀", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-space-cadet.mp4", "poster": "/cover-space-cadet.jpg" },
+    { "n": 27, "name": "Safe Travels (2021)", "desc": "Second performance: “Blackhole” — the red car returns at night, driving beneath a swirling golden black hole as the stars bend into streams of light. 🕳️", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival2-safe-travels.mp4", "poster": "/cover-safe-travels.jpg" },
+    { "n": 28, "name": "Unicorn Powers (2022)", "desc": "Second performance: “Starshine” — the unicorn beneath a sky of giant shining stars, starlight raining gently over the meadow. ✨", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival2-unicorn-powers.mp4", "poster": "/cover-unicorn-powers.jpg" },
+    { "n": 29, "name": "Till the Sun Comes Up (2022)", "desc": "Second performance: “Picturesque” — a picture-perfect countryside at sunrise, a winding road, and hot-air balloons rising into golden light. 🎈", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival2-till-the-sun-comes-up.mp4", "poster": "/cover-till-the-sun-comes-up.jpg" },
+    { "n": 30, "name": "Earth (2023)", "desc": "Second performance: “Flowers” — endless wildflower fields blooming in waves of color beside a winding river, butterflies on the morning air. 🌸", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival2-earth.mp4", "poster": "/cover-earth.jpg" },
+    { "n": 31, "name": "Devilish Angel (2023)", "desc": "Second performance: “Angel” — the bonfire under a vast starry sky, and a soft golden angel-light glowing above the flames. 👼", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival2-devilish-angel.mp4", "poster": "/cover-devilish-angel.jpg" },
+    { "n": 32, "name": "Time Traveler (2024)", "desc": "Second performance: “Lone Star” — a single brilliant star over the desert night, a vintage car parked beneath it, and the whole cosmic sky above. ⭐", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival2-time-traveler.mp4", "poster": "/cover-time-traveler.jpg" },
+    { "n": 33, "name": "Space Cadet (2026)", "desc": "Second performance: “Trapeze to Heaven” — the Festival 2 finale: a lone cadet in white and gold swinging on a glowing trapeze among the stars above Earth's curve, heaven's light opening above. 🚀", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival2-space-cadet.mp4", "poster": "/cover-space-cadet.jpg" },
+    { "n": 34, "name": "Safe Travels (2021)", "desc": "Third performance: “Don't Settle” — the red convertible at a crossroads at dawn, choosing the open road as golden light breaks over the plains. 🚗", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-safe-travels.mp4", "poster": "/cover-safe-travels.jpg" },
+    { "n": 35, "name": "Unicorn Powers (2022)", "desc": "Third performance: “Sacred Love” — the white unicorn with two young foals in a glowing meadow at twilight, fireflies rising all around. 🦄", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-unicorn-powers.mp4", "poster": "/cover-unicorn-powers.jpg" },
+    { "n": 36, "name": "Till the Sun Comes Up (2022)", "desc": "Third performance: “Dulce” — a sweet small-town evening: string lights, a farmers' market at golden hour, and friends sharing treats. 🍬", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-till-the-sun-comes-up.mp4", "poster": "/cover-till-the-sun-comes-up.jpg" },
+    { "n": 37, "name": "Earth (2023)", "desc": "Third performance: “Recycle” — a bright green valley cleanup celebration: heroes planting trees and turning gathered materials into a shining community garden sculpture. ♻️", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-earth.mp4", "poster": "/cover-earth.jpg" },
+    { "n": 38, "name": "Devilish Angel (2023)", "desc": "Third performance: “Cherry Pie” — a country kitchen and orchard: cherries picked fresh, and a pie cooling on the windowsill at sunset. 🍒", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-devilish-angel.mp4", "poster": "/cover-devilish-angel.jpg" },
+    { "n": 39, "name": "Time Traveler (2024)", "desc": "Third performance: “Flat Tire” — a traveler changing a flat tire on a desert highway at dusk, then driving on under the first stars. 🔧", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-time-traveler.mp4", "poster": "/cover-time-traveler.jpg" },
+    { "n": 40, "name": "Space Cadet (2026)", "desc": "Third performance: “Darling” — the Festival 3 finale: the cadet and a companion in matching suits, helmets off, holding hands on a moon ridge, watching a golden Earthrise over a field of stars. 🚀", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-space-cadet.mp4", "poster": "/cover-space-cadet.jpg" }
+  ];
+  var STATIONS = [
+    { name: "WPR Ideas Network", desc: "Wisconsin Public Radio — Trevor's local public radio: talk, ideas, and Wisconsin voices.", url: "https://wpr-ice.streamguys1.com/wpr-ideas-mp3-64" },
+    { name: "SomaFM Groove Salad", desc: "Chilled electronic grooves — listener-supported, commercial-free.", url: "https://ice1.somafm.com/groovesalad-128-mp3" },
+    { name: "SomaFM Drone Zone", desc: "Deep, quiet ambient space music — good for watching the world go by.", url: "https://ice1.somafm.com/dronezone-128-mp3" },
+    { name: "SomaFM Secret Agent", desc: "Spy-lounge and soundtrack grooves, shaken not stirred.", url: "https://ice1.somafm.com/secretagent-128-mp3" }
+  ];
+
+  /* ============ state (one key, on-device only) ============ */
+  var KEY = "tgtLastChannelV1";
+  var state = { ch: 1, tv: 1, radio: 0, st: -1 };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var p = JSON.parse(raw); if (p && typeof p === "object") { state.ch = p.ch | 0; state.tv = +p.tv; state.radio = +p.radio; state.st = p.st | 0; if (!(state.ch >= 1 && state.ch <= CHANNELS.length)) state.ch = 1; if (!(state.tv >= 0 && state.tv <= 1)) state.tv = 1; if (!(state.radio >= 0 && state.radio <= 1)) state.radio = 0; if (!(state.st >= -1 && state.st < STATIONS.length)) state.st = -1; } }
+  } catch (e) { /* fresh state */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* ============ elements ============ */
+  var video = document.getElementById("tvVideo");
+  var radio = document.getElementById("radioAudio");
+  var osd = document.getElementById("osd"), osdCh = document.getElementById("osdCh"), osdName = document.getElementById("osdName");
+  var slate = document.getElementById("slate"), screenMsg = document.getElementById("screenMsg"), tapPlay = document.getElementById("tapPlay");
+  var chDisp = document.getElementById("chDisp");
+  var tvVol = document.getElementById("tvVol"), radioVol = document.getElementById("radioVol");
+  var tvMute = document.getElementById("tvMute"), radioMute = document.getElementById("radioMute");
+  var radioNow = document.getElementById("radioNow");
+  var flipHint = document.getElementById("flipHint");
+  var rotBtn = document.getElementById("rotBtn");
+  var tvSet = document.getElementById("tvSet");
+  var remoteEl = document.getElementById("remote");
+  /* the controller moves inside the TV set so fullscreen takes screen + deck together */
+  if (tvSet && remoteEl) { tvSet.appendChild(remoteEl); }
+  var osdTimer = null, hls = null, cur = 0;
+
+  function showMsg(t) { if (t) { screenMsg.textContent = t; screenMsg.style.display = "block"; } else { screenMsg.style.display = "none"; } }
+  function showOsd() {
+    var c = CHANNELS[cur];
+    osdCh.textContent = "CH " + c.n; osdName.textContent = c.name;
+    osd.style.opacity = "1";
+    if (osdTimer) clearTimeout(osdTimer);
+    osdTimer = setTimeout(function () { osd.style.opacity = "0"; }, 3200);
+  }
+
+  /* ============ TV tuning ============ */
+  function detach() {
+    if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
+    video.removeAttribute("src"); try { video.load(); } catch (e) {}
+  }
+  function tryPlay() {
+    tapPlay.style.display = "none";
+    var pr = video.play();
+    if (pr && pr.catch) pr.catch(function () { tapPlay.style.display = "flex"; });
+  }
+  tapPlay.addEventListener("click", function () { tryPlay(); });
+  /* a film that ends hands the screen to the next channel — the broadcast never stops */
+  video.addEventListener("ended", function () { tune(cur + 1); });
+  function tune(idx) {
+    cur = (idx + CHANNELS.length) % CHANNELS.length;
+    var c = CHANNELS[cur];
+    state.ch = c.n; save();
+    chDisp.textContent = "CH " + c.n;
+    rotBtn.classList.toggle("show", c.type !== "door");
+    document.querySelectorAll("button.watch").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-ch") === cur); });
+    detach(); showMsg(""); slate.style.display = "none"; tapPlay.style.display = "none";
+    if (c.type === "door") { slate.style.display = "flex"; showOsd(); return; }
+    if (c.type === "mp4") {
+      if (c.poster) { video.setAttribute("poster", c.poster); } else { video.removeAttribute("poster"); }
+      video.src = c.url;
+      video.addEventListener("loadedmetadata", function () { tryPlay(); }, { once: true });
+      video.addEventListener("error", function () { showMsg("That film's stream didn't answer just now. Give it a moment, or pick another title from the guide."); }, { once: true });
+      showOsd();
+      return;
+    }
+    if (window.Hls && Hls.isSupported()) {
+      hls = new Hls({ maxBufferLength: 30 });
+      hls.loadSource(c.url); hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function () { tryPlay(); });
+      hls.on(Hls.Events.ERROR, function (ev, data) {
+        if (data && data.fatal) showMsg("That channel's stream didn't answer just now. Give it a moment, or pick another channel from the guide.");
+      });
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = c.url; video.addEventListener("loadedmetadata", function () { tryPlay(); }, { once: true });
+    } else {
+      showMsg("This browser couldn't load the TV tuner library. The channel guide and radio still work — try a browser with HLS support.");
+    }
+    showOsd();
+  }
+  document.getElementById("chUp").addEventListener("click", function () { tune(cur + 1); });
+  document.getElementById("chDown").addEventListener("click", function () { tune(cur - 1); });
+  document.getElementById("guideBtn").addEventListener("click", function () { document.getElementById("guide").scrollIntoView({ behavior: "smooth" }); });
+  document.addEventListener("keydown", function (e) {
+    var t = (e.target && e.target.tagName) || "";
+    if (t === "INPUT" || t === "TEXTAREA") return;
+    if (e.key === "ArrowUp") { tune(cur + 1); }
+    if (e.key === "ArrowDown") { tune(cur - 1); }
+  });
+
+  /* ============ tap-flip: top half of the screen = CH up, bottom half = CH down ============ */
+  var hintTimer = null;
+  function showHint(up) {
+    flipHint.textContent = up ? "▲" : "▼";
+    flipHint.style.top = up ? ".5rem" : "auto";
+    flipHint.style.bottom = up ? "auto" : ".5rem";
+    flipHint.style.opacity = "1";
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { flipHint.style.opacity = "0"; }, 900);
+  }
+  document.getElementById("screenWrap").addEventListener("click", function (e) {
+    /* links and buttons on the screen (the ADVT door, TAP TO PLAY, the gear) keep their own jobs */
+    if (e.target && e.target.closest && e.target.closest("a,button")) return;
+    var r = e.currentTarget.getBoundingClientRect();
+    if (!r.height) return;
+    var up = (e.clientY - r.top) < r.height / 2;
+    tune(up ? cur + 1 : cur - 1);
+    showHint(up);
+  });
+
+  /* ============ the gear: in landscape the deck rises from it, and lowers back ============ */
+  document.getElementById("gearBtn").addEventListener("click", function () {
+    document.body.classList.toggle("deck-up");
+  });
+
+  /* ============ ↻ Landscape: fullscreen the set + lock landscape where the browser allows ============ */
+  function fsActive() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function lockLandscape() {
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        var lp = screen.orientation.lock("landscape");
+        if (lp && lp.catch) lp.catch(function () { /* unsupported (e.g. iOS): fullscreen alone applies */ });
+      }
+    } catch (e) { /* no lock API — the viewer rotates by hand and the landscape layout takes over */ }
+  }
+  function syncRot() { rotBtn.textContent = fsActive() ? "✕ Done" : "↻ Landscape"; }
+  document.addEventListener("fullscreenchange", syncRot);
+  document.addEventListener("webkitfullscreenchange", syncRot);
+  rotBtn.addEventListener("click", function () {
+    if (fsActive()) { if (document.exitFullscreen) { document.exitFullscreen(); } return; }
+    if (tvSet.requestFullscreen) {
+      var rp = tvSet.requestFullscreen();
+      if (rp && rp.then) { rp.then(lockLandscape, lockLandscape); } else { lockLandscape(); }
+    } else if (tvSet.webkitRequestFullscreen) { tvSet.webkitRequestFullscreen(); lockLandscape(); }
+    else if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); }
+  });
+
+  /* guide rows: on GALA♾️ TV the guide is the shelves below — static rows,
+     one Watch button per title, wired here (data-ch = channel index) */
+  document.querySelectorAll("button.tgt-watch").forEach(function (b) {
+    b.addEventListener("click", function () { tune(+b.getAttribute("data-ch")); document.getElementById("screenWrap").scrollIntoView({ behavior: "smooth" }); });
+  });
+
+  /* ============ the mixer (TV + radio, independent) ============ */
+  var preTv = 1, preRadio = 0.8;
+  function applyMixer() {
+    video.volume = state.tv; radio.volume = state.radio;
+    tvVol.value = Math.round(state.tv * 100); radioVol.value = Math.round(state.radio * 100);
+    tvMute.textContent = state.tv === 0 ? "🔇" : "🔊";
+    radioMute.textContent = state.radio === 0 ? "🔇" : "🔊";
+    save();
+  }
+  tvVol.addEventListener("input", function () { state.tv = tvVol.value / 100; applyMixer(); });
+  radioVol.addEventListener("input", function () { state.radio = radioVol.value / 100; applyMixer(); });
+  tvMute.addEventListener("click", function () { if (state.tv > 0) { preTv = state.tv; state.tv = 0; } else { state.tv = preTv || 1; } applyMixer(); });
+  radioMute.addEventListener("click", function () { if (state.radio > 0) { preRadio = state.radio; state.radio = 0; } else { state.radio = preRadio || 0.8; } applyMixer(); });
+  document.getElementById("presetTv").addEventListener("click", function () { state.radio = 0; if (state.tv === 0) state.tv = 1; applyMixer(); });
+  document.getElementById("presetRadio").addEventListener("click", function () { state.tv = 0; if (state.radio === 0) state.radio = 0.8; applyMixer(); });
+  document.getElementById("presetMix").addEventListener("click", function () { state.tv = 0.3; state.radio = 0.8; applyMixer(); });
+  document.getElementById("fsBtn").addEventListener("click", function () {
+    if (document.fullscreenElement || document.webkitFullscreenElement) { if (document.exitFullscreen) { document.exitFullscreen(); } }
+    else if (tvSet.requestFullscreen) { tvSet.requestFullscreen(); }
+    else if (tvSet.webkitRequestFullscreen) { tvSet.webkitRequestFullscreen(); }
+    else if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); }
+  });
+
+  /* ============ radio tuner (never touched by TV tuning) ============ */
+  var stationList = document.getElementById("stationList");
+  STATIONS.forEach(function (s, i) {
+    var row = document.createElement("div"); row.className = "chan";
+    var num = document.createElement("div"); num.className = "num"; num.textContent = "📻";
+    var meta = document.createElement("div"); meta.className = "meta";
+    var nm = document.createElement("div"); nm.className = "name"; nm.textContent = s.name;
+    var ds = document.createElement("div"); ds.className = "desc"; ds.textContent = s.desc;
+    meta.appendChild(nm); meta.appendChild(ds);
+    var btn = document.createElement("button"); btn.className = "station"; btn.type = "button"; btn.setAttribute("data-i", i); btn.textContent = "Listen";
+    btn.addEventListener("click", function () { playStation(i); });
+    row.appendChild(num); row.appendChild(meta); row.appendChild(btn);
+    stationList.appendChild(row);
+  });
+  function markStations() {
+    document.querySelectorAll("button.station").forEach(function (b) {
+      var on = +b.getAttribute("data-i") === state.st && !radio.paused && radio.src;
+      b.classList.toggle("on", !!on); b.textContent = on ? "Playing" : "Listen";
+    });
+  }
+  function playStation(i) {
+    state.st = i; save();
+    radio.src = STATIONS[i].url;
+    if (state.radio === 0) { state.radio = 0.8; applyMixer(); }
+    var pr = radio.play();
+    radioNow.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = STATIONS[i].name;
+    radioNow.appendChild(document.createTextNode("Now on the radio: "));
+    radioNow.appendChild(b);
+    radioNow.appendChild(document.createTextNode(" — it keeps playing while you surf the TV. Ride the 📻 fader on the remote to mix it under the picture."));
+    if (pr && pr.catch) pr.catch(function () { radioNow.textContent = "The radio stream didn't answer just now — try the station again in a moment."; });
+    setTimeout(markStations, 400);
+  }
+  radio.addEventListener("play", markStations);
+  radio.addEventListener("pause", markStations);
+
+  /* ============ first tune + restore ============ */
+  applyMixer();
+  tune(state.ch - 1);
+  if (state.st >= 0) {
+    radio.src = STATIONS[state.st].url;
+    radioNow.innerHTML = "";
+    var rb = document.createElement("b"); rb.textContent = STATIONS[state.st].name;
+    radioNow.appendChild(document.createTextNode("Your last station, "));
+    radioNow.appendChild(rb);
+    radioNow.appendChild(document.createTextNode(", is on the dial — tap Listen to hear it again (radios never autoplay on TGT)."));
+  }
+
+  /* ============ live comments (Supabase · room "tgt-live") ============ */
+  (function comments() {
+    var list = document.getElementById("commentsList");
+    var form = document.getElementById("cmtForm");
+    var nameEl = document.getElementById("cmtName");
+    var bodyEl = document.getElementById("cmtBody");
+    var note = document.getElementById("commentsNote");
+    if (!window.supabase || !window.supabase.createClient) {
+      list.innerHTML = ""; var p0 = document.createElement("p"); p0.style.color = "var(--dim)";
+      p0.textContent = "The comments board couldn't load just now — the TV and radio still work. Try refreshing the page.";
+      list.appendChild(p0); return;
+    }
+    var sb = window.supabase.createClient("https://ybfqhbbpntfsvzkixrmd.supabase.co", "sb_publishable_eql-gimqJiKlIG7jFeb5ew_uw_QuQa1");
+    var me = null, seen = {};
+    function esc(s) { return String(s == null ? "" : s); }
+    function render(m) {
+      if (!m || seen[m.id]) return; seen[m.id] = 1;
+      var d = document.createElement("div"); d.className = "cmt";
+      var who = document.createElement("span"); who.className = "who"; who.textContent = esc(m.hero_name) || "Viewer";
+      var when = document.createElement("span"); when.className = "when";
+      try { when.textContent = new Date(m.created_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); } catch (e) { when.textContent = ""; }
+      var what = document.createElement("div"); what.className = "what"; what.textContent = esc(m.body);
+      d.appendChild(who); d.appendChild(when); d.appendChild(what);
+      list.appendChild(d); list.scrollTop = list.scrollHeight;
+    }
+    function load() {
+      sb.from("chat_messages").select("id,hero_name,body,created_at").eq("room", "tgt-live").order("created_at", { ascending: true }).limit(60).then(function (r) {
+        if (r && r.data) {
+          if (!r.data.length && !list.dataset.touched) { list.innerHTML = ""; var p = document.createElement("p"); p.style.color = "var(--dim)"; p.textContent = "No comments yet — be the first voice in the theater."; list.appendChild(p); }
+          r.data.forEach(function (m) { if (!seen[m.id] && list.dataset.touched !== "1") { list.innerHTML = ""; list.dataset.touched = "1"; } render(m); });
+        }
+      }, function () {});
+    }
+    load(); setInterval(load, 20000);
+    try {
+      sb.channel("tgt-live-watch").on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages", filter: "room=eq.tgt-live" }, function (pl) { if (pl && pl.new) { if (list.dataset.touched !== "1") { list.innerHTML = ""; list.dataset.touched = "1"; } render(pl.new); } }).subscribe();
+    } catch (e) { /* polling still covers it */ }
+    sb.auth.getSession().then(function (r) {
+      var session = r && r.data && r.data.session;
+      if (session && session.user) {
+        me = session.user;
+        sb.from("profiles").select("hero_name").eq("id", me.id).single().then(function (pr) {
+          if (pr && pr.data && pr.data.hero_name) nameEl.value = pr.data.hero_name;
+        }, function () {});
+        note.textContent = "Signed in — your comments post under your hero name. Keep it kind — family theater.";
+      }
+    }, function () {});
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var body = bodyEl.value.replace(/^\s+|\s+$/g, "");
+      if (!body) return;
+      if (!me) { note.textContent = "To post, sign in first with your TrevorGalactic.com hero account — open the Messenger (Fairy 🧚 or Genie 🧞‍♂️), sign in, then come back. Reading stays free for everyone."; return; }
+      var name = nameEl.value.replace(/^\s+|\s+$/g, "") || "Viewer";
+      sb.from("chat_messages").insert({ user_id: me.id, hero_name: name, body: body, room: "tgt-live" }).select("id,hero_name,body,created_at").single().then(function (r) {
+        if (r && r.data) { if (list.dataset.touched !== "1") { list.innerHTML = ""; list.dataset.touched = "1"; } render(r.data); bodyEl.value = ""; }
+        else { note.textContent = "That comment didn't post — the board may be busy. Try once more in a moment."; }
+      }, function () { note.textContent = "That comment didn't post — the board may be busy. Try once more in a moment."; });
+    });
+  })();
+})();
+</script>
+</body>
+</html>
