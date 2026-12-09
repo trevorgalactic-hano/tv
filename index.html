@@ -234,6 +234,12 @@ footer{text-align:center;color:var(--dim);font-size:.9rem;margin-top:2.4rem;line
 #tgtEntrance .tgt-bigdoor{display:block;text-align:center;margin-top:1.8rem;color:#fff;text-decoration:underline;font-weight:bold;font-size:clamp(1.05rem,3vw,1.35rem);letter-spacing:.04em}
 #tgtEntrance p.tgt-learn{line-height:1.6;margin:.4rem 0;color:#fff}
 #tgtEntrance .tgt-credit{font-size:.88rem;line-height:1.6;margin:.6rem 0 0}
+/* public-domain mark (Trevor, Dec 9, 2026): one pd flag in the channel lineup drives the guide cards + the on-screen tag */
+.pd-tag{display:inline-block;font-family:'Orbitron',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:#04222a;background:#39d5e8;border:1px solid #C9A227;border-radius:999px;padding:.16rem .55rem;vertical-align:middle;white-space:nowrap}
+.pd-tag[hidden]{display:none}
+#tgtEntrance .tgt-movie .pd-tag{margin-left:.55rem}
+#osd .pd-tag{margin-left:.55rem}
+.pd-note{text-align:center;font-family:'Orbitron',sans-serif;font-size:.78rem;letter-spacing:.12em;color:#39d5e8;margin:.1rem 0 .9rem}
 </style>
 <style id="gala-tv-theme">
 /* ═══ GALA♾️ TV THEME — Trevor's design law, Dec 9, 2026: sci-fi futuristic + MINIMALIST.
@@ -716,6 +722,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
 <div class="tgt-card" id="shelf-now-showing">
     <h2>🎞️ NOW SHOWING</h2>
     <p class="tgt-src" style="text-align:center">The golden-age classics play on the television at the top of this page — pick one, and the set tunes straight to it.</p>
+    <p class="pd-note">🆓 = free public-domain programming — free for everyone to watch and share.</p>
     <div class="tgt-grid" id="tgtMovieGrid">
       <div class="tgt-movie">
         <div class="tgt-poster">🚢</div>
@@ -1556,12 +1563,12 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     { "n": 11, "name": "Ep 4 — “Race to the First Moon Landing”", "desc": "A race to the first Moon landing — run through time itself.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep4.mp4", "poster": "/comic-pages/ep4-01.jpg" },
     { "n": 12, "name": "Ep 5 — “The Knight Who Knew Too Much”", "desc": "A knight out of his century stands guard over a secret of the timeline.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep5.mp4", "poster": "/comic-pages/ep5-01.jpg" },
     { "n": 13, "name": "Ep 6 — “Ticktock’s Revenge Clock”", "desc": "Ticktock strikes back, with a clock wound tight and set for revenge.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-gnn-ep6.mp4", "poster": "/comic-pages/ep6-01.jpg" },
-    { "n": 14, "name": "Gulliver's Travels (1939)", "desc": "Fleischer Studios' animated musical adventure — a shipwrecked sailor washes up in Lilliput, where tiny people teach him big lessons about peace.", "type": "mp4", "url": "https://archive.org/download/gullivers-travels-1939-by-dave-fleischer/Gullivers.Travels.1939.1080p.BluRay.x264.YIFY.mp4" },
-    { "n": 15, "name": "Superman: Electric Earthquake (1942)", "desc": "A Fleischer Superman cartoon short — a mad scientist shakes Metropolis with earthquake machines, and the Man of Steel answers. Faster than a speeding bullet!", "type": "mp4", "url": "https://archive.org/download/superman_electric_earthquake/superman_electric_earthquake_512kb.mp4" },
-    { "n": 16, "name": "The General (1926)", "desc": "Buster Keaton's silent masterpiece — a train engineer chases his stolen locomotive across the Civil War South in the greatest chase film ever made.", "type": "mp4", "url": "https://archive.org/download/the-general-1926_202505/The%20General%20(1926).mp4" },
-    { "n": 17, "name": "Safety Last! (1923)", "desc": "Harold Lloyd climbs a skyscraper for love and a paycheck — home of the most famous clock-hanging shot in all of cinema. Hold your breath and laugh.", "type": "mp4", "url": "https://archive.org/download/safety-last-1923_202610/Safety%20Last!%20(1923).mp4" },
-    { "n": 18, "name": "The Immigrant (1917)", "desc": "Charlie Chaplin's Little Tramp sails to America with empty pockets and a full heart — comedy and kindness in one short voyage.", "type": "mp4", "url": "https://archive.org/download/CC_1917_06_17_TheImmigrant/CC_1917_06_17_TheImmigrant_512kb.mp4" },
-    { "n": 19, "name": "A Trip to the Moon (1902)", "desc": "Georges Méliès' Le Voyage dans la Lune — the first science-fiction film, hand-built from pure imagination, twenty-three years before anyone flew for real.", "type": "mp4", "url": "https://archive.org/download/a-trip-to-the-moon-1902-tmdbid-775/a-trip-to-the-moon-(1902)-%5Btmdbid-775%5D-1080p-vp9.mp4" },
+    { "n": 14, "name": "Gulliver's Travels (1939)", "desc": "Fleischer Studios' animated musical adventure — a shipwrecked sailor washes up in Lilliput, where tiny people teach him big lessons about peace.", "type": "mp4", "url": "https://archive.org/download/gullivers-travels-1939-by-dave-fleischer/Gullivers.Travels.1939.1080p.BluRay.x264.YIFY.mp4", "pd": true },
+    { "n": 15, "name": "Superman: Electric Earthquake (1942)", "desc": "A Fleischer Superman cartoon short — a mad scientist shakes Metropolis with earthquake machines, and the Man of Steel answers. Faster than a speeding bullet!", "type": "mp4", "url": "https://archive.org/download/superman_electric_earthquake/superman_electric_earthquake_512kb.mp4", "pd": true },
+    { "n": 16, "name": "The General (1926)", "desc": "Buster Keaton's silent masterpiece — a train engineer chases his stolen locomotive across the Civil War South in the greatest chase film ever made.", "type": "mp4", "url": "https://archive.org/download/the-general-1926_202505/The%20General%20(1926).mp4", "pd": true },
+    { "n": 17, "name": "Safety Last! (1923)", "desc": "Harold Lloyd climbs a skyscraper for love and a paycheck — home of the most famous clock-hanging shot in all of cinema. Hold your breath and laugh.", "type": "mp4", "url": "https://archive.org/download/safety-last-1923_202610/Safety%20Last!%20(1923).mp4", "pd": true },
+    { "n": 18, "name": "The Immigrant (1917)", "desc": "Charlie Chaplin's Little Tramp sails to America with empty pockets and a full heart — comedy and kindness in one short voyage.", "type": "mp4", "url": "https://archive.org/download/CC_1917_06_17_TheImmigrant/CC_1917_06_17_TheImmigrant_512kb.mp4", "pd": true },
+    { "n": 19, "name": "A Trip to the Moon (1902)", "desc": "Georges Méliès' Le Voyage dans la Lune — the first science-fiction film, hand-built from pure imagination, twenty-three years before anyone flew for real.", "type": "mp4", "url": "https://archive.org/download/a-trip-to-the-moon-1902-tmdbid-775/a-trip-to-the-moon-(1902)-%5Btmdbid-775%5D-1080p-vp9.mp4", "pd": true },
     { "n": 20, "name": "Safe Travels (2021)", "desc": "Signature song: “Safe Travels” — the journey begins the way it always begins: a red car driving off across America at sunrise. 🚗", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-safe-travels.mp4", "poster": "/cover-safe-travels.jpg" },
     { "n": 21, "name": "Unicorn Powers (2022)", "desc": "Signature song: “Unicorn Powers” — a starlit magical meadow, glowing flowers, and a unicorn waiting in the twilight. 🦄", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-unicorn-powers.mp4", "poster": "/cover-unicorn-powers.jpg" },
     { "n": 22, "name": "Till the Sun Comes Up (2022)", "desc": "Signature song: “All In” — golden dawn breaking over the festival field, all the way till the sun comes up. 🌅", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival-till-the-sun-comes-up.mp4", "poster": "/cover-till-the-sun-comes-up.jpg" },
@@ -1616,11 +1623,18 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   /* the controller moves inside the TV set so fullscreen takes screen + deck together */
   if (tvSet && remoteEl) { tvSet.appendChild(remoteEl); }
   var osdTimer = null, hls = null, cur = 0;
+  /* public-domain mark: the lineup's pd flag drives this on-screen tag (see showOsd) */
+  var osdPd = document.createElement("span");
+  osdPd.className = "pd-tag";
+  osdPd.textContent = "\uD83C\uDD93 FREE \u00B7 PUBLIC DOMAIN";
+  osdPd.hidden = true;
+  osd.appendChild(osdPd);
 
   function showMsg(t) { if (t) { screenMsg.textContent = t; screenMsg.style.display = "block"; } else { screenMsg.style.display = "none"; } }
   function showOsd() {
     var c = CHANNELS[cur];
     osdCh.textContent = "CH " + c.n; osdName.textContent = c.name;
+    osdPd.hidden = !c.pd;
     osd.style.opacity = "1";
     if (osdTimer) clearTimeout(osdTimer);
     osdTimer = setTimeout(function () { osd.style.opacity = "0"; }, 3200);
@@ -1731,6 +1745,20 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
      one Watch button per title, wired here (data-ch = channel index) */
   document.querySelectorAll("button.tgt-watch").forEach(function (b) {
     b.addEventListener("click", function () { tune(+b.getAttribute("data-ch")); document.getElementById("screenWrap").scrollIntoView({ behavior: "smooth" }); });
+  });
+
+  /* public-domain stamps: any guide card whose channel carries the pd flag in
+     the lineup gets the mark — the lineup data is the one source of truth */
+  document.querySelectorAll("button.tgt-watch").forEach(function (b) {
+    var c = CHANNELS[+b.getAttribute("data-ch")];
+    if (!c || !c.pd) return;
+    var card = b.closest(".tgt-movie,.showing");
+    if (!card) return;
+    var tag = document.createElement("span");
+    tag.className = "pd-tag";
+    tag.textContent = "\uD83C\uDD93 FREE \u00B7 PUBLIC DOMAIN";
+    var y = card.querySelector(".tgt-y");
+    if (y) { y.parentNode.insertBefore(tag, y.nextSibling); } else { card.appendChild(tag); }
   });
 
   /* ============ the mixer (TV + radio, independent) ============ */
