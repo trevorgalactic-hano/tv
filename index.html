@@ -303,8 +303,8 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
   <div class="fest-hero">
     <img class="mark" src="/gala-logo-clear.png" alt="GALA — the triple-infinity logo">
     <p class="brandline">GALA♾️ Galactic Media Company presents</p>
-    <h1>📺 GALA♾️ TV</h1>
-    <p class="tagline">Watch Trevor Galactic's films and shows — free.</p>
+    <h1>📺 GALACTIC TV</h1>
+    <p class="tagline">Watch films and shows for free.</p>
     <p class="motto">GALA♾️™ — the light that never stops shining</p>
     <p class="lede">One screen, every shelf: the animated films, the news blurbs, the golden-age classics, and the album performance films. Pick a title, press play — that is the whole program. 🍿</p>
   </div>
@@ -315,7 +315,10 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
   <section aria-label="Television screen">
     <div class="screenwrap" id="screenWrap">
       <video id="tvVideo" playsinline poster="" preload="auto"></video>
+      <video id="blockPreload" preload="auto" muted style="display:none"></video>
       <div id="osd"><span class="ch" id="osdCh">CH 1</span> · <span id="osdName">TGT</span></div>
+      <div id="blockOsd"></div>
+      <div id="blockCard"><div class="bc-in"><div style="font-size:2rem">🎬</div><h3 id="blockCardTitle">EPISODE BLOCK</h3><p id="blockCardText"></p></div></div>
       <div id="slate">
         <div class="big">GALA♾️ TV · <span class="gold">CHANNEL 1</span></div>
         <p>Channel 1 is the house channel — ADVT, the Awake Dream Vision Team broadcast desk from TrevorGalactic.com, on air around the clock with news, weather, and space.</p>
@@ -337,6 +340,11 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
       <div id="chDisp">CH 1</div>
       <button id="chUp" type="button" aria-label="Channel up">CH ▲</button>
       <button id="guideBtn" type="button">📖 Guide</button>
+    </div>
+    <div class="grp" id="lineupSwitch" role="group" aria-label="TV lineup switch">
+      <span class="lbl">📺 LINEUP</span>
+      <button id="btnGalactic" type="button" class="on" aria-pressed="true">GALACTIC TV</button>
+      <button id="btnPublic" type="button" aria-pressed="false">PUBLIC TV</button>
     </div>
     <div class="grp">
       <span class="lbl">📺 TV</span>
@@ -361,6 +369,26 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
      or prints and fills in by hand. Content loads from /workbooks/<series>-ep<N>.json
      (registered in /workbooks/index.json) — new episodes plug in with no player edits.
      Answers save to localStorage on this device only; nothing is collected or sent. -->
+<style id="tgt-public-style">
+/* ═══ PUBLIC TV LINEUP + EPISODE BLOCKS (Dec 9, 2026) ═══ */
+#lineupSwitch button.on{background:#C9A227;color:#111;border-color:#C9A227;font-weight:700}
+#blockOsd{position:absolute;top:.6rem;right:.7rem;background:rgba(10,10,14,.74);color:#e9dfc8;border:1px solid rgba(57,213,232,.35);border-radius:999px;padding:.18rem .7rem;font-size:.78rem;letter-spacing:.14em;display:none;z-index:6}
+#blockCard{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,rgba(20,20,28,.93),rgba(5,5,8,.97));color:#e9dfc8;z-index:5;padding:1rem}
+#blockCard .bc-in{max-width:34rem}
+#blockCard h3{font-family:'Orbitron',sans-serif;letter-spacing:.12em;color:#fff;margin:.3rem 0}
+#blockCard p{color:#bdb49e;line-height:1.6}
+.doorgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:.6rem}
+.doorcard{display:block;background:rgba(255,255,255,.03);border:1px solid rgba(57,213,232,.18);border-radius:12px;padding:.7rem .8rem;text-decoration:none;color:#e9dfc8}
+a.doorcard:hover{border-color:rgba(201,162,39,.55)}
+.doorcard .dc-name{font-weight:700;color:#fff}
+.doorcard .dc-sub{color:#bdb49e;font-size:.85rem;line-height:1.45;margin-top:.2rem}
+.doorcard .dc-go{color:#39D5E8;font-size:.8rem;letter-spacing:.08em}
+.mktbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;margin:.5rem 0}
+.mktchip{background:rgba(255,255,255,.04);color:#e9dfc8;border:1px solid rgba(57,213,232,.3);border-radius:999px;padding:.28rem .8rem;cursor:pointer;font-size:.85rem}
+.mktchip.on{background:#C9A227;color:#111;border-color:#C9A227;font-weight:700}
+#localNote{color:#bdb49e;font-size:.92rem;line-height:1.55;text-align:center}
+</style>
+
 <style id="tgt-workbook-style">
 #tgtWorkbook{max-width:1080px;margin:1.8rem auto 0;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));border:1px solid rgba(57,213,232,.16);border-radius:18px;padding:1.5rem 1.5rem 1.3rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #tgtWorkbook .wb-head{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
@@ -700,6 +728,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
       <div class="showing"><span class="art">🎞️ Animated Episode</span><h3>Episode 0 — “The End of Earth”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep0-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="3">▶ Watch on the TV</button><span class="tgt-chnum">CH 4</span></div><p>The animated special: Earth has ended, and the last human and the last robot step back through time to restart the planet.</p></div>
       <div class="showing"><span class="art">🎞️ Animated Episode</span><h3>Episode 1 — “The Minute That Went Missing”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep1-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="4">▶ Watch on the TV</button><span class="tgt-chnum">CH 5</span></div><p>The Episode 1 animation — a vanished minute, a dinosaur, a chase, and the first shadow of Ticktock.</p></div>
       <div class="showing"><span class="art">🎞️ Animated Episode</span><h3>Episode 2 — “Pirates of the Wrong Century”</h3><div class="tgt-watchbar"><img class="tgt-thumb" src="/comic-pages/ep2-01.jpg" alt=""><button type="button" class="watch tgt-watch" data-ch="5">▶ Watch on the TV</button><span class="tgt-chnum">CH 6</span></div><p>The Episode 2 animation — pirates, the open sea, and a crew very far from their own century.</p></div>
+      <div class="showing"><span class="art">🎞️ 30-Minute Episode Block</span><h3>Episode 1 — “The End of Earth” · The Full Block</h3><div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="40">▶ Play the Block on the TV</button><span class="tgt-chnum">CH 41</span></div><p>The series premiere as ONE seamless 30-minute block — four 5-minute sections with TrevorGalactic.com pods in the breaks. 🎬 <strong>In production:</strong> Section 1 is being made now; the block fills in as the sections land. Its follow-along workbook opens below the screen on this channel.</p></div>
     </div>
     <p style="text-align:center">The full-length Time Traveler &amp; Invisigirl films are in production — the saga continues in this theater.</p>
   </div>
@@ -776,6 +805,39 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   </div>
 </section>
 
+<div class="fest-panel" id="panel-plays" style="display:none">
+  <h2>▶ PLAYS HERE — FREE &amp; PUBLIC</h2>
+  <p style="text-align:center">Everything on this shelf plays right on this set. The six golden-age classics on the marquee above (CH 14–19) are <strong>public domain</strong> — their copyrights ran their course, so the films belong to everyone, forever, and the Internet Archive keeps them for the public. That is the whole shelf for now: a program joins PLAYS HERE only when its right to play here is on record.</p>
+</div>
+
+<div class="fest-panel" id="panel-doors" style="display:none">
+  <h2>🚪 FREE TV DOORS — THEIR OWN PLAYERS</h2>
+  <p style="text-align:center">These services are free to watch, but they play only inside their own players — so every card here is a <strong>door</strong> straight to the service's own site. Nothing is embedded, proxied, or restreamed by this network.</p>
+  <div class="doorgrid">
+    <a class="doorcard" href="https://pluto.tv" target="_blank" rel="noopener"><span class="dc-name">Pluto TV</span><div class="dc-sub">Hundreds of free live channels and movies from Paramount — no account needed to watch.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
+    <a class="doorcard" href="https://tubitv.com" target="_blank" rel="noopener"><span class="dc-name">Tubi</span><div class="dc-sub">Free movies and shows with ads — one of the biggest free libraries there is.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
+    <a class="doorcard" href="https://therokuchannel.roku.com" target="_blank" rel="noopener"><span class="dc-name">The Roku Channel</span><div class="dc-sub">Free live TV, movies, and Roku Originals — free with ads, in Roku's own player.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
+    <a class="doorcard" href="https://www.xumo.com" target="_blank" rel="noopener"><span class="dc-name">Xumo Play</span><div class="dc-sub">350+ free channels and thousands of on-demand titles — no subscription or login needed.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
+    <a class="doorcard" href="https://watch.plex.tv" target="_blank" rel="noopener"><span class="dc-name">Plex — Free Movies &amp; TV</span><div class="dc-sub">Free movies, shows, and live channels in Plex's own player.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
+    <a class="doorcard" href="https://www.samsungtvplus.com" target="_blank" rel="noopener"><span class="dc-name">Samsung TV Plus</span><div class="dc-sub">Samsung's free channel service — live channels and on-demand, free on Samsung devices and the web.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
+    <a class="doorcard" href="https://lgchannels.com" target="_blank" rel="noopener"><span class="dc-name">LG Channels</span><div class="dc-sub">LG's free channel service for LG TVs — also on the web.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
+    <a class="doorcard" href="https://www.sling.com/freestream" target="_blank" rel="noopener"><span class="dc-name">Sling Freestream</span><div class="dc-sub">600+ free live channels and on-demand from Sling — no account or credit card required.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
+    <a class="doorcard" href="https://www.amazon.com/gp/video/storefront" target="_blank" rel="noopener"><span class="dc-name">Prime Video — “Watch for Free”</span><div class="dc-sub">Where Amazon Freevee went: its free library now lives on Prime Video's free shelf. A free Amazon account opens it — no Prime membership needed.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
+    <a class="doorcard" href="https://plus.nasa.gov" target="_blank" rel="noopener"><span class="dc-name">🚀 NASA+</span><div class="dc-sub">NASA's own streaming service — free, ad-free, and public domain by law (NASA is a U.S. public agency). Launches, missions, and documentaries, in NASA's own player.</div><span class="dc-go">OPEN NASA+ ↗</span></a>
+  </div>
+  <p style="text-align:center;color:#bdb49e">Gone, and honestly noted: Amazon Freevee closed in 2025 (its library moved to the Prime Video door above), and Redbox and Crackle shut down in 2024–2025 — closed services don't get doors.</p>
+</div>
+
+<div class="fest-panel" id="panel-local" style="display:none">
+  <h2>📡 LOCAL BROADCAST — <span id="localMarketName">GREEN BAY</span> · free over the air · doors to each station's own site</h2>
+  <p style="text-align:center">Local stations broadcast free over the air. These cards are <strong>doors</strong> to each station's own website — this network never restreams a broadcast signal.</p>
+  <div class="mktbar" id="marketBar">
+    <button type="button" class="mktchip" id="findLocalBtn">📍 FIND MY LOCAL STATIONS</button>
+    <span id="marketChips"></span>
+  </div>
+  <p id="localNote">Showing the home market, Green Bay. Tap 📍 FIND MY LOCAL STATIONS and this page makes ONE coarse lookup of your connection's city and state — at tap time only, nothing stored, nothing tracked — or pick a market above instead.</p>
+  <div class="doorgrid" id="localGrid"></div>
+</div>
 
 <div class="fest-panel" id="shelf-festival-1">
     <h2>🎪 FESTIVAL 1 — THE THEATER</h2>
@@ -825,9 +887,9 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     <p style="text-align:center">All seven worlds of Festival 3 are <strong>OPEN</strong> — Space Cadet has taken the stage, and Festival 3 is complete. GALA♾️™ — the light that never stops shining.</p>
   </div>
   <section class="card" aria-label="Radio tuner">
-    <h2>📻 RADIO TUNER — PLAYS UNDER THE TV</h2>
+    <h2>📻 RADIO TUNER — DOORS TO EACH STATION'S OWN PLAYER</h2>
     <div id="stationList"></div>
-    <p id="radioNow">Radio is off. Pick a station, then ride the 📻 fader on the remote — the radio keeps playing while you change TV channels.</p>
+    <p id="radioNow">Pick a station and a door opens to that station's own player — these stations play on their own sites, never restreamed here. Trevor's own GST Radio lives at trevorgalactic.com/radio.</p>
     <audio id="radioAudio" preload="none"></audio>
   </section>
 
@@ -1589,13 +1651,14 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     { "n": 37, "name": "Earth (2023)", "desc": "Third performance: “Recycle” — a bright green valley cleanup celebration: heroes planting trees and turning gathered materials into a shining community garden sculpture. ♻️", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-earth.mp4", "poster": "/cover-earth.jpg" },
     { "n": 38, "name": "Devilish Angel (2023)", "desc": "Third performance: “Cherry Pie” — a country kitchen and orchard: cherries picked fresh, and a pie cooling on the windowsill at sunset. 🍒", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-devilish-angel.mp4", "poster": "/cover-devilish-angel.jpg" },
     { "n": 39, "name": "Time Traveler (2024)", "desc": "Third performance: “Flat Tire” — a traveler changing a flat tire on a desert highway at dusk, then driving on under the first stars. 🔧", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-time-traveler.mp4", "poster": "/cover-time-traveler.jpg" },
-    { "n": 40, "name": "Space Cadet (2026)", "desc": "Third performance: “Darling” — the Festival 3 finale: the cadet and a companion in matching suits, helmets off, holding hands on a moon ridge, watching a golden Earthrise over a field of stars. 🚀", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-space-cadet.mp4", "poster": "/cover-space-cadet.jpg" }
+    { "n": 40, "name": "Space Cadet (2026)", "desc": "Third performance: “Darling” — the Festival 3 finale: the cadet and a companion in matching suits, helmets off, holding hands on a moon ridge, watching a golden Earthrise over a field of stars. 🚀", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-space-cadet.mp4", "poster": "/cover-space-cadet.jpg" },
+    { "n": 41, "name": "Time Traveler & Invisigirl — Ep 1 · The 30-Minute Block", "desc": "The animated series premiere as one seamless 30-minute block: four 5-minute sections with TrevorGalactic.com self-promotion pods between them. In production — Section 1 is being made now.", "type": "block", "block": "tti-ep1" }
   ];
   var STATIONS = [
-    { name: "WPR Ideas Network", desc: "Wisconsin Public Radio — Trevor's local public radio: talk, ideas, and Wisconsin voices.", url: "https://wpr-ice.streamguys1.com/wpr-ideas-mp3-64" },
-    { name: "SomaFM Groove Salad", desc: "Chilled electronic grooves — listener-supported, commercial-free.", url: "https://ice1.somafm.com/groovesalad-128-mp3" },
-    { name: "SomaFM Drone Zone", desc: "Deep, quiet ambient space music — good for watching the world go by.", url: "https://ice1.somafm.com/dronezone-128-mp3" },
-    { name: "SomaFM Secret Agent", desc: "Spy-lounge and soundtrack grooves, shaken not stirred.", url: "https://ice1.somafm.com/secretagent-128-mp3" }
+    { name: "WPR Ideas Network", desc: "Wisconsin Public Radio — Trevor's local public radio: talk, ideas, and Wisconsin voices. Plays on WPR's own site.", url: "https://www.wpr.org", door: true },
+    { name: "SomaFM Groove Salad", desc: "Chilled electronic grooves — listener-supported, commercial-free. Plays on SomaFM's own player.", url: "https://somafm.com/groovesalad/", door: true },
+    { name: "SomaFM Drone Zone", desc: "Deep, quiet ambient space music — good for watching the world go by. Plays on SomaFM's own player.", url: "https://somafm.com/dronezone/", door: true },
+    { name: "SomaFM Secret Agent", desc: "Spy-lounge and soundtrack grooves, shaken not stirred. Plays on SomaFM's own player.", url: "https://somafm.com/secretagent/", door: true }
   ];
 
   /* ============ state (one key, on-device only) ============ */
@@ -1653,7 +1716,26 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   tapPlay.addEventListener("click", function () { tryPlay(); });
   /* a film that ends hands the screen to the next channel — the broadcast never stops */
   video.addEventListener("ended", function () { tune(cur + 1); });
+  /* ============ the lineup switch state (Dec 9, 2026) ============
+     GALACTIC TV is the full lineup; PUBLIC TV is exactly the channels whose
+     lineup data carries the pd flag — the same flag that drives the 🆓 tag.
+     Session-only: a plain variable, never stored; the tuner always opens on
+     GALACTIC TV. In public mode every tune resolves to the nearest pd channel
+     in the direction of travel, so CH ▲/▼ surf the classics only. */
+  var lineupMode = "galactic";
+  function pdResolve(idx, dir) {
+    var n = CHANNELS.length, i = ((idx % n) + n) % n;
+    if (CHANNELS[i].pd) return i;
+    for (var k = 1; k <= n; k++) {
+      var j = (((i + dir * k) % n) + n) % n;
+      if (CHANNELS[j].pd) return j;
+    }
+    return i;
+  }
+
   function tune(idx) {
+    if (window.TGTBlocks && !CHANNELS[((idx % CHANNELS.length) + CHANNELS.length) % CHANNELS.length].block) window.TGTBlocks.stop();
+    if (lineupMode === "public") idx = pdResolve(idx, idx >= cur ? 1 : -1);
     cur = (idx + CHANNELS.length) % CHANNELS.length;
     var c = CHANNELS[cur];
     state.ch = c.n; save();
@@ -1662,6 +1744,11 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     document.querySelectorAll("button.watch").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-ch") === cur); });
     detach(); showMsg(""); slate.style.display = "none"; tapPlay.style.display = "none";
     if (c.type === "door") { slate.style.display = "flex"; showOsd(); return; }
+    if (c.type === "block") {
+      if (window.TGTBlocks) { window.TGTBlocks.start(c); } else { showMsg("The episode block couldn't load just now — give it a moment and tune back."); }
+      showOsd();
+      return;
+    }
     if (c.type === "mp4") {
       if (c.poster) { video.setAttribute("poster", c.poster); } else { video.removeAttribute("poster"); }
       video.src = c.url;
@@ -1761,6 +1848,146 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     if (y) { y.parentNode.insertBefore(tag, y.nextSibling); } else { card.appendChild(tag); }
   });
 
+  /* ============ PUBLIC TV: guide filter + local broadcast doors (Dec 9, 2026) ============ */
+  var btnGalactic = document.getElementById("btnGalactic"), btnPublic = document.getElementById("btnPublic");
+  var publicPanels = ["panel-plays", "panel-doors", "panel-local"].map(function (id) { return document.getElementById(id); });
+  function applyGuideMode() {
+    var pub = lineupMode === "public";
+    if (btnGalactic) { btnGalactic.classList.toggle("on", !pub); btnGalactic.setAttribute("aria-pressed", String(!pub)); }
+    if (btnPublic) { btnPublic.classList.toggle("on", pub); btnPublic.setAttribute("aria-pressed", String(pub)); }
+    document.querySelectorAll("button.tgt-watch").forEach(function (b) {
+      var c = CHANNELS[+b.getAttribute("data-ch")];
+      var card = b.closest(".tgt-movie,.showing");
+      if (card) card.style.display = (pub && !(c && c.pd)) ? "none" : "";
+    });
+    document.querySelectorAll(".fest-panel").forEach(function (p) {
+      if (publicPanels.indexOf(p) >= 0) { p.style.display = pub ? "" : "none"; return; }
+      if (!pub) { p.style.display = ""; return; }
+      var any = false;
+      p.querySelectorAll(".showing,.tgt-movie").forEach(function (card) { if (card.style.display !== "none") any = true; });
+      p.style.display = any ? "" : "none";
+    });
+    var cart = document.getElementById("tgtCartoons");
+    if (cart) cart.style.display = pub ? "none" : "";
+  }
+  function setLineup(mode) {
+    if (mode === lineupMode) { applyGuideMode(); return; }
+    lineupMode = mode;
+    applyGuideMode();
+    if (mode === "public" && !CHANNELS[cur].pd) tune(pdResolve(cur, 1));
+  }
+  if (btnGalactic) btnGalactic.addEventListener("click", function () { setLineup("galactic"); });
+  if (btnPublic) btnPublic.addEventListener("click", function () { setLineup("public"); });
+
+  /* ---- local broadcast: the market follows the VIEWER (Dec 9, 2026) ----
+     Green Bay is the home default. One tap on FIND MY LOCAL STATIONS makes ONE
+     coarse IP-region lookup (city/state level only) at tap time — the answer is
+     used to pick a market and then forgotten: nothing is stored, nothing is
+     tracked, nothing is sent anywhere else. The market chips are the no-lookup
+     alternative. Every station is a DOOR to its own official site — no signal
+     is ever embedded, proxied, or restreamed. Markets are data rows; more can
+     be added as their stations' official sites are verified. */
+  var TGT_MARKETS = {
+    greenbay: { label: "Green Bay, WI", cities: ["green bay", "appleton", "oshkosh", "fond du lac", "manitowoc", "sheboygan", "sturgeon bay", "marinette", "neenah", "menasha", "de pere", "ashwaubenon"], stations: [
+      ["2", "WBAY-TV", "ABC", "https://www.wbay.com"],
+      ["5", "WFRV-TV", "CBS", "https://www.wearegreenbay.com"],
+      ["11", "WLUK-TV", "FOX 11", "https://fox11online.com"],
+      ["26", "WGBA-TV", "NBC 26", "https://www.nbc26.com"],
+      ["32", "WACY-TV", "The Spot — Green Bay 32", "https://www.nbc26.com/thespot-greenbay32"],
+      ["38", "WPNE-TV", "PBS Wisconsin", "https://pbswisconsin.org"]
+    ] },
+    milwaukee: { label: "Milwaukee, WI", cities: ["milwaukee", "waukesha", "racine", "kenosha", "west allis", "brookfield", "wauwatosa"], stations: [
+      ["4", "WTMJ-TV", "NBC · TMJ4", "https://www.tmj4.com"],
+      ["6", "WITI", "FOX 6", "https://www.fox6now.com"],
+      ["10", "WMVS", "Milwaukee PBS", "https://www.milwaukeepbs.org"],
+      ["12", "WISN-TV", "ABC · WISN 12", "https://www.wisn.com"],
+      ["58", "WDJT-TV", "CBS 58", "https://www.cbs58.com"]
+    ] },
+    madison: { label: "Madison, WI", cities: ["madison", "janesville", "beloit", "sun prairie", "fitchburg", "middleton"], stations: [
+      ["3", "WISC-TV", "CBS · News 3 / Channel 3000", "https://www.channel3000.com"],
+      ["15", "WMTV", "NBC 15", "https://www.nbc15.com"],
+      ["21", "WHA-TV", "PBS Wisconsin", "https://pbswisconsin.org"],
+      ["27", "WKOW", "ABC 27", "https://www.wkow.com"],
+      ["47", "WMSN-TV", "FOX 47", "https://fox47.com"]
+    ] },
+    chicago: { label: "Chicago, IL", cities: ["chicago", "aurora", "joliet", "naperville", "evanston", "gary", "waukegan", "elgin", "schaumburg", "cicero"], stations: [
+      ["2", "WBBM-TV", "CBS 2", "https://chicago.cbslocal.com"],
+      ["5", "WMAQ-TV", "NBC 5", "https://www.nbcchicago.com"],
+      ["7", "WLS-TV", "ABC 7", "https://abc7chicago.com"],
+      ["9", "WGN-TV", "The CW · WGN 9", "https://wgntv.com"],
+      ["11", "WTTW", "PBS", "https://www.wttw.com"],
+      ["32", "WFLD", "FOX 32", "https://www.fox32chicago.com"]
+    ] },
+    twincities: { label: "Minneapolis–St. Paul, MN", cities: ["minneapolis", "saint paul", "st. paul", "bloomington", "rochester", "duluth", "st. cloud", "mankato", "plymouth", "eagan"], stations: [
+      ["2", "KTCA-TV", "PBS · Twin Cities PBS", "https://www.tpt.org"],
+      ["4", "WCCO-TV", "CBS", "https://www.wcco.com"],
+      ["5", "KSTP-TV", "ABC · 5 Eyewitness News", "https://www.kstp.com"],
+      ["9", "KMSP-TV", "FOX 9", "https://www.fox9.com"],
+      ["11", "KARE", "NBC · KARE 11", "https://www.kare11.com"]
+    ] }
+  };
+  var localMarket = "greenbay";
+  var localNoteEl = document.getElementById("localNote");
+  function renderLocal() {
+    var m = TGT_MARKETS[localMarket];
+    var nameEl = document.getElementById("localMarketName");
+    if (nameEl) nameEl.textContent = m.label.split(",")[0].toUpperCase();
+    var chips = document.getElementById("marketChips");
+    if (chips) {
+      chips.innerHTML = "";
+      Object.keys(TGT_MARKETS).forEach(function (key) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "mktchip" + (key === localMarket ? " on" : "");
+        b.textContent = TGT_MARKETS[key].label;
+        b.addEventListener("click", function () { localMarket = key; renderLocal(); if (localNoteEl) localNoteEl.textContent = "Showing " + TGT_MARKETS[key].label + " — picked by hand, no lookup made. Every card is a door to the station's own site."; });
+        chips.appendChild(b);
+      });
+    }
+    var grid = document.getElementById("localGrid");
+    if (grid) {
+      grid.innerHTML = "";
+      m.stations.forEach(function (s) {
+        var a = document.createElement("a");
+        a.className = "doorcard"; a.href = s[3]; a.target = "_blank"; a.rel = "noopener";
+        var nm = document.createElement("span"); nm.className = "dc-name"; nm.textContent = "CH " + s[0] + " · " + s[1];
+        var sub = document.createElement("div"); sub.className = "dc-sub"; sub.textContent = s[2] + " — free over the air on channel " + s[0] + ".";
+        var go = document.createElement("span"); go.className = "dc-go"; go.textContent = "OPEN THE STATION'S SITE ↗";
+        a.appendChild(nm); a.appendChild(sub); a.appendChild(go);
+        grid.appendChild(a);
+      });
+    }
+  }
+  function marketForPlace(city, region) {
+    var c = (city || "").toLowerCase(), r = (region || "").toLowerCase();
+    var keys = Object.keys(TGT_MARKETS);
+    for (var i = 0; i < keys.length; i++) {
+      var list = TGT_MARKETS[keys[i]].cities;
+      for (var j = 0; j < list.length; j++) { if (c && (c === list[j] || c.indexOf(list[j]) >= 0)) return keys[i]; }
+    }
+    if (r === "wisconsin") return "greenbay";
+    if (r === "illinois") return "chicago";
+    if (r === "minnesota") return "twincities";
+    return null;
+  }
+  var findBtn = document.getElementById("findLocalBtn");
+  if (findBtn) findBtn.addEventListener("click", function () {
+    if (localNoteEl) localNoteEl.textContent = "Looking up your connection's city and state — one coarse lookup, nothing stored…";
+    fetch("https://ipwho.is/").then(function (res) { return res.json(); }).then(function (j) {
+      if (!j || j.success === false) throw new Error("lookup failed");
+      var key = marketForPlace(j.city, j.region);
+      if (key) {
+        localMarket = key; renderLocal();
+        if (localNoteEl) localNoteEl.textContent = "Your connection answers from " + (j.city || "") + ", " + (j.region || "") + " — showing " + TGT_MARKETS[key].label + ". The lookup is already forgotten; nothing was stored.";
+      } else if (localNoteEl) {
+        localNoteEl.textContent = "Your connection answers from " + (j.city || "your area") + ", " + (j.region || "") + " — that market's doors aren't built yet, so Green Bay stands. Pick a built market above; more are added as their stations are verified.";
+      }
+    }).catch(function () {
+      if (localNoteEl) localNoteEl.textContent = "The lookup didn't answer — Green Bay stands, as always. Pick any market above instead; no lookup needed.";
+    });
+  });
+  renderLocal();
+  applyGuideMode();
+
   /* ============ the mixer (TV + radio, independent) ============ */
   var preTv = 1, preRadio = 0.8;
   function applyMixer() {
@@ -1793,18 +2020,29 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     var nm = document.createElement("div"); nm.className = "name"; nm.textContent = s.name;
     var ds = document.createElement("div"); ds.className = "desc"; ds.textContent = s.desc;
     meta.appendChild(nm); meta.appendChild(ds);
-    var btn = document.createElement("button"); btn.className = "station"; btn.type = "button"; btn.setAttribute("data-i", i); btn.textContent = "Listen";
+    var btn = document.createElement("button"); btn.className = "station"; btn.type = "button"; btn.setAttribute("data-i", i); btn.textContent = s.door ? "Open ↗" : "Listen";
     btn.addEventListener("click", function () { playStation(i); });
     row.appendChild(num); row.appendChild(meta); row.appendChild(btn);
     stationList.appendChild(row);
   });
   function markStations() {
     document.querySelectorAll("button.station").forEach(function (b) {
+      if (STATIONS[+b.getAttribute("data-i")].door) { b.classList.remove("on"); b.textContent = "Open ↗"; return; }
       var on = +b.getAttribute("data-i") === state.st && !radio.paused && radio.src;
       b.classList.toggle("on", !!on); b.textContent = on ? "Playing" : "Listen";
     });
   }
   function playStation(i) {
+    var stn = STATIONS[i];
+    if (stn.door) {
+      state.st = i; save();
+      window.open(stn.url, "_blank", "noopener");
+      radioNow.innerHTML = "";
+      var db = document.createElement("b"); db.textContent = stn.name;
+      radioNow.appendChild(db);
+      radioNow.appendChild(document.createTextNode(" plays on its own site — a door just opened to it in a new tab. GALA♾️ TV never restreams another station's signal."));
+      return;
+    }
     state.st = i; save();
     radio.src = STATIONS[i].url;
     if (state.radio === 0) { state.radio = 0.8; applyMixer(); }
@@ -1824,12 +2062,17 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   applyMixer();
   tune(state.ch - 1);
   if (state.st >= 0) {
-    radio.src = STATIONS[state.st].url;
+    var rst = STATIONS[state.st];
     radioNow.innerHTML = "";
-    var rb = document.createElement("b"); rb.textContent = STATIONS[state.st].name;
+    var rb = document.createElement("b"); rb.textContent = rst.name;
     radioNow.appendChild(document.createTextNode("Your last station, "));
     radioNow.appendChild(rb);
-    radioNow.appendChild(document.createTextNode(", is on the dial — tap Listen to hear it again (radios never autoplay on TGT)."));
+    if (rst.door) {
+      radioNow.appendChild(document.createTextNode(", plays on its own site now — tap Open ↗ in the radio tuner to visit it."));
+    } else {
+      radio.src = rst.url;
+      radioNow.appendChild(document.createTextNode(", is on the dial — tap Listen to hear it again (radios never autoplay on TGT)."));
+    }
   }
 
   /* ============ live comments (Supabase · room "tgt-live") ============ */
@@ -2155,6 +2398,104 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   }
   window.addEventListener("hashchange", fromHash);
   fromHash();
+})();
+</script>
+
+<script id="tgt-blocks-script">
+/* ═══ TGT BLOCKS — seamless 30-minute episode blocks (Dec 9, 2026) ═══
+   A block channel (type:"block" in the lineup) plays ONE animated episode as a
+   single seamless half hour, per the Galactic Animations Studios Format Law:
+   Section 1 → pod → Section 2 → pod → Section 3 → pod → Section 4 → pod →
+   closing pod (4×5 min story + 5×2 min TrevorGalactic.com self-promotion pods
+   = 30:00). Manifests live at /blocks/index.json + /blocks/<episode>.json.
+   The engine — never the viewer — advances on every 'ended'; the next item
+   preloads in a hidden element while the current one plays, so the joins are
+   gapless. A capture-phase 'ended' listener keeps the tuner's own
+   ended→next-channel hand-off from firing mid-block; when the closing pod
+   ends, the engine hands the screen to the next channel through the tuner's
+   own ArrowUp path. Block progress is never stored anywhere. */
+(function () {
+  "use strict";
+  var video = document.getElementById("tvVideo");
+  var pre = document.getElementById("blockPreload");
+  var osd = document.getElementById("blockOsd");
+  var card = document.getElementById("blockCard");
+  var cardTitle = document.getElementById("blockCardTitle");
+  var cardText = document.getElementById("blockCardText");
+  if (!video || !pre) return;
+  var queue = [], pos = -1, on = false;
+
+  function showOsd(t) { if (osd) { osd.textContent = t; osd.style.display = t ? "block" : "none"; } }
+  function showCard(title, text) { if (card) { cardTitle.textContent = title; cardText.textContent = text; card.style.display = "flex"; } }
+  function hideCard() { if (card) card.style.display = "none"; }
+  function warm(i) {
+    var it = queue[i];
+    if (!it || !it.url) return;
+    try { pre.src = it.url; pre.load(); } catch (e) {}
+  }
+  function play(i) {
+    pos = i;
+    var it = queue[i];
+    if (!it) { finish(); return; }
+    if (!it.url) { play(i + 1); return; }
+    hideCard();
+    video.src = it.url;
+    var pr = video.play();
+    if (pr && pr.catch) pr.catch(function () { var tp = document.getElementById("tapPlay"); if (tp) tp.style.display = "flex"; });
+    showOsd(it.kind === "pod" ? (it.label || "TREVORGALACTIC.COM") : "SECTION " + it.section + " OF 4");
+    warm(i + 1);
+  }
+  function finish() {
+    var was = on;
+    stop();
+    if (was) document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp" }));
+  }
+  function stop() {
+    on = false; queue = []; pos = -1;
+    showOsd("");
+    hideCard();
+    try { pre.removeAttribute("src"); pre.load(); } catch (e) {}
+  }
+  document.addEventListener("ended", function (e) {
+    if (!on || e.target !== video) return;
+    e.stopImmediatePropagation();
+    play(pos + 1);
+  }, true);
+  video.addEventListener("error", function () { if (on && pos >= 0) play(pos + 1); });
+  function buildQueue(m) {
+    var q = [];
+    var pods = (m.pods || []).filter(function (p) { return p && p.url; });
+    var secs = m.sections || [];
+    for (var s = 0; s < 4; s++) {
+      var sec = secs[s] || {};
+      q.push({ kind: "section", section: s + 1, url: sec.url || null });
+      if (pods.length) { var pod = pods[Math.min(s, pods.length - 1)]; q.push({ kind: "pod", url: pod.url, label: pod.label }); }
+    }
+    if (pods.length) { var closing = pods[pods.length - 1]; q.push({ kind: "pod", url: closing.url, label: closing.label }); }
+    return q;
+  }
+  function start(ch) {
+    stop();
+    on = true;
+    fetch("/blocks/index.json").then(function (r) { return r.json(); }).then(function (ix) {
+      var file = ix && ix.byChannel ? ix.byChannel[String(ch.n)] : null;
+      if (!file) throw new Error("no block manifest for this channel");
+      return fetch("/blocks/" + file).then(function (r) { return r.json(); });
+    }).then(function (m) {
+      if (!on) return;
+      var playable = (m.sections || []).some(function (s) { return s && s.url; });
+      if (m.status !== "ready" || !playable) {
+        showCard("🎬 IN PRODUCTION", (m.title || "This episode") + " is being made now at Galactic Animations Studios. " + (m.note || "Its sections land one by one, and this block fills in as they arrive.") + " Nothing is faked — the block premieres when the sections are real.");
+        showOsd("IN PRODUCTION");
+        return;
+      }
+      queue = buildQueue(m);
+      play(0);
+    }).catch(function () {
+      if (on) showCard("🎬 THE BLOCK COULDN'T LOAD", "The episode block didn't answer just now. Give it a moment and tune back — nothing was lost.");
+    });
+  }
+  window.TGTBlocks = { start: start, stop: stop, active: function () { return on; } };
 })();
 </script>
 
