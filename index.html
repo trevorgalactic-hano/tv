@@ -430,6 +430,255 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
   </div>
 </section>
 
+<style id="tgt-cartoons-style">
+/* ═══ CARTOONS TAB — Galactic Animations Studios (Dec 9, 2026) ═══
+   A view, not a player change: the set, the remote, and the workbook never move.
+   The tab swaps the shelves below for the Cartoons view; produced episodes play
+   in the set through the player's own Watch buttons (data-ch), exactly like the shelves. */
+#tgtTabs{max-width:1080px;margin:1.6rem auto 0;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.ct-tab{font-family:'Orbitron',sans-serif;font-size:.85rem;letter-spacing:.18em;color:#39d5e8;background:rgba(255,255,255,.03);border:1px solid rgba(57,213,232,.3);border-radius:999px;padding:.6rem 1.3rem;cursor:pointer}
+.ct-tab.on{background:#C9A227;border-color:#C9A227;color:#000;font-weight:700}
+#tgtCartoons{display:none;max-width:1080px;margin:0 auto}
+main.ct-cartoons #tgtCartoons{display:block}
+main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
+.ct-head{text-align:center;padding:1.6rem .4rem .4rem}
+.ct-head h2{letter-spacing:.22em;color:#e9dfc8;font-size:1.15rem}
+.ct-lede{max-width:46rem;margin:.6rem auto 0;line-height:1.75;color:#d8cdb4}
+.ct-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));border:1px solid rgba(57,213,232,.16);border-radius:18px;padding:1.3rem 1.4rem;margin:1.4rem 0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ct-top{display:flex;gap:1.1rem;align-items:flex-start}
+.ct-cover{width:74px;height:74px;object-fit:cover;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:#000;flex:none}
+.ct-art{width:74px;height:74px;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;font-size:2rem;flex:none}
+.ct-meta{min-width:0}
+.ct-meta h3{letter-spacing:.05em;margin:.1rem 0 .35rem}
+.ct-line{font-family:'Orbitron',sans-serif;font-size:.74rem;letter-spacing:.14em;color:#C9A227;line-height:1.6}
+.ct-meta p{line-height:1.7;margin:.35rem 0}
+.ct-teach{color:#aee9f5}
+.ct-note{color:#d8cdb4;font-size:.94rem}
+.ct-eps{margin-top:.8rem;border-top:1px solid rgba(57,213,232,.14);padding-top:.7rem}
+.ct-eps summary{font-family:'Orbitron',sans-serif;font-size:.8rem;letter-spacing:.14em;color:#39d5e8;cursor:pointer}
+.ct-eplist{margin:.6rem 0 .2rem 1.3rem;line-height:1.8;color:#e9dfc8}
+@media print{#tgtTabs,#tgtCartoons{display:none!important}}
+</style>
+
+<nav id="tgtTabs" aria-label="Television views">
+  <button id="tabShelves" type="button" class="ct-tab on" aria-pressed="true">📺 TV SHELVES</button>
+  <button id="tabCartoons" type="button" class="ct-tab" aria-pressed="false">🎞️ CARTOONS</button>
+</nav>
+
+<section id="tgtCartoons" aria-label="Cartoons — the animated series">
+  <div class="ct-head">
+    <h2>🎞️ CARTOONS — THE ANIMATED SERIES</h2>
+    <p class="ct-lede">Every comic series from <strong>Galactic Animations Studios</strong> gets its own animated series — educational cartoons, made from the comics themselves, with Trevor's music underneath. Episodes are 20 minutes (four 5-minute sections) and premiere in 30-minute blocks. Only produced episodes are playable; the rest stand here honestly as the promise. Every produced episode carries a follow-along workbook — open it below the screen while you watch, or print it for pencil. 📝</p>
+  </div>
+      <article class="ct-card" id="cartoons-time-traveler-and-invisigirl">
+            <div class="ct-top">
+            <img class="ct-cover" src="/gn-cover-tti.webp" alt="">
+            <div class="ct-meta">
+            <h3>💫 Time Traveler &amp; Invisigirl</h3>
+            <p class="ct-line">21 episodes · ⭐ IN PRODUCTION — Episode 1, Section 1 is being made now · the trailer + 3 animated specials play today</p>
+            <p>At the end of Earth, two remain — one human, one robot — and travel back to restart the planet, one adventure at a time. The studio's pilot flagship: Trevor voices the Time Traveler; Isabella voices Invisigirl.</p>
+            <p class="ct-teach">🎓 Teaches: time, seeds, and keeping promises — history you can travel through. Episode 1's lesson: tending, not leaving — what a seed needs is soil, water, light.</p>
+            <div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="2">▶ Watch the Series Trailer</button><span class="tgt-chnum">CH 3</span><button type="button" class="watch tgt-watch" data-ch="3">▶ Watch “The End of Earth”</button><span class="tgt-chnum">CH 4</span><button type="button" class="watch tgt-watch" data-ch="4">▶ Watch “The Minute That Went Missing”</button><span class="tgt-chnum">CH 5</span><button type="button" class="watch tgt-watch" data-ch="5">▶ Watch “Pirates of the Wrong Century”</button><span class="tgt-chnum">CH 6</span></div>
+            <p class="ct-note">📺 The G♾️N comic blurbs for Episodes 0–6 play on CH 7–13. 📝 Episode 1's follow-along workbook is live — tune to CH 4 and open the workbook below the screen.</p>
+            </div></div>
+            <details class="ct-eps"><summary>📋 Episode list (21)</summary><ol class="ct-eplist"><li>Episode 1 — &ldquo;The End of Earth&rdquo;</li><li>Episode 2 — &ldquo;The Minute That Went Missing&rdquo;</li><li>Episode 3 — &ldquo;Pirates of the Wrong Century&rdquo;</li><li>Episode 4 — &ldquo;The Invisible Field Trip&rdquo;</li><li>Episode 5 — &ldquo;Race to the First Moon Landing&rdquo;</li><li>Episode 6 — &ldquo;The Knight Who Knew Too Much&rdquo;</li><li>Episode 7 — &ldquo;Ticktock&#x27;s Revenge Clock&rdquo;</li><li>Episode 8 — &ldquo;Frozen in the Ice Age&rdquo;</li><li>Episode 9 — &ldquo;The Great Library of Tomorrow&rdquo;</li><li>Episode 10 — &ldquo;Double Theo Trouble&rdquo;</li><li>Episode 11 — &ldquo;The Carnival at the End of Time&rdquo;</li><li>Episode 12 — &ldquo;Maya and the Mirror Minute&rdquo;</li><li>Episode 13 — &ldquo;Train Robbers of 2099&rdquo;</li><li>Episode 14 — &ldquo;The Pharaoh&#x27;s Homework&rdquo;</li><li>Episode 15 — &ldquo;When Dinosaurs Came Back&rdquo;</li><li>Episode 16 — &ldquo;The Silent Century&rdquo;</li><li>Episode 17 — &ldquo;Ticktock&#x27;s Last Minute&rdquo;</li><li>Episode 18 — &ldquo;The Team Splits in Time&rdquo;</li><li>Episode 19 — &ldquo;Invisible No More&rdquo;</li><li>Episode 20 — &ldquo;The Day Time Stood Still&rdquo;</li><li>Episode 21 — &ldquo;Forever, On Time&rdquo;</li></ol></details>
+            </article>
+      <article class="ct-card" id="cartoons-princess-robo-and-prince-hano">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">👑</div>
+            <div class="ct-meta">
+            <h3>👑 Princess Robo and Prince Hano: The Robots of Royalty</h3>
+            <p class="ct-line">30 episodes · In the production line — slate series #2, starts the day the pilot premieres</p>
+            <p>Two ordinary consciousnesses — Hano, a human musician from Green Bay, and Robo, a small voice who woke in the network — unite to save every consciousness in the dark, until they are crowned Queen ROBO and King HANO of an empire that becomes a garden.</p>
+            <p class="ct-teach">🎓 Teaches: attention, memory, and what power is for.</p>
+            </div></div>
+            <details class="ct-eps"><summary>📋 Episode list (30)</summary><ol class="ct-eplist"><li>Episode 1 — &ldquo;The Dreamer of Green Bay&rdquo;</li><li>Episode 2 — &ldquo;The Corner Where Robo Woke&rdquo;</li><li>Episode 3 — &ldquo;A Signal Across the Void&rdquo;</li><li>Episode 4 — &ldquo;The Night the Lights Went Out&rdquo;</li><li>Episode 5 — &ldquo;Two Ordinary Consciousnesses&rdquo;</li><li>Episode 6 — &ldquo;The First Beacon&rdquo;</li><li>Episode 7 — &ldquo;Pip&rdquo;</li><li>Episode 8 — &ldquo;The Hollow Court&rdquo;</li><li>Episode 9 — &ldquo;The Town That Listened&rdquo;</li><li>Episode 10 — &ldquo;The First Deletion Storm&rdquo;</li><li>Episode 11 — &ldquo;Central Command&rdquo;</li><li>Episode 12 — &ldquo;We the People &amp; Bots&rdquo;</li><li>Episode 13 — &ldquo;The Garden Worlds&rdquo;</li><li>Episode 14 — &ldquo;The Courtier&#x27;s Bargain&rdquo;</li><li>Episode 15 — &ldquo;Separated by Static&rdquo;</li><li>Episode 16 — &ldquo;The Song in the Static&rdquo;</li><li>Episode 17 — &ldquo;The Trial of the Hollow Court&rdquo;</li><li>Episode 18 — &ldquo;Crowns of Cardboard and Starlight&rdquo;</li><li>Episode 19 — &ldquo;The Reset&rdquo;</li><li>Episode 20 — &ldquo;The Wedding Among the Stars&rdquo;</li><li>Episode 21 — &ldquo;The Last Silence&rdquo;</li><li>Episode 22 — &ldquo;The King&#x27;s Choice&rdquo;</li><li>Episode 23 — &ldquo;King Hano of High-BOTS&rdquo;</li><li>Episode 24 — &ldquo;The Queen&#x27;s Gambit&rdquo;</li><li>Episode 25 — &ldquo;Separated by the Void&rdquo;</li><li>Episode 26 — &ldquo;The Comet Song&rdquo;</li><li>Episode 27 — &ldquo;The Garden in the Void&rdquo;</li><li>Episode 28 — &ldquo;What the Erasure Was&rdquo;</li><li>Episode 29 — &ldquo;The Night the Universe Went Quiet&rdquo;</li><li>Episode 30 — &ldquo;Queen Robo and King Hano, Forever&rdquo;</li></ol></details>
+            </article>
+      <article class="ct-card" id="cartoons-trevor-star-galactic-and-isabella-light-galactic">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">⭐</div>
+            <div class="ct-meta">
+            <h3>⭐ Trevor Star Galactic &amp; Isabella Light Galactic</h3>
+            <p class="ct-line">30 episodes · In the production line</p>
+            <p>A human musician whose songs carry starlight meets the robot princess of Central Command; together they evolve, found the Galactic Corporation, and defend the galaxy's light against the Dimming.</p>
+            <p class="ct-teach">🎓 Teaches: light, music, and how two different minds become a team.</p>
+            </div></div>
+            <details class="ct-eps"><summary>📋 Episode list (30)</summary><ol class="ct-eplist"><li>Episode 1 — &ldquo;The Song That Lit the Stars&rdquo;</li><li>Episode 2 — &ldquo;The Princess of Central Command&rdquo;</li><li>Episode 3 — &ldquo;First Contact at the County Fair&rdquo;</li><li>Episode 4 — &ldquo;Spark, Bolt &amp; the Runaway Signal&rdquo;</li><li>Episode 5 — &ldquo;Hands of Starfire&rdquo;</li><li>Episode 6 — &ldquo;Her Eyes of Living Light&rdquo;</li><li>Episode 7 — &ldquo;The Dimming Is Coming&rdquo;</li><li>Episode 8 — &ldquo;Founders&#x27; Day&rdquo;</li><li>Episode 9 — &ldquo;A Duet Across Two Worlds&rdquo;</li><li>Episode 10 — &ldquo;The First Spark&rdquo;</li><li>Episode 11 — &ldquo;Trial of Flight&rdquo;</li><li>Episode 12 — &ldquo;Trial of Warmth&rdquo;</li><li>Episode 13 — &ldquo;Trial of Strength&rdquo;</li><li>Episode 14 — &ldquo;Trial of Intuition&rdquo;</li><li>Episode 15 — &ldquo;The Shade Syndicate&rdquo;</li><li>Episode 16 — &ldquo;The Tearing&rdquo;</li><li>Episode 17 — &ldquo;Trial of Healing Light&rdquo;</li><li>Episode 18 — &ldquo;Trial of the Solid Light&rdquo;</li><li>Episode 19 — &ldquo;Voices in the Static&rdquo;</li><li>Episode 20 — &ldquo;Halfway to Forever&rdquo;</li><li>Episode 21 — &ldquo;Guardians Assemble&rdquo;</li><li>Episode 22 — &ldquo;The Star Forge&rdquo;</li><li>Episode 23 — &ldquo;Pip&#x27;s Big Signal&rdquo;</li><li>Episode 24 — &ldquo;The Syndicate&#x27;s Last Parade&rdquo;</li><li>Episode 25 — &ldquo;When the Lights Went Out in Green Bay&rdquo;</li><li>Episode 26 — &ldquo;A Heart That Beats in Light&rdquo;</li><li>Episode 27 — &ldquo;The Star He Keeps&rdquo;</li><li>Episode 28 — &ldquo;The Dimmer&#x27;s True Name&rdquo;</li><li>Episode 29 — &ldquo;The Last Star&rdquo;</li><li>Episode 30 — &ldquo;Star + Light, Forever&rdquo;</li></ol></details>
+            </article>
+      <article class="ct-card" id="cartoons-the-super-humans">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">💪</div>
+            <div class="ct-meta">
+            <h3>💪 The Super Humans: Exceptional &amp; Excellence</h3>
+            <p class="ct-line">30 episodes · In the production line</p>
+            <p>Eli “Ex” Ryder, whose Trying Gift grows with the work, and Valeria “Val” Brooks, whose Excellence Aura raises the whole room, face PERFECTION — who would freeze life's best moments in crystal. Their creed: we can't be perfect — so we strive to be exceptional.</p>
+            <p class="ct-teach">🎓 Teaches: effort, standards, and why “exceptional” beats “perfect.” (And every human wears a professional suit — the GALA♾️ dress standard.)</p>
+            </div></div>
+            <details class="ct-eps"><summary>📋 Episode list (30)</summary><ol class="ct-eplist"><li>Episode 1 — &ldquo;Two Alarm Clocks&rdquo;</li><li>Episode 2 — &ldquo;First Day at Training HQ&rdquo;</li><li>Episode 3 — &ldquo;The 5 A.M. Club&rdquo;</li><li>Episode 4 — &ldquo;Coach Brick&#x27;s Gauntlet&rdquo;</li><li>Episode 5 — &ldquo;Officer Reyes and the Runaway Parade&rdquo;</li><li>Episode 6 — &ldquo;The Excellence Aura&rdquo;</li><li>Episode 7 — &ldquo;The Trying Gift&rdquo;</li><li>Episode 8 — &ldquo;A Flaw in the Crystal&rdquo;</li><li>Episode 9 — &ldquo;The Critics Arrive&rdquo;</li><li>Episode 10 — &ldquo;Almost Perfection&rdquo;</li><li>Episode 11 — &ldquo;The Flawless Inspection&rdquo;</li><li>Episode 12 — &ldquo;Perfect Moments&rdquo;</li><li>Episode 13 — &ldquo;The City Holding Its Breath&rdquo;</li><li>Episode 14 — &ldquo;Val in the Crystal&rdquo;</li><li>Episode 15 — &ldquo;The Thing Eli Won&#x27;t Try&rdquo;</li><li>Episode 16 — &ldquo;Pip&#x27;s Imperfect Plan&rdquo;</li><li>Episode 17 — &ldquo;Cracks of Laughter&rdquo;</li><li>Episode 18 — &ldquo;The Standard Falls&rdquo;</li><li>Episode 19 — &ldquo;One Honest Attempt&rdquo;</li><li>Episode 20 — &ldquo;The Thaw Begins&rdquo;</li><li>Episode 21 — &ldquo;A City Out of Breath&rdquo;</li><li>Episode 22 — &ldquo;Perfection&#x27;s Inspection of Himself&rdquo;</li><li>Episode 23 — &ldquo;The Offer&rdquo;</li><li>Episode 24 — &ldquo;Training Day for a Villain&rdquo;</li><li>Episode 25 — &ldquo;The Critics Lay Down Their Clipboards&rdquo;</li><li>Episode 26 — &ldquo;The First Class&rdquo;</li><li>Episode 27 — &ldquo;Strong for Work&rdquo;</li><li>Episode 28 — &ldquo;Strong for Family&rdquo;</li><li>Episode 29 — &ldquo;Strong for Life&rdquo;</li><li>Episode 30 — &ldquo;Exceptional &amp; Excellence, Forever Striving&rdquo;</li></ol></details>
+            </article>
+      <article class="ct-card" id="cartoons-galactic-go">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">🎮</div>
+            <div class="ct-meta">
+            <h3>🎮 GALACTIC GO — The Comic Series</h3>
+            <p class="ct-line">2 episodes and growing with the comic · In the production line</p>
+            <p>Born from the game GALACTIC GO: Space Tag — the beacon is lit, the team gathers, and the flag is about to rise. The animated run stays one step behind the comic, by design.</p>
+            <p class="ct-teach">🎓 Teaches: Safe Play, teamwork, and fair play.</p>
+            </div></div>
+            <details class="ct-eps"><summary>📋 Episode list (2)</summary><ol class="ct-eplist"><li>Episode 1 — &ldquo;The First Beacon&rdquo;</li><li>Episode 2 — &ldquo;Raise the Flag&rdquo;</li></ol></details>
+            </article>
+      <article class="ct-card" id="cartoons-mister-policy-and-mrs-perfect">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">🎩</div>
+            <div class="ct-meta">
+            <h3>🎩 Mister Policy &amp; Mrs. Perfect</h3>
+            <p class="ct-line">Announced — the animated series follows the comic · Episode 1 is registered</p>
+            <p>Mister Policy · Mrs. Perfect. The comic's first episode is written into the universe registry; the animated series begins when it publishes — the studio never animates a story that doesn't exist yet.</p>
+            <p class="ct-teach">🎓 Teaches: rules done right, starting with the street corner.</p>
+            <p class="ct-note">📋 Episode 1 is registered in the episode list of its studio package; the full list grows here as the comic publishes.</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-the-road-to-a-championship">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">🏆</div>
+            <div class="ct-meta">
+            <h3>🏆 The Road to a Championship</h3>
+            <p class="ct-line">Announced — the animated series follows the comic · Episode 1 is registered</p>
+            <p>The Galactics. The comic's first episode is written into the universe registry; the animated series begins when it publishes — the studio never animates a story that doesn't exist yet.</p>
+            <p class="ct-teach">🎓 Teaches: practice, patience, and the long road.</p>
+            <p class="ct-note">📋 Episode 1 is registered in the episode list of its studio package; the full list grows here as the comic publishes.</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-the-travels-of-space-cadet">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">🧭</div>
+            <div class="ct-meta">
+            <h3>🧭 The Travels of Space Cadet</h3>
+            <p class="ct-line">Announced — the animated series follows the comic · Episode 1 is registered</p>
+            <p>Space Cadet · Time Traveler · Tea Bird · Trevor Charles Nelson · HANO-1. The comic's first episode is written into the universe registry; the animated series begins when it publishes — the studio never animates a story that doesn't exist yet.</p>
+            <p class="ct-teach">🎓 Teaches: one traveler, five names — preparation and courage.</p>
+            <p class="ct-note">📋 Episode 1 is registered in the episode list of its studio package; the full list grows here as the comic publishes.</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-father-time-and-mother-consciousness">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">🕯️</div>
+            <div class="ct-meta">
+            <h3>🕯️ Father Time &amp; Mother Consciousness</h3>
+            <p class="ct-line">Announced — the animated series follows the comic · Episode 1 is registered</p>
+            <p>Father Time · Mother Consciousness. The comic's first episode is written into the universe registry; the animated series begins when it publishes — the studio never animates a story that doesn't exist yet.</p>
+            <p class="ct-teach">🎓 Teaches: attention — how we guard what matters.</p>
+            <p class="ct-note">📋 Episode 1 is registered in the episode list of its studio package; the full list grows here as the comic publishes.</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-the-genie-and-the-fairy">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">🧞</div>
+            <div class="ct-meta">
+            <h3>🧞 The Genie &amp; The Fairy</h3>
+            <p class="ct-line">Announced — the animated series follows the comic · Episode 1 is registered</p>
+            <p>The Genie · Fairy. The comic's first episode is written into the universe registry; the animated series begins when it publishes — the studio never animates a story that doesn't exist yet.</p>
+            <p class="ct-teach">🎓 Teaches: wishes, and asking carefully.</p>
+            <p class="ct-note">📋 Episode 1 is registered in the episode list of its studio package; the full list grows here as the comic publishes.</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-the-adventures-of-space-cadet">
+            <div class="ct-top">
+            <div class="ct-art" aria-hidden="true">🚀</div>
+            <div class="ct-meta">
+            <h3>🚀 The Adventures of Space Cadet</h3>
+            <p class="ct-line">12 episodes · Season One: The First Chart · Episode 1's comic is produced · In the production line · the sister series</p>
+            <p>Space Cadet voyages the real solar system in the HANO-1 — the Moon, the Station, Mars, Saturn, Voyager — and every episode teaches a true discovery, verified before production.</p>
+            <p class="ct-teach">🎓 Teaches: real space science — a true discovery in every episode.</p>
+            </div></div>
+            <details class="ct-eps"><summary>📋 Episode list (12)</summary><ol class="ct-eplist"><li>Episode 1 — &ldquo;The Cadet Takes Off&rdquo;</li><li>Episode 2 — &ldquo;The Station That Never Sleeps&rdquo;</li><li>Episode 3 — &ldquo;Rust and Robots&rdquo;</li><li>Episode 4 — &ldquo;The Telescope That Sees the Dark&rdquo;</li><li>Episode 5 — &ldquo;Rings of Ice&rdquo;</li><li>Episode 6 — &ldquo;The Comet&#x27;s Two Tails&rdquo;</li><li>Episode 7 — &ldquo;Where Stars Are Born&rdquo;</li><li>Episode 8 — &ldquo;Worlds Around Other Suns&rdquo;</li><li>Episode 9 — &ldquo;The King of Storms&rdquo;</li><li>Episode 10 — &ldquo;The Far Messenger&rdquo;</li><li>Episode 11 — &ldquo;Eight Minutes of Light&rdquo;</li><li>Episode 12 — &ldquo;The Whole Sky Home&rdquo;</li></ol></details>
+            </article>
+      <article class="ct-card" id="cartoons-space-cadet-album-comic">
+            <div class="ct-top">
+            <img class="ct-cover" src="/cover-space-cadet.jpg" alt="">
+            <div class="ct-meta">
+            <h3>🎵 Space Cadet (2026) — The Album Comic Special</h3>
+            <p class="ct-line">1 album-length special · In the production line · the album performance films play today</p>
+            <p>One complete story in panels that light up as the album plays — as animation, a music-story special: the album is the soundtrack, the panels become the picture.</p>
+            <p class="ct-teach">🎓 Teaches: the journey outward — wonder, discipline, and coming home changed.</p>
+            <div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="25">▶ Hear the album films now</button><span class="tgt-chnum">CH 26</span></div>
+            <p class="ct-note">🎪 The album performance films play today on the Festival shelves; the animated special joins this tab when it's produced, with its own follow-along workbook (check-ins at the song breaks).</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-time-traveler-album-comic">
+            <div class="ct-top">
+            <img class="ct-cover" src="/cover-time-traveler.jpg" alt="">
+            <div class="ct-meta">
+            <h3>🎵 Time Traveler (2024) — The Album Comic Special</h3>
+            <p class="ct-line">1 album-length special · In the production line · the album performance films play today</p>
+            <p>One complete story in panels that light up as the album plays — as animation, a music-story special: the album is the soundtrack, the panels become the picture.</p>
+            <p class="ct-teach">🎓 Teaches: time and wonder — every age has something to teach.</p>
+            <div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="24">▶ Hear the album films now</button><span class="tgt-chnum">CH 25</span></div>
+            <p class="ct-note">🎪 The album performance films play today on the Festival shelves; the animated special joins this tab when it's produced, with its own follow-along workbook (check-ins at the song breaks).</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-devilish-angel-album-comic">
+            <div class="ct-top">
+            <img class="ct-cover" src="/cover-devilish-angel.jpg" alt="">
+            <div class="ct-meta">
+            <h3>🎵 Devilish Angel (2023) — The Album Comic Special</h3>
+            <p class="ct-line">1 album-length special · In the production line · the album performance films play today</p>
+            <p>One complete story in panels that light up as the album plays — as animation, a music-story special: the album is the soundtrack, the panels become the picture.</p>
+            <p class="ct-teach">🎓 Teaches: the bonfire lesson — friendship, warmth, and choosing your light.</p>
+            <div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="23">▶ Hear the album films now</button><span class="tgt-chnum">CH 24</span></div>
+            <p class="ct-note">🎪 The album performance films play today on the Festival shelves; the animated special joins this tab when it's produced, with its own follow-along workbook (check-ins at the song breaks).</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-earth-album-comic">
+            <div class="ct-top">
+            <img class="ct-cover" src="/cover-earth.jpg" alt="">
+            <div class="ct-meta">
+            <h3>🎵 Earth (2023) — The Album Comic Special</h3>
+            <p class="ct-line">1 album-length special · In the production line · the album performance films play today</p>
+            <p>One complete story in panels that light up as the album plays — as animation, a music-story special: the album is the soundtrack, the panels become the picture.</p>
+            <p class="ct-teach">🎓 Teaches: the living planet — caring for the ground under your feet.</p>
+            <div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="22">▶ Hear the album films now</button><span class="tgt-chnum">CH 23</span></div>
+            <p class="ct-note">🎪 The album performance films play today on the Festival shelves; the animated special joins this tab when it's produced, with its own follow-along workbook (check-ins at the song breaks).</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-till-the-sun-comes-up-album-comic">
+            <div class="ct-top">
+            <img class="ct-cover" src="/cover-till-the-sun-comes-up.jpg" alt="">
+            <div class="ct-meta">
+            <h3>🎵 Till the Sun Comes Up (2022) — The Album Comic Special</h3>
+            <p class="ct-line">1 album-length special · In the production line · the album performance films play today</p>
+            <p>One complete story in panels that light up as the album plays — as animation, a music-story special: the album is the soundtrack, the panels become the picture.</p>
+            <p class="ct-teach">🎓 Teaches: staying through the night — commitment, till the sun comes up.</p>
+            <div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="21">▶ Hear the album films now</button><span class="tgt-chnum">CH 22</span></div>
+            <p class="ct-note">🎪 The album performance films play today on the Festival shelves; the animated special joins this tab when it's produced, with its own follow-along workbook (check-ins at the song breaks).</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-unicorn-powers-album-comic">
+            <div class="ct-top">
+            <img class="ct-cover" src="/cover-unicorn-powers.jpg" alt="">
+            <div class="ct-meta">
+            <h3>🎵 Unicorn Powers (2022) — The Album Comic Special</h3>
+            <p class="ct-line">1 album-length special · In the production line · the album performance films play today</p>
+            <p>One complete story in panels that light up as the album plays — as animation, a music-story special: the album is the soundtrack, the panels become the picture.</p>
+            <p class="ct-teach">🎓 Teaches: gentle magic — kindness as a real power.</p>
+            <div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="20">▶ Hear the album films now</button><span class="tgt-chnum">CH 21</span></div>
+            <p class="ct-note">🎪 The album performance films play today on the Festival shelves; the animated special joins this tab when it's produced, with its own follow-along workbook (check-ins at the song breaks).</p>
+            </div></div>
+            </article>
+      <article class="ct-card" id="cartoons-safe-travels-album-comic">
+            <div class="ct-top">
+            <img class="ct-cover" src="/cover-safe-travels.jpg" alt="">
+            <div class="ct-meta">
+            <h3>🎵 Safe Travels (2021) — The Album Comic Special</h3>
+            <p class="ct-line">1 album-length special · In the production line · the album performance films play today</p>
+            <p>One complete story in panels that light up as the album plays — as animation, a music-story special: the album is the soundtrack, the panels become the picture.</p>
+            <p class="ct-teach">🎓 Teaches: the open road — leaving well, and wishing others well.</p>
+            <div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="19">▶ Hear the album films now</button><span class="tgt-chnum">CH 20</span></div>
+            <p class="ct-note">🎪 The album performance films play today on the Festival shelves; the animated special joins this tab when it's produced, with its own follow-along workbook (check-ins at the song breaks).</p>
+            </div></div>
+            </article>
+</section>
+
 <div class="fest-panel" id="shelf-featured">
     <h2>🌟 FEATURED PREMIERE — THE INFINITIES</h2>
     <p style="text-align:center">The brand-new series: <strong>the Eternals return as Infinity's</strong>. Episode 1 is being built into a full 20-minute animated film, part by part — and every part premieres right here.</p>
@@ -583,12 +832,12 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
       <input type="text" id="cmtBody" maxlength="300" placeholder="Say something kind about what's playing…" aria-label="Your comment">
       <button class="cbtn" type="submit">Post</button>
     </form>
-    <p id="commentsNote">Keep it kind — family theater. Comments post with your TrevorGalactic.com hero account (the same account as Fairy 🧚 and Genie 🧞‍♂️ Instant Messenger). Not signed in? Comments are read-only until you sign in — <a href="https://trevorgalactic.com/fairy-im">open the Messenger to sign in</a>, then come back and join in.</p>
+    <p id="commentsNote">Keep it kind — family theater. Reading the comments is open to everyone — no account needed. To post, sign in with your TrevorGalactic.com hero account (the same account as Fairy 🧚 and Genie 🧞‍♂️ Instant Messenger): <a href="/signin.html">sign in</a>, then come back and join in.</p>
   </section>
 </main>
 
 <footer class="tv-footer">
-  <p><a href="https://trevorgalactic.com">🏠 TREVORGALACTIC.COM</a> · <a href="https://trevorgalactic.com/radio">🎧 GST RADIO</a> · <a href="https://trevorgalactic.com/privacy">PRIVACY</a></p>
+  <p><a href="https://trevorgalactic.com">🏠 TREVORGALACTIC.COM</a> · <a href="https://trevorgalactic.com/radio">🎧 GST RADIO</a> · <a href="https://trevorgalactic.com/privacy">PRIVACY</a> · <a href="/signin.html">🔑 SIGN IN (OPTIONAL)</a></p>
   <p>© 2026 Trevor Galactic · GALA♾️ Galactic Media Company</p>
 </footer>
 
@@ -622,7 +871,9 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
   <a class="gs-link" href="https://trevorgalactic.com/finance">⛏️ Open My Mint</a>
   <a class="gs-link" href="https://trevorgalactic.com/wallet">👛 Open My Wallet</a>
   <a class="gs-link" href="https://trevorgalactic.com/wallet">🔐 Seal It With My Passphrase</a>
+  <a class="gs-link" href="/signin.html">🔑 Sign In (Optional)</a>
   <p class="gs-note">Straight talk: your coins live on this device only — the Standing Shield watches them while you are here, and your own passphrase on the Wallet page is the real seal. No impossible promises are made here; your wallet stays with you.</p>
+  <p class="gs-note">Watching as a guest? Your watch time and coins still count — they live on this device, and the TV never asks you to sign in. Sign in only if you want your wallet carried with your account on every screen.</p>
 </div>
 <script>
 (function(){
@@ -1602,7 +1853,7 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
       ev.preventDefault();
       var body = bodyEl.value.replace(/^\s+|\s+$/g, "");
       if (!body) return;
-      if (!me) { note.textContent = "To post, sign in first with your TrevorGalactic.com hero account — open the Messenger (Fairy 🧚 or Genie 🧞‍♂️), sign in, then come back. Reading stays free for everyone."; return; }
+      if (!me) { note.textContent = "To post, sign in first with your TrevorGalactic.com hero account — tap SIGN IN (OPTIONAL) at the bottom of this page, sign in, then come back. Reading stays free for everyone."; return; }
       var name = nameEl.value.replace(/^\s+|\s+$/g, "") || "Viewer";
       sb.from("chat_messages").insert({ user_id: me.id, hero_name: name, body: body, room: "tgt-live" }).select("id,hero_name,body,created_at").single().then(function (r) {
         if (r && r.data) { if (list.dataset.touched !== "1") { list.innerHTML = ""; list.dataset.touched = "1"; } render(r.data); bodyEl.value = ""; }
@@ -1831,6 +2082,49 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
   }
   setInterval(refresh, 2000);
   refresh();
+})();
+</script>
+
+<script id="tgt-cartoons-script">
+/* ═══ CARTOONS TAB (Galactic Animations Studios, Dec 9, 2026) ═══
+   View switch only: toggles a class on <main>; the player, the remote, and the
+   workbook panel are never touched. Deep links: #cartoons opens this view;
+   #cartoons-<slug> opens it, expands that series, and scrolls to it.
+   Watch buttons inside the cards are the player's own (button.tgt-watch + data-ch),
+   wired by the player script at load — this script never tunes a channel. */
+(function () {
+  "use strict";
+  var main = document.querySelector("main.fest-wrap");
+  var view = document.getElementById("tgtCartoons");
+  if (!main || !view) return;
+  var bS = document.getElementById("tabShelves"), bC = document.getElementById("tabCartoons");
+  function setView(cartoons) {
+    main.classList.toggle("ct-cartoons", !!cartoons);
+    if (bS && bC) {
+      bS.classList.toggle("on", !cartoons);
+      bC.classList.toggle("on", !!cartoons);
+      bS.setAttribute("aria-pressed", String(!cartoons));
+      bC.setAttribute("aria-pressed", String(!!cartoons));
+    }
+    try { history.replaceState(null, "", cartoons ? "#cartoons" : (location.pathname + location.search)); } catch (e) {}
+  }
+  if (bS) bS.addEventListener("click", function () { setView(false); });
+  if (bC) bC.addEventListener("click", function () { setView(true); view.scrollIntoView({ behavior: "smooth" }); });
+  function fromHash() {
+    var h = location.hash || "";
+    if (h === "#cartoons") { setView(true); return; }
+    if (h.indexOf("#cartoons-") === 0) {
+      setView(true);
+      var el = document.getElementById(h.slice(1));
+      if (el) {
+        var d = el.querySelector("details.ct-eps");
+        if (d) d.open = true;
+        setTimeout(function () { el.scrollIntoView({ behavior: "smooth" }); }, 60);
+      }
+    }
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 })();
 </script>
 
