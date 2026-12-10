@@ -1,0 +1,55 @@
+{
+  "channel": 42,
+  "episode": 2,
+  "fluid": true,
+  "id": "tti-ep2",
+  "intro": {
+    "label": "GALACTIC STUDIOS — INTRODUCTION",
+    "note": "The studio ident (9 s): the GALA∞ mark draws in with light, GALACTIC STUDIOS, GALA∞ GALACTIC MEDIA COMPANY PRESENTS. Music: “Wonders” opening swell (Trevor Galactic, Time Traveler). The same studio ident opens every Time Traveler & Invisigirl episode block; it lives at /blocks/sections/intro.mp4.",
+    "seconds": 9,
+    "status": "produced",
+    "url": "/blocks/sections/intro.mp4"
+  },
+  "entrance": {
+    "label": "Episode Entrance",
+    "seconds": 12,
+    "status": "produced",
+    "url": "/blocks/sections/tti-ep2-entrance.mp4"
+  },
+  "note": "Episode 2 plays as ONE fluid episode, by Trevor's ruling (Dec 10, 2026): the studio intro, the episode entrance, then Sections 1–4 back-to-back as one continuous, unbroken episode — no commercial pods inside it and no section-break interruptions. Declared runtime 1221 s (20:21 of episode flow). Episode 1's CH 41 block keeps its pods; the fluid presentation is Episode 2's premiere form.",
+  "next": "tti-ep1.json",
+  "pods": [],
+  "sections": [
+    {
+      "minutes": 5,
+      "section": 1,
+      "status": "produced",
+      "title": "Meet Theo · Meet Maya",
+      "url": "/blocks/sections/tti-ep2-s1.mp4"
+    },
+    {
+      "minutes": 5,
+      "section": 2,
+      "status": "produced",
+      "title": "First Jump · Trouble",
+      "url": "/blocks/sections/tti-ep2-s2.mp4"
+    },
+    {
+      "minutes": 5,
+      "section": 3,
+      "status": "produced",
+      "title": "The Villain · The Chase",
+      "url": "/blocks/sections/tti-ep2-s3.mp4"
+    },
+    {
+      "minutes": 5,
+      "section": 4,
+      "status": "produced",
+      "title": "The Save · Home",
+      "url": "/blocks/sections/tti-ep2-s4.mp4"
+    }
+  ],
+  "series": "Time Traveler & Invisigirl",
+  "status": "ready",
+  "title": "Episode 2 — “The Minute That Went Missing”"
+}
