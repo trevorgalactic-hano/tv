@@ -1,88 +1,88 @@
 {
-"channel": 41,
-"episode": 1,
-"id": "tti-ep1",
-"intro": {
-"label": "GALACTIC STUDIOS — INTRODUCTION",
-"note": "The studio ident (9 s): the GALA∞ mark draws in with light, GALACTIC STUDIOS, GALA∞ GALACTIC MEDIA COMPANY PRESENTS. Music: “Wonders” opening swell (Trevor Galactic, Time Traveler). Web encode staged at /blocks/sections/intro.mp4. PLAYER NOTE: the current TV block engine builds its queue from sections + pods only — this intro plays as the block's head item once the small buildQueue patch in the block prep report ships with it.",
-"seconds": 9,
-"status": "produced",
-"url": "/blocks/sections/intro.mp4"
-},
-"note": "The studio introduction and Sections 1–2 are produced and staged; Sections 3–4 follow from Galactic Animations Studios. As each section lands, this block fills in — the premiere plays the moment the episode is real.",
-"pods": [
-{
-"id": "commercial-1",
-"label": "TREVORGALACTIC.COM — MEMBERSHIP",
-"minutes": 2,
-"note": "Music: “Sparkle”. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-1.mp4 with this build.",
-"status": "produced",
-"url": "/blocks/pods/commercial-1.mp4"
-},
-{
-"id": "commercial-2",
-"label": "TREVORGALACTIC.COM — GALACTIC GO",
-"minutes": 2,
-"note": "Music: “Galactic 4 President”. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-2.mp4 with this build.",
-"status": "produced",
-"url": "/blocks/pods/commercial-2.mp4"
-},
-{
-"id": "commercial-3",
-"label": "TREVORGALACTIC.COM — COMICS",
-"minutes": 2,
-"note": "Music: “Wonders”. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-3.mp4 with this build.",
-"status": "produced",
-"url": "/blocks/pods/commercial-3.mp4"
-},
-{
-"id": "commercial-4",
-"label": "TREVORGALACTIC.COM — SPARK",
-"minutes": 2,
-"note": "Music: “My Song”. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-4.mp4 with this build.",
-"status": "produced",
-"url": "/blocks/pods/commercial-4.mp4"
-},
-{
-"id": "commercial-5",
-"label": "TREVORGALACTIC.COM — GALA♾️ TV + RADIO",
-"minutes": 2,
-"note": "Music: “Trapeze to Heaven”. The closing pod. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-5.mp4 with this build.",
-"status": "produced",
-"url": "/blocks/pods/commercial-5.mp4"
-}
-],
-"sections": [
-{
-"minutes": 5,
-"section": 1,
-"status": "produced",
-"title": "The Quiet Earth · Only Two Left · The Last Bonfire",
-"url": "/blocks/sections/tti-ep1-s1.mp4"
-},
-{
-"minutes": 5,
-"section": 2,
-"status": "produced",
-"title": "The Choice · The Chrono-Seed",
-"url": "/blocks/sections/tti-ep1-s2.mp4"
-},
-{
-"minutes": 5,
-"section": 3,
-"status": "pending",
-"title": "The Jump Back · The First Morning",
-"url": null
-},
-{
-"minutes": 5,
-"section": 4,
-"status": "pending",
-"title": "Rebuild, Together",
-"url": null
-}
-],
-"series": "Time Traveler & Invisigirl",
-"status": "in-production",
-"title": "Episode 1 — “The End of Earth”"
+  "channel": 41,
+  "episode": 1,
+  "id": "tti-ep1",
+  "intro": {
+    "label": "GALACTIC STUDIOS — INTRODUCTION",
+    "note": "The studio ident (9 s): the GALA∞ mark draws in with light, GALACTIC STUDIOS, GALA∞ GALACTIC MEDIA COMPANY PRESENTS. Music: “Wonders” opening swell (Trevor Galactic, Time Traveler). Web encode staged at /blocks/sections/intro.mp4. PLAYER NOTE: the current TV block engine builds its queue from sections + pods only — this intro plays as the block's head item once the small buildQueue patch in the block prep report ships with it.",
+    "seconds": 9,
+    "status": "produced",
+    "url": "/blocks/sections/intro.mp4"
+  },
+  "note": "Episode complete: the studio intro ident, all four sections and the five commercial pods are produced. The seamless CH 41 block plays the full 30-minute premiere: intro, Section 1, pod, Section 2, pod, Section 3, pod, Section 4, closing pod.",
+  "pods": [
+    {
+      "id": "commercial-1",
+      "label": "TREVORGALACTIC.COM — MEMBERSHIP",
+      "minutes": 2,
+      "note": "Music: “Sparkle”. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-1.mp4 with this build.",
+      "status": "produced",
+      "url": "/blocks/pods/commercial-1.mp4"
+    },
+    {
+      "id": "commercial-2",
+      "label": "TREVORGALACTIC.COM — GALACTIC GO",
+      "minutes": 2,
+      "note": "Music: “Galactic 4 President”. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-2.mp4 with this build.",
+      "status": "produced",
+      "url": "/blocks/pods/commercial-2.mp4"
+    },
+    {
+      "id": "commercial-3",
+      "label": "TREVORGALACTIC.COM — COMICS",
+      "minutes": 2,
+      "note": "Music: “Wonders”. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-3.mp4 with this build.",
+      "status": "produced",
+      "url": "/blocks/pods/commercial-3.mp4"
+    },
+    {
+      "id": "commercial-4",
+      "label": "TREVORGALACTIC.COM — SPARK",
+      "minutes": 2,
+      "note": "Music: “My Song”. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-4.mp4 with this build.",
+      "status": "produced",
+      "url": "/blocks/pods/commercial-4.mp4"
+    },
+    {
+      "id": "commercial-5",
+      "label": "TREVORGALACTIC.COM — GALA♾️ TV + RADIO",
+      "minutes": 2,
+      "note": "Music: “Trapeze to Heaven”. The closing pod. Produced Dec 9, 2026. Ships to the TV repo at /blocks/pods/commercial-5.mp4 with this build.",
+      "status": "produced",
+      "url": "/blocks/pods/commercial-5.mp4"
+    }
+  ],
+  "sections": [
+    {
+      "minutes": 5,
+      "section": 1,
+      "status": "produced",
+      "title": "The Quiet Earth · Only Two Left · The Last Bonfire",
+      "url": "/blocks/sections/tti-ep1-s1.mp4"
+    },
+    {
+      "minutes": 5,
+      "section": 2,
+      "status": "produced",
+      "title": "The Choice · The Chrono-Seed",
+      "url": "/blocks/sections/tti-ep1-s2.mp4"
+    },
+    {
+      "minutes": 5,
+      "section": 3,
+      "status": "produced",
+      "title": "The Jump Back · The First Morning",
+      "url": "/blocks/sections/tti-ep1-s3.mp4"
+    },
+    {
+      "minutes": 5,
+      "section": 4,
+      "status": "produced",
+      "title": "Rebuild, Together",
+      "url": "/blocks/sections/tti-ep1-s4.mp4"
+    }
+  ],
+  "series": "Time Traveler & Invisigirl",
+  "status": "ready",
+  "title": "Episode 1 — “The End of Earth”"
 }
