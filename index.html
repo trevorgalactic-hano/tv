@@ -309,7 +309,6 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
     <p class="lede">One screen, every shelf: the animated films, the news blurbs, the golden-age classics, and the album performance films. Pick a title, press play — that is the whole program. 🍿</p>
   </div>
 
-<p class="tgt-clothing-rule">👕 <strong>The Clothing Rule:</strong> this is a family theater. Everyone in every video here wears clothing, the whole time — every channel, every program, no exceptions.</p>
 
   <div id="tvSet">
   <section aria-label="Television screen">
@@ -810,23 +809,6 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   <p style="text-align:center">Everything on this shelf plays right on this set. The six golden-age classics on the marquee above (CH 14–19) are <strong>public domain</strong> — their copyrights ran their course, so the films belong to everyone, forever, and the Internet Archive keeps them for the public. That is the whole shelf for now: a program joins PLAYS HERE only when its right to play here is on record.</p>
 </div>
 
-<div class="fest-panel" id="panel-doors" style="display:none">
-  <h2>🚪 FREE TV DOORS — THEIR OWN PLAYERS</h2>
-  <p style="text-align:center">These services are free to watch, but they play only inside their own players — so every card here is a <strong>door</strong> straight to the service's own site. Nothing is embedded, proxied, or restreamed by this network.</p>
-  <div class="doorgrid">
-    <a class="doorcard" href="https://pluto.tv" target="_blank" rel="noopener"><span class="dc-name">Pluto TV</span><div class="dc-sub">Hundreds of free live channels and movies from Paramount — no account needed to watch.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
-    <a class="doorcard" href="https://tubitv.com" target="_blank" rel="noopener"><span class="dc-name">Tubi</span><div class="dc-sub">Free movies and shows with ads — one of the biggest free libraries there is.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
-    <a class="doorcard" href="https://therokuchannel.roku.com" target="_blank" rel="noopener"><span class="dc-name">The Roku Channel</span><div class="dc-sub">Free live TV, movies, and Roku Originals — free with ads, in Roku's own player.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
-    <a class="doorcard" href="https://www.xumo.com" target="_blank" rel="noopener"><span class="dc-name">Xumo Play</span><div class="dc-sub">350+ free channels and thousands of on-demand titles — no subscription or login needed.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
-    <a class="doorcard" href="https://watch.plex.tv" target="_blank" rel="noopener"><span class="dc-name">Plex — Free Movies &amp; TV</span><div class="dc-sub">Free movies, shows, and live channels in Plex's own player.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
-    <a class="doorcard" href="https://www.samsungtvplus.com" target="_blank" rel="noopener"><span class="dc-name">Samsung TV Plus</span><div class="dc-sub">Samsung's free channel service — live channels and on-demand, free on Samsung devices and the web.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
-    <a class="doorcard" href="https://lgchannels.com" target="_blank" rel="noopener"><span class="dc-name">LG Channels</span><div class="dc-sub">LG's free channel service for LG TVs — also on the web.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
-    <a class="doorcard" href="https://www.sling.com/freestream" target="_blank" rel="noopener"><span class="dc-name">Sling Freestream</span><div class="dc-sub">600+ free live channels and on-demand from Sling — no account or credit card required.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
-    <a class="doorcard" href="https://www.amazon.com/gp/video/storefront" target="_blank" rel="noopener"><span class="dc-name">Prime Video — “Watch for Free”</span><div class="dc-sub">Where Amazon Freevee went: its free library now lives on Prime Video's free shelf. A free Amazon account opens it — no Prime membership needed.</div><span class="dc-go">OPEN THEIR PLAYER ↗</span></a>
-    <a class="doorcard" href="https://plus.nasa.gov" target="_blank" rel="noopener"><span class="dc-name">🚀 NASA+</span><div class="dc-sub">NASA's own streaming service — free, ad-free, and public domain by law (NASA is a U.S. public agency). Launches, missions, and documentaries, in NASA's own player.</div><span class="dc-go">OPEN NASA+ ↗</span></a>
-  </div>
-  <p style="text-align:center;color:#bdb49e">Gone, and honestly noted: Amazon Freevee closed in 2025 (its library moved to the Prime Video door above), and Redbox and Crackle shut down in 2024–2025 — closed services don't get doors.</p>
-</div>
 
 <div class="fest-panel" id="panel-local" style="display:none">
   <h2>📡 LOCAL BROADCAST — <span id="localMarketName">GREEN BAY</span> · free over the air · doors to each station's own site</h2>
@@ -1717,13 +1699,15 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   tapPlay.addEventListener("click", function () { tryPlay(); });
   /* a film that ends hands the screen to the next channel — the broadcast never stops */
   video.addEventListener("ended", function () { tune(cur + 1); });
-  /* ============ the lineup switch state (Dec 9, 2026) ============
+  /* ============ the lineup switch state (Dec 9, 2026; opening mode Dec 10, 2026) ============
      GALACTIC TV is the full lineup; PUBLIC TV is exactly the channels whose
      lineup data carries the pd flag — the same flag that drives the 🆓 tag.
-     Session-only: a plain variable, never stored; the tuner always opens on
-     GALACTIC TV. In public mode every tune resolves to the nearest pd channel
+     Trevor's order (Dec 10, 2026): the tuner OPENS on PUBLIC TV, showing the
+     free public channels; the viewer's last choice is remembered on this
+     device. In public mode every tune resolves to the nearest pd channel
      in the direction of travel, so CH ▲/▼ surf the classics only. */
-  var lineupMode = "galactic";
+  var lineupMode = "public";
+  try { var savedLineup = localStorage.getItem("tgtLineupMode"); if (savedLineup === "galactic" || savedLineup === "public") lineupMode = savedLineup; } catch (e) {}
   function pdResolve(idx, dir) {
     var n = CHANNELS.length, i = ((idx % n) + n) % n;
     if (CHANNELS[i].pd) return i;
@@ -1851,7 +1835,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
 
   /* ============ PUBLIC TV: guide filter + local broadcast doors (Dec 9, 2026) ============ */
   var btnGalactic = document.getElementById("btnGalactic"), btnPublic = document.getElementById("btnPublic");
-  var publicPanels = ["panel-plays", "panel-doors", "panel-local"].map(function (id) { return document.getElementById(id); });
+  var publicPanels = ["panel-plays", "panel-local"].map(function (id) { return document.getElementById(id); });
   function applyGuideMode() {
     var pub = lineupMode === "public";
     if (btnGalactic) { btnGalactic.classList.toggle("on", !pub); btnGalactic.setAttribute("aria-pressed", String(!pub)); }
@@ -1874,6 +1858,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   function setLineup(mode) {
     if (mode === lineupMode) { applyGuideMode(); return; }
     lineupMode = mode;
+    try { localStorage.setItem("tgtLineupMode", mode); } catch (e) {}
     applyGuideMode();
     if (mode === "public" && !CHANNELS[cur].pd) tune(pdResolve(cur, 1));
   }
