@@ -1652,7 +1652,8 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     { "n": 38, "name": "Devilish Angel (2023)", "desc": "Third performance: “Cherry Pie” — a country kitchen and orchard: cherries picked fresh, and a pie cooling on the windowsill at sunset. 🍒", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-devilish-angel.mp4", "poster": "/cover-devilish-angel.jpg" },
     { "n": 39, "name": "Time Traveler (2024)", "desc": "Third performance: “Flat Tire” — a traveler changing a flat tire on a desert highway at dusk, then driving on under the first stars. 🔧", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-time-traveler.mp4", "poster": "/cover-time-traveler.jpg" },
     { "n": 40, "name": "Space Cadet (2026)", "desc": "Third performance: “Darling” — the Festival 3 finale: the cadet and a companion in matching suits, helmets off, holding hands on a moon ridge, watching a golden Earthrise over a field of stars. 🚀", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-space-cadet.mp4", "poster": "/cover-space-cadet.jpg" },
-    { "n": 41, "name": "Time Traveler & Invisigirl — Ep 1 · The 30-Minute Block", "desc": "The animated series premiere as one seamless 30-minute block: four 5-minute sections with TrevorGalactic.com self-promotion pods between them. Partial premiere — the studio intro + Sections 1–2 play today; Sections 3–4 land soon.", "type": "block", "block": "tti-ep1" }
+    { "n": 41, "name": "Time Traveler & Invisigirl — Ep 1 · The 30-Minute Block", "desc": "The animated series premiere as one seamless 30-minute block: four 5-minute sections with TrevorGalactic.com self-promotion pods between them. The full block plays — studio intro, episode entrance, all four sections and the pods.", "type": "block", "block": "tti-ep1" },
+    { "n": 42, "name": "Time Traveler & Invisigirl — Ep 2 · One Fluid Episode", "desc": "Episode 2 — “The Minute That Went Missing” — as one fluid episode: the studio intro, the episode entrance, then all four 5-minute sections back-to-back in one continuous flow. No commercial breaks, no interruptions. When it ends, the series rolls on into Episode 1, and back — the cartoon series plays as one seamless production.", "type": "block", "block": "tti-ep2" }
   ];
   var STATIONS = [
     { name: "WPR Ideas Network", desc: "Wisconsin Public Radio — Trevor's local public radio: talk, ideas, and Wisconsin voices. Plays on WPR's own site.", url: "https://www.wpr.org", door: true },
@@ -2423,7 +2424,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   var cardTitle = document.getElementById("blockCardTitle");
   var cardText = document.getElementById("blockCardText");
   if (!video || !pre) return;
-  var queue = [], pos = -1, on = false;
+  var queue = [], pos = -1, on = false, curM = null, gen = 0;
 
   function showOsd(t) { if (osd) { osd.textContent = t; osd.style.display = t ? "block" : "none"; } }
   function showCard(title, text) { if (card) { cardTitle.textContent = title; cardText.textContent = text; card.style.display = "flex"; } }
@@ -2436,13 +2437,13 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   function play(i) {
     pos = i;
     var it = queue[i];
-    if (!it) { finish(); return; }
+    if (!it) { chain(); return; }
     if (!it.url) { play(i + 1); return; }
     hideCard();
     video.src = it.url;
     var pr = video.play();
     if (pr && pr.catch) pr.catch(function () { var tp = document.getElementById("tapPlay"); if (tp) tp.style.display = "flex"; });
-    showOsd(it.kind === "section" ? "SECTION " + it.section + " OF 4" : (it.kind === "entrance" ? (it.label || "EPISODE ENTRANCE").toUpperCase() : (it.label || "TREVORGALACTIC.COM")));
+    showOsd(it.kind === "section" ? (it.fluid ? "" : "SECTION " + it.section + " OF 4") : (it.kind === "entrance" ? (it.label || "EPISODE ENTRANCE").toUpperCase() : (it.label || "TREVORGALACTIC.COM")));
     warm(i + 1);
   }
   function finish() {
@@ -2451,7 +2452,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     if (was) document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp" }));
   }
   function stop() {
-    on = false; queue = []; pos = -1;
+    on = false; queue = []; pos = -1; curM = null; gen++;
     showOsd("");
     hideCard();
     try { pre.removeAttribute("src"); pre.load(); } catch (e) {}
@@ -2463,6 +2464,17 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   }, true);
   video.addEventListener("error", function () { if (on && pos >= 0) play(pos + 1); });
   function buildQueue(m) {
+    if (m.fluid === true) {
+      var fq = [];
+      if (m.intro && m.intro.url) fq.push({ kind: "intro", url: m.intro.url, label: m.intro.label });
+      if (m.entrance && m.entrance.url) fq.push({ kind: "entrance", url: m.entrance.url, label: m.entrance.label });
+      var fsecs = m.sections || [];
+      for (var fi = 0; fi < fsecs.length; fi++) {
+        var fsec = fsecs[fi] || {};
+        fq.push({ kind: "section", section: fi + 1, url: fsec.url || null, fluid: true });
+      }
+      return fq;
+    }
     var q = [];
     if (m.intro && m.intro.url) q.push({ kind: "intro", url: m.intro.url, label: m.intro.label });
     if (m.entrance && m.entrance.url) q.push({ kind: "entrance", url: m.entrance.url, label: m.entrance.label });
@@ -2475,6 +2487,18 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     }
     if (pods.length) { var closing = pods[pods.length - 1]; q.push({ kind: "pod", url: closing.url, label: closing.label }); }
     return q;
+  }
+  function nextFile(m) { return (m && m.next) || null; }
+  function chain() {
+    var nxt = nextFile(curM);
+    if (!nxt) { finish(); return; }
+    var g = gen;
+    fetch("/blocks/" + nxt).then(function (r) { return r.json(); }).then(function (m) {
+      if (!on || g !== gen) return;
+      var playable = (m.sections || []).some(function (s) { return s && s.url; });
+      if (!playable) { finish(); return; }
+      curM = m; queue = buildQueue(m); play(0);
+    }).catch(function () { if (on && g === gen) finish(); });
   }
   function start(ch) {
     stop();
@@ -2491,6 +2515,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
         showOsd("IN PRODUCTION");
         return;
       }
+      curM = m;
       queue = buildQueue(m);
       play(0);
     }).catch(function () {
