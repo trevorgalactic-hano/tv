@@ -2442,7 +2442,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     video.src = it.url;
     var pr = video.play();
     if (pr && pr.catch) pr.catch(function () { var tp = document.getElementById("tapPlay"); if (tp) tp.style.display = "flex"; });
-    showOsd(it.kind === "section" ? "SECTION " + it.section + " OF 4" : (it.label || "TREVORGALACTIC.COM"));
+    showOsd(it.kind === "section" ? "SECTION " + it.section + " OF 4" : (it.kind === "entrance" ? (it.label || "EPISODE ENTRANCE").toUpperCase() : (it.label || "TREVORGALACTIC.COM")));
     warm(i + 1);
   }
   function finish() {
@@ -2465,6 +2465,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   function buildQueue(m) {
     var q = [];
     if (m.intro && m.intro.url) q.push({ kind: "intro", url: m.intro.url, label: m.intro.label });
+    if (m.entrance && m.entrance.url) q.push({ kind: "entrance", url: m.entrance.url, label: m.entrance.label });
     var pods = (m.pods || []).filter(function (p) { return p && p.url; });
     var secs = m.sections || [];
     for (var s = 0; s < 4; s++) {
