@@ -16,6 +16,7 @@
     "url": "/blocks/sections/tti-ep1-entrance.mp4"
   },
   "note": "Episode complete: the studio intro ident, all four sections and the five commercial pods are produced. The seamless CH 41 block plays the full 30-minute premiere: intro, Section 1, pod, Section 2, pod, Section 3, pod, Section 4, closing pod.",
+  "next": "tti-ep2.json",
   "pods": [
     {
       "id": "commercial-1",
