@@ -119,6 +119,7 @@ h1{font-size:clamp(1.6rem,4.5vw,2.4rem);letter-spacing:.06em;margin:.2rem 0;colo
 .screenwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
 .screenwrap video{position:absolute;inset:0;width:100%;height:100%;background:#000}
 #osd{position:absolute;top:.8rem;left:.8rem;background:rgba(0,0,0,.85);padding:.45rem .8rem;font-size:clamp(.95rem,2.6vw,1.25rem);letter-spacing:.05em;color:#fff;opacity:0;transition:opacity .5s;pointer-events:none;z-index:4}
+#galacticBug{position:absolute;left:.8rem;bottom:.8rem;font-size:clamp(1.1rem,3.4vw,1.7rem);letter-spacing:.15em;line-height:1;color:rgba(201,162,39,.75);text-shadow:0 0 12px rgba(201,162,39,.45);pointer-events:none;z-index:4}
 #slate{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;background:#000;z-index:3}
 #slate .big{font-size:clamp(1.5rem,5vw,2.6rem);letter-spacing:.08em;color:#fff}
 #slate p{color:var(--dim);max-width:32rem;line-height:1.55}
@@ -316,6 +317,7 @@ button.watch.tgt-watch.on{background:#C9A227;border-color:#C9A227;color:#000;fon
       <video id="tvVideo" playsinline poster="" preload="auto"></video>
       <video id="blockPreload" preload="auto" muted style="display:none"></video>
       <div id="osd"><span class="ch" id="osdCh">CH 1</span> · <span id="osdName">TGT</span></div>
+      <div id="galacticBug" hidden aria-hidden="true">♾️♾️♾️</div>
       <div id="blockOsd"></div>
       <div id="blockCard"><div class="bc-in"><div style="font-size:2rem">🎬</div><h3 id="blockCardTitle">EPISODE BLOCK</h3><p id="blockCardText"></p></div></div>
       <div id="slate">
@@ -717,6 +719,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     <p style="text-align:center">The brand-new series: <strong>the Eternals return as Infinity's</strong>. Episode 1 is being built into a full 20-minute animated film, part by part — and every part premieres right here.</p>
     <div class="theater">
       <div class="showing"><span class="art">🎬 The Infinities · Episode 1 · Part 1 — with Narration</span><h3>“The Light That Never Stops” — Part 1</h3><div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="1">▶ Watch on the TV</button><span class="tgt-chnum">CH 2</span></div><p>Every light in Chrono Cove blinks in threes, the Chrono-Dial draws three infinity loops, and the Eternals step through the Gate of Three Loops. ♾️</p></div>
+      <div class="showing"><span class="art">♾️♾️♾️ The Galactic Channel</span><h3>The Galactic Channel</h3><div class="tgt-watchbar"><button type="button" class="watch tgt-watch" data-ch="42">▶ Watch on the TV</button><span class="tgt-chnum">CH 43</span></div><p>The home channel of the Infinities, flying the triple-infinity emblem — watch for the ♾️♾️♾️ watermark in the corner of the screen while it plays. Today it carries “The Light That Never Stops” — Part 1, and every new part of the Infinities premieres here.</p></div>
     </div>
   </div>
 
@@ -1635,7 +1638,8 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     { "n": 39, "name": "Time Traveler (2024)", "desc": "Third performance: “Flat Tire” — a traveler changing a flat tire on a desert highway at dusk, then driving on under the first stars. 🔧", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-time-traveler.mp4", "poster": "/cover-time-traveler.jpg" },
     { "n": 40, "name": "Space Cadet (2026)", "desc": "Third performance: “Darling” — the Festival 3 finale: the cadet and a companion in matching suits, helmets off, holding hands on a moon ridge, watching a golden Earthrise over a field of stars. 🚀", "type": "mp4", "url": "https://films.trevorgalactic.com/festival/festival3-space-cadet.mp4", "poster": "/cover-space-cadet.jpg" },
     { "n": 41, "name": "Time Traveler & Invisigirl — Ep 1 · The 30-Minute Block", "desc": "The animated series premiere as one seamless 30-minute block: four 5-minute sections with TrevorGalactic.com self-promotion pods between them. The full block plays — studio intro, episode entrance, all four sections and the pods.", "type": "block", "block": "tti-ep1" },
-    { "n": 42, "name": "Time Traveler & Invisigirl — Ep 2 · One Fluid Episode", "desc": "Episode 2 — “The Minute That Went Missing” — as one fluid episode: the studio intro, the episode entrance, then all four 5-minute sections back-to-back in one continuous flow. No commercial breaks, no interruptions. When it ends, the series rolls on into Episode 1, and back — the cartoon series plays as one seamless production.", "type": "block", "block": "tti-ep2" }
+    { "n": 42, "name": "Time Traveler & Invisigirl — Ep 2 · One Fluid Episode", "desc": "Episode 2 — “The Minute That Went Missing” — as one fluid episode: the studio intro, the episode entrance, then all four 5-minute sections back-to-back in one continuous flow. No commercial breaks, no interruptions. When it ends, the series rolls on into Episode 1, and back — the cartoon series plays as one seamless production.", "type": "block", "block": "tti-ep2" },
+    { "n": 43, "name": "The Galactic Channel", "desc": "The home channel of the Infinities, under the triple-infinity emblem — its ♾️♾️♾️ watermark rides in the corner of the screen while it plays. Today it carries “The Light That Never Stops” — Part 1; every new part of the Infinities premieres here.", "type": "mp4", "url": "https://films.trevorgalactic.com/theater/theater-infinities-ep1-part1.mp4" }
   ];
   var STATIONS = [
     { name: "WPR Ideas Network", desc: "Wisconsin Public Radio — Trevor's local public radio: talk, ideas, and Wisconsin voices. Plays on WPR's own site.", url: "https://www.wpr.org", door: true },
@@ -1657,6 +1661,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
   var video = document.getElementById("tvVideo");
   var radio = document.getElementById("radioAudio");
   var osd = document.getElementById("osd"), osdCh = document.getElementById("osdCh"), osdName = document.getElementById("osdName");
+  var galacticBug = document.getElementById("galacticBug");
   var slate = document.getElementById("slate"), screenMsg = document.getElementById("screenMsg"), tapPlay = document.getElementById("tapPlay");
   var chDisp = document.getElementById("chDisp");
   var tvVol = document.getElementById("tvVol"), radioVol = document.getElementById("radioVol");
@@ -1681,6 +1686,7 @@ main.ct-cartoons .fest-panel,main.ct-cartoons #tgtEntrance{display:none}
     var c = CHANNELS[cur];
     osdCh.textContent = "CH " + c.n; osdName.textContent = c.name;
     osdPd.hidden = !c.pd;
+    galacticBug.hidden = c.n !== 43;
     osd.style.opacity = "1";
     if (osdTimer) clearTimeout(osdTimer);
     osdTimer = setTimeout(function () { osd.style.opacity = "0"; }, 3200);
